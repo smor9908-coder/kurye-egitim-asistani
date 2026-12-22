@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurye Süreçleri Sesli Eğitim Asistanı | Saha &amp; Operasyon Akademisi</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Theme & Courier Brand Palette Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        courier: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            200: '#fed7aa',
+                            300: '#fdba74',
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            800: '#9a3412',
+                            900: '#7c2d12',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Core layout and typography */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.55);
+        }
+
+        /* Audio equalizer bars animation */
+        @keyframes eqBounce {
+            0%, 100% { height: 4px; }
+            50% { height: 15px; }
+        }
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background-color: currentColor;
+            animation: eqBounce 0.7s ease-in-out infinite;
+        }
+        .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+
+        /* Microphone active recording pulse */
+        @keyframes micPulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+            70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .mic-recording {
+            animation: micPulse 1.4s infinite;
+        }
+
+        /* Typing indicator dots */
+        @keyframes typingDot {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .typing-dot {
+            animation: typingDot 1.2s infinite ease-in-out;
+        }
+        .typing-dot:nth-child(2) { animation-delay: 0.18s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+        /* Rich text typography inside assistant messages */
+        .prose-chat p { margin-bottom: 0.65rem; line-height: 1.65; }
+        .prose-chat p:last-child { margin-bottom: 0; }
+        .prose-chat ul { list-style-type: disc; padding-left: 1.35rem; margin-bottom: 0.65rem; }
+        .prose-chat ol { list-style-type: decimal; padding-left: 1.35rem; margin-bottom: 0.65rem; }
+        .prose-chat li { margin-bottom: 0.3rem; line-height: 1.6; }
+        .prose-chat strong { font-weight: 600; }
+        .prose-chat h3, .prose-chat h4 { font-weight: 700; margin-top: 0.75rem; margin-bottom: 0.4rem; }
+        .prose-chat code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85em;
+            padding: 0.15rem 0.4rem;
+            border-radius: 0.375rem;
+            background: rgba(249, 115, 22, 0.14);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-courier-500 selection:text-white transition-colors duration-200">
+
+    <!-- Full-Viewport Application Shell -->
+    <div class="flex h-[100dvh] w-full overflow-hidden relative">
+
+        <!-- Mobile Sidebar Backdrop -->
+        <div id="sidebarBackdrop"
+             onclick="toggleSidebar(false)"
+             class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden transition-opacity">
+        </div>
+
+        <!-- LEFT SIDEBAR: Courier Process Modules, Progress & Voice Controls -->
+        <aside id="sidebar"
+               class="fixed lg:static inset-y-0 left-0 z-40 w-[86vw] max-w-xs lg:w-80 xl:w-96 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out shadow-2xl lg:shadow-none">
+
+            <!-- Brand Header -->
+            <div class="p-4 sm:p-5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-courier-500 to-amber-500 flex items-center justify-center text-white shadow-md shadow-courier-500/25 shrink-0">
+                        <!-- Delivery Box / Logistics Icon -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+                        </svg>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="font-bold text-base tracking-tight truncate">Kurye Eğitim Asistanı</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Süreçlerini yükle &amp; sesli öğren</p>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar(false)"
+                        aria-label="Menüyü kapat"
+                        class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Training Progress Summary -->
+            <div class="px-4 pt-3.5 pb-1">
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-semibold text-slate-700 dark:text-slate-300">Saha Eğitim İlerlemesi</span>
+                        <span id="progressBadge" class="font-bold text-courier-600 dark:text-courier-400">0 / 0</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                        <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-courier-500 to-amber-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Process Module Button -->
+            <div class="p-4 pb-3">
+                <button onclick="openAddModal()"
+                        class="w-full py-3 px-4 rounded-xl bg-courier-600 hover:bg-courier-700 active:scale-[0.99] text-white font-semibold text-sm shadow-sm shadow-courier-600/20 flex items-center justify-center gap-2 transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                    </svg>
+                    <span>Yeni Süreç / Talimat Yükle</span>
+                </button>
+            </div>
+
+            <!-- Module Count & Select All -->
+            <div class="px-4 pb-2 flex items-center justify-between text-xs">
+                <span class="font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+                    Süreç Modülleri (<span id="moduleCount">0</span>)
+                </span>
+                <button onclick="toggleSelectAllModules()"
+                        id="selectAllBtn"
+                        class="text-courier-600 dark:text-courier-400 hover:underline font-medium">
+                    Tümünü Seç
+                </button>
+            </div>
+
+            <!-- Scrollable Modules Container -->
+            <div id="moduleList" class="flex-1 overflow-y-auto px-3 pb-4 space-y-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Sidebar Footer: Sync Status & Voice Preferences -->
+            <div class="p-4 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/80 space-y-3">
+                <!-- Access Status Card -->
+                <div class="p-2.5 rounded-xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span id="syncStatusText" class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 truncate">Eğitim Ortamı Hazır</span>
+                        </div>
+                        <button onclick="openShareModal('link')" class="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 hover:underline shrink-0">
+                            Paylaş
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between gap-1 text-[10px] text-emerald-700/80 dark:text-emerald-400/80">
+                        <span class="truncate">Oturum: <span id="sidebarUserId" class="font-mono select-all">Yerel</span></span>
+                        <button onclick="copyUserId()" title="Oturum kimliğini kopyala" class="p-0.5 hover:text-emerald-900 dark:hover:text-emerald-200 shrink-0">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Auto-Speak Switch -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-courier-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+                        </svg>
+                        <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Otomatik Sesli Anlatım</span>
+                    </div>
+                    <button id="autoSpeakToggle"
+                            onclick="toggleAutoSpeak()"
+                            role="switch"
+                            aria-checked="true"
+                            class="relative inline-flex h-6 w-11 items-center rounded-full bg-courier-600 transition-colors focus:outline-none focus:ring-2 focus:ring-courier-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900">
+                        <span id="autoSpeakKnob" class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+                    </button>
+                </div>
+
+                <!-- Voice & Speed Selectors -->
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label for="voiceSelect" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Eğitmen Sesi</label>
+                        <select id="voiceSelect"
+                                onchange="saveVoiceSettings()"
+                                class="w-full text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-courier-500">
+                            <option value="Kore">Kore (Net &amp; Eğitici)</option>
+                            <option value="Aoede">Aoede (Akıcı &amp; Doğal)</option>
+                            <option value="Sulafat">Sulafat (Sıcak &amp; Samimi)</option>
+                            <option value="Puck">Puck (Enerjik)</option>
+                            <option value="Charon">Charon (Resmi &amp; Net)</option>
+                            <option value="Zephyr">Zephyr (Canlı &amp; Parlak)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="speedSelect" class="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Anlatım Hızı</label>
+                        <select id="speedSelect"
+                                onchange="updatePlaybackRate()"
+                                class="w-full text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-2 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-courier-500">
+                            <option value="0.85">0.85x (Yavaş)</option>
+                            <option value="1" selected>1.0x (Normal)</option>
+                            <option value="1.15">1.15x (Akıcı)</option>
+                            <option value="1.3">1.3x (Hızlı)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE: Courier Process Chat & Voice Studio -->
+        <main class="flex-1 flex flex-col min-w-0 h-full bg-slate-50 dark:bg-slate-950">
+
+            <!-- Top Header Bar -->
+            <header class="shrink-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 z-20">
+                <div class="flex items-center gap-3 min-w-0">
+                    <!-- Mobile Sidebar Toggle -->
+                    <button onclick="toggleSidebar(true)"
+                            aria-label="Süreç modüllerini aç"
+                            class="lg:hidden p-2.5 -ml-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+                        </svg>
+                    </button>
+
+                    <!-- Active Process Context -->
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-courier-500 shrink-0"></span>
+                            <h2 id="activeContextTitle" class="font-bold text-sm sm:text-base truncate">
+                                Kurye Süreç Modülü Seçin
+                            </h2>
+                        </div>
+                        <p id="activeContextSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+                            Seçili operasyon talimatlarına göre soru sorabilir ve sesli yanıt alabilirsiniz
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Header Controls -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Public Share & Deploy Button -->
+                    <button onclick="openShareModal('link')"
+                            title="Ekip paylaşımı ve yayınlama ayarları"
+                            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 text-xs font-semibold hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition-colors">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/>
+                        </svg>
+                        <span class="hidden sm:inline">Ekiple Paylaş</span>
+                        <span class="sm:hidden">Paylaş</span>
+                    </button>
+
+                    <!-- Global Stop Audio Button -->
+                    <button id="globalStopAudioBtn"
+                            onclick="stopCurrentAudio()"
+                            class="hidden items-center gap-2 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800/60 text-xs font-semibold hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors">
+                        <span class="flex items-end gap-0.5 h-3.5">
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                            <span class="eq-bar"></span>
+                        </span>
+                        <span class="hidden sm:inline">Sesi Durdur</span>
+                    </button>
+
+                    <!-- Preview Selected Module Content -->
+                    <button onclick="openPreviewModal()"
+                            title="Seçili süreç talimatını incele"
+                            class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 text-xs font-medium">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="hidden md:inline">Talimatı Gör</span>
+                    </button>
+
+                    <!-- Clear Chat History -->
+                    <button onclick="requestClearChat()"
+                            title="Sohbeti temizle"
+                            class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>
+                        </svg>
+                    </button>
+
+                    <!-- Theme Switcher -->
+                    <button onclick="toggleTheme()"
+                            title="Tema değiştir"
+                            class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/>
+                        </svg>
+                        <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Quick Field Training Action Bar -->
+            <div class="shrink-0 bg-slate-50/90 dark:bg-slate-950/90 border-b border-slate-200/60 dark:border-slate-800/70 px-4 sm:px-6 py-2.5 overflow-x-auto">
+                <div class="flex items-center gap-2 max-w-4xl mx-auto min-w-max">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Hızlı Eğitim:</span>
+                    <button onclick="triggerQuickAction('summarize')"
+                            class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-courier-400 dark:hover:border-courier-500 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-xs transition-all">
+                        Süreci Sesli Özetle
+                    </button>
+                    <button onclick="triggerQuickAction('scenario')"
+                            class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-courier-400 dark:hover:border-courier-500 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-xs transition-all">
+                        Saha Senaryosu Sor (Pratik)
+                    </button>
+                    <button onclick="triggerQuickAction('checklist')"
+                            class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-courier-400 dark:hover:border-courier-500 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-xs transition-all">
+                        Adım Adım Kontrol Listesi
+                    </button>
+                    <button onclick="triggerQuickAction('rules')"
+                            class="px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-courier-400 dark:hover:border-courier-500 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-xs transition-all">
+                        Kritik Kurallar &amp; Hatalar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages Feed -->
+            <div id="chatContainer" class="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
+                <div id="chatMessages" class="max-w-4xl mx-auto space-y-5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Bottom Input Bar (Text + Hands-Free Voice Input) -->
+            <div class="shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800 p-3 sm:p-4">
+                <div class="max-w-4xl mx-auto">
+                    <!-- Voice Recording Status Banner -->
+                    <div id="recordingBanner" class="hidden mb-2.5 px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800/50 flex items-center justify-between text-xs text-rose-700 dark:text-rose-300">
+                        <div class="flex items-center gap-2 font-medium">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+                            <span id="recordingStatusText">Dinleniyor... Kurye süreciyle ilgili sorunuzu söyleyin.</span>
+                        </div>
+                        <button type="button" onclick="stopVoiceInput()" class="font-semibold underline hover:no-underline">Bitir</button>
+                    </div>
+
+                    <form id="questionForm" onsubmit="handleQuestionSubmit(event)" class="flex items-end gap-2 sm:gap-3">
+                        <!-- Microphone Button -->
+                        <button type="button"
+                                id="micBtn"
+                                onclick="toggleVoiceInput()"
+                                title="Mikrofonla sesli soru sor"
+                                class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all shrink-0 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
+                            </svg>
+                        </button>
+
+                        <!-- Question Input -->
+                        <div class="flex-1 relative">
+                            <textarea id="questionInput"
+                                      rows="1"
+                                      placeholder="Örn: Müşteri kapıda yoksa veya hasarlı paket çıkarsa ne yapmalıyım?"
+                                      onkeydown="handleInputKeydown(event)"
+                                      oninput="autoResizeTextarea(this)"
+                                      class="w-full resize-none rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 px-4 py-3.5 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-courier-500 focus:bg-white dark:focus:bg-slate-800 max-h-36 leading-relaxed transition-all"></textarea>
+                        </div>
+
+                        <!-- Send Button -->
+                        <button type="submit"
+                                id="sendBtn"
+                                title="Soruyu gönder"
+                                class="p-3.5 rounded-2xl bg-courier-600 hover:bg-courier-700 disabled:opacity-50 disabled:cursor-not-allowed text-white shadow-md shadow-courier-600/20 active:scale-95 transition-all shrink-0 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL 1: Add Courier Process / Operational Manual -->
+    <div id="addModuleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-bold text-base">Kurye Süreci / Operasyon Talimatı Ekle</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Şirket kılavuzu (PDF), duyuru ekran görüntüsü veya metin ekleyin</p>
+                </div>
+                <button type="button" onclick="closeAddModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="px-5 pt-4 shrink-0">
+                <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+                    <button type="button" id="tabFileBtn" onclick="switchAddTab('file')"
+                            class="py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs transition-all">
+                        Dosya Yükle (PDF / Görsel / TXT)
+                    </button>
+                    <button type="button" id="tabTextBtn" onclick="switchAddTab('text')"
+                            class="py-2 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        Süreç Metni Yapıştır
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 overflow-y-auto space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="moduleTitleInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Süreç / Modül Başlığı</label>
+                        <input id="moduleTitleInput" type="text" placeholder="Örn: Kapıda POS Tahsilat Kuralları"
+                               class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-courier-500">
+                    </div>
+                    <div>
+                        <label for="moduleCategoryInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Süreç Kategorisi</label>
+                        <input id="moduleCategoryInput" type="text" list="courierCategoryPresets" placeholder="Örn: Teslimat, Depo, İade"
+                               class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-courier-500">
+                        <datalist id="courierCategoryPresets">
+                            <option value="Depo &amp; Zimmet"></option>
+                            <option value="Teslimat &amp; Müşteri"></option>
+                            <option value="Tahsilat &amp; POS"></option>
+                            <option value="İade &amp; Hasar"></option>
+                            <option value="Trafik &amp; Güvenlik"></option>
+                            <option value="Uygulama Kullanımı"></option>
+                        </datalist>
+                    </div>
+                </div>
+
+                <!-- Tab 1: File Upload -->
+                <div id="addFilePanel" class="space-y-3">
+                    <label for="fileUploadInput"
+                           id="dropZone"
+                           class="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-courier-500 dark:hover:border-courier-400 bg-slate-50/70 dark:bg-slate-800/40 cursor-pointer transition-colors text-center">
+                        <div class="w-11 h-11 rounded-2xl bg-courier-100 dark:bg-courier-950/70 text-courier-600 dark:text-courier-400 flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+                            </svg>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">
+                            Talimat PDF'i, WhatsApp duyuru görüntüsü veya metin seçin
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">
+                            Desteklenenler: PDF, PNG, JPG, WEBP, TXT, MD (Maks. 3.5 MB)
+                        </p>
+                        <input id="fileUploadInput"
+                               type="file"
+                               accept=".pdf,.txt,.md,.csv,.json,image/png,image/jpeg,image/webp"
+                               onchange="handleFileInputChange(event)"
+                               class="hidden">
+                    </label>
+
+                    <!-- Selected File Preview Card -->
+                    <div id="selectedFileCard" class="hidden p-3 rounded-xl bg-courier-50 dark:bg-courier-950/40 border border-courier-200 dark:border-courier-800/60 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p id="selectedFileName" class="text-xs font-semibold text-courier-900 dark:text-courier-200 truncate"></p>
+                            <p id="selectedFileMeta" class="text-[11px] text-courier-700/80 dark:text-courier-300/80"></p>
+                        </div>
+                        <button type="button" onclick="clearPendingFile()"
+                                class="px-2.5 py-1 rounded-lg bg-white/80 dark:bg-slate-800 text-rose-600 dark:text-rose-400 text-xs font-semibold hover:bg-rose-50 dark:hover:bg-rose-950/60">
+                            Kaldır
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Direct Text Input -->
+                <div id="addTextPanel" class="hidden space-y-2">
+                    <label for="moduleTextInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Süreç Adımları / İş Talimatı Metni</label>
+                    <textarea id="moduleTextInput"
+                              rows="7"
+                              placeholder="Şirketinizin kurye süreçlerini, teslimat kurallarını, vardiya başlangıç-bitiş adımlarını veya özel talimatları buraya yapıştırın..."
+                              class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-courier-500"></textarea>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2 bg-slate-50/70 dark:bg-slate-900 shrink-0">
+                <button type="button" onclick="closeAddModal()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors">
+                    Vazgeç
+                </button>
+                <button type="button" onclick="saveNewModule()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-courier-600 hover:bg-courier-700 text-white shadow-sm transition-colors">
+                    Süreci Kaydet
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Preview Active Process Modules -->
+    <div id="previewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[85dvh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-bold text-base">Seçili Süreç Talimatları</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Eğitmen asistanın şu an referans aldığı operasyon dokümanları</p>
+                </div>
+                <button type="button" onclick="closePreviewModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="previewModalBody" class="p-5 overflow-y-auto space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+            <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end bg-slate-50/70 dark:bg-slate-900 shrink-0">
+                <button type="button" onclick="closePreviewModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900">
+                    Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Custom Confirm Modal (Replaces native confirm()) -->
+    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+            <div class="p-5 space-y-2">
+                <h3 id="confirmModalTitle" class="font-bold text-base">Onaylıyor musunuz?</h3>
+                <p id="confirmModalDesc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed"></p>
+            </div>
+            <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-2 bg-slate-50/70 dark:bg-slate-900">
+                <button type="button" onclick="closeConfirmModal()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">
+                    Vazgeç
+                </button>
+                <button type="button" onclick="confirmModalAction()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-600 hover:bg-rose-700 text-white">
+                    Evet, Onayla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Team Share Link & Vercel Deployment Kit -->
+    <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base">Ekiple Paylaş &amp; Vercel Yayını</h3>
+                        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Kurye ekibinle tek linkten paylaş</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeShareModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Share / Deploy Tabs -->
+            <div class="px-5 pt-4 shrink-0">
+                <div class="grid grid-cols-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
+                    <button type="button" id="shareTabLinkBtn" onclick="switchShareTab('link')"
+                            class="py-2 rounded-lg text-xs font-semibold bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-xs transition-all">
+                        Paylaşım Linki
+                    </button>
+                    <button type="button" id="shareTabDeployBtn" onclick="switchShareTab('deploy')"
+                            class="py-2 rounded-lg text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">
+                        Vercel'de Yayınla
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Scrollable Content -->
+            <div class="p-5 overflow-y-auto space-y-4">
+                <!-- TAB 1: Share Link -->
+                <div id="shareLinkPanel" class="space-y-4">
+                    <div class="p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/50 text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed">
+                        <strong>Ekip Erişimi:</strong> Sitenizi Vercel'de yayınladıktan sonra bu linki WhatsApp grubundan paylaşabilirsiniz; yeni başlayan tüm kuryeler telefonlarından sesli eğitim alabilir.
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="shareLinkInput" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Paylaşım Bağlantısı</label>
+                        <div class="flex items-center gap-2">
+                            <input id="shareLinkInput" type="text" readonly
+                                   class="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-xs font-mono text-slate-700 dark:text-slate-200 focus:outline-none">
+                            <button type="button" onclick="copyShareLink()"
+                                    class="px-4 py-2.5 rounded-xl bg-courier-600 hover:bg-courier-700 text-white text-xs font-semibold shadow-xs shrink-0 transition-colors">
+                                Kopyala
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <span class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Aktif Oturum Kimliğiniz</span>
+                        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
+                            <code id="modalUserId" class="text-[11px] font-mono text-slate-700 dark:text-slate-300 break-all select-all">Yerel Oturum</code>
+                            <button type="button" onclick="copyUserId()"
+                                    class="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-[11px] font-semibold shrink-0">
+                                Kopyala
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: Vercel Deployment Guide -->
+                <div id="shareDeployPanel" class="hidden space-y-4">
+                    <div class="p-3.5 rounded-xl bg-courier-50/80 dark:bg-courier-950/30 border border-courier-200/70 dark:border-courier-800/50 text-xs text-courier-900 dark:text-courier-200 leading-relaxed">
+                        Bu uygulama daha önce kurduğunuz <strong><code>api/gemini.js</code></strong> sunucu dosyasıyla %100 uyumludur. GitHub'da yeni bir repo açıp <code>index.html</code> olarak yükleyebilir veya mevcut sitenizi güncelleyebilirsiniz.
+                    </div>
+
+                    <ol class="space-y-2.5 text-xs text-slate-700 dark:text-slate-300">
+                        <li class="flex gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-courier-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">1</span>
+                            <div class="leading-relaxed">
+                                <strong>Yeni Repo (Önerilen):</strong> GitHub'da <code>kurye-egitim-asistani</code> adında yeni bir Public repo açın.
+                            </div>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-courier-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">2</span>
+                            <div class="leading-relaxed">
+                                <strong>Dosyaları Ekleyin:</strong> Bu kodun tamamını <code>index.html</code> olarak, aşağıdaki sunucu kodunu da <code>api/gemini.js</code> olarak kaydedin.
+                            </div>
+                        </li>
+                        <li class="flex gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-courier-600 text-white font-bold flex items-center justify-center shrink-0 text-[11px]">3</span>
+                            <div class="leading-relaxed">
+                                <strong>Vercel Import &amp; Deploy:</strong> Vercel'den repoyu seçip <code>GEMINI_API_KEY</code> anahtarınızı ekleyerek yayınlayın.
+                            </div>
+                        </li>
+                    </ol>
+
+                    <!-- Ready-to-download api/gemini.js box -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-800 dark:text-slate-100">Sunucu Dosyası: <code>api/gemini.js</code></span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="copyProxyCode()"
+                                        class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-200 transition-colors">
+                                    Kodu Kopyala
+                                </button>
+                                <button type="button" onclick="downloadProxyFile()"
+                                        class="px-3 py-1.5 rounded-lg bg-courier-600 hover:bg-courier-700 text-[11px] font-semibold text-white shadow-xs transition-colors">
+                                    gemini.js İndir
+                                </button>
+                            </div>
+                        </div>
+                        <pre id="proxyCodePreview" class="p-3 rounded-xl bg-slate-900 text-slate-100 text-[11px] font-mono overflow-x-auto max-h-40 leading-relaxed"></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 border-t border-slate-200 dark:border-slate-800 flex justify-end bg-slate-50/70 dark:bg-slate-900 shrink-0">
+                <button type="button" onclick="closeShareModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900">
+                    Tamam
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container (Replaces native alert()) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+    <!-- Application Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /* =====================================================================
+           1. CONFIGURATION, MODELS & APPLICATION STATE
+           ===================================================================== */
+        const apiKey = ""; // Preview runtime injects automatically; public Vercel uses /api/gemini
+        const TEXT_MODEL_NAME = "gemini-3-flash-preview";
+        const FALLBACK_TEXT_MODEL_NAME = "gemini-2.5-flash";
+        const TTS_MODEL_NAME = "gemini-2.5-flash-preview-tts";
+        const FALLBACK_TTS_MODEL_NAME = "gemini-3.8-flash-lite-tts";
+        const TEXT_MODEL_URL = `https://generativelanguage.googleapis.com/v1beta/models/${TEXT_MODEL_NAME}:generateContent?key=${apiKey}`;
+        const TTS_MODEL_URL = `https://generativelanguage.googleapis.com/v1beta/models/${TTS_MODEL_NAME}:generateContent?key=${apiKey}`;
+        const DEFAULT_PROXY_PATH = "/api/gemini";
+
+        // Dedicated localStorage keys for the Courier Training app
+        const STORAGE_KEY_MODULES = "courier_training_modules_v1";
+        const STORAGE_KEY_SETTINGS = "courier_training_settings_v1";
+        const STORAGE_KEY_COMPLETED = "courier_training_completed_v1";
+        const appId = typeof __app_id !== "undefined" ? __app_id : "courier-academy-app";
+        const PUBLIC_COLLECTION_NAME = "courier_process_modules";
+
+        // Vercel Serverless Proxy Template (matches existing api/gemini.js)
+        const PROXY_CODE_TEMPLATE = [
+            "// Vercel Sunucu Aracı Fonksiyonu (api/gemini.js)",
+            "module.exports = async (req, res) => {",
+            "  res.setHeader('Access-Control-Allow-Origin', '*');",
+            "  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');",
+            "  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');",
+            "",
+            "  if (req.method === 'OPTIONS') return res.status(200).end();",
+            "  if (req.method !== 'POST') return res.status(405).json({ error: 'Sadece POST isteği desteklenir.' });",
+            "",
+            "  const apiKey = process.env.GEMINI_API_KEY;",
+            "  if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY tanımlı değil.' });",
+            "",
+            "  try {",
+            "    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});",
+            "    const { model, payload } = body;",
+            "    const allowedModels = [",
+            "      'gemini-3-flash-preview',",
+            "      'gemini-2.5-flash',",
+            "      'gemini-3.5-flash-lite',",
+            "      'gemini-2.5-flash-preview-tts',",
+            "      'gemini-3.8-flash-lite-tts'",
+            "    ];",
+            "    if (!model || !allowedModels.includes(model) || !payload) {",
+            "      return res.status(400).json({ error: 'Geçersiz model veya istek.' });",
+            "    }",
+            "    const callModel = async (targetModel) => {",
+            "      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + targetModel + ':generateContent?key=' + apiKey;",
+            "      const upstream = await fetch(url, {",
+            "        method: 'POST',",
+            "        headers: { 'Content-Type': 'application/json' },",
+            "        body: JSON.stringify(payload)",
+            "      });",
+            "      const data = await upstream.json();",
+            "      return { status: upstream.status, data };",
+            "    };",
+            "    let result = await callModel(model);",
+            "    if (result.status === 404 && !model.includes('tts')) {",
+            "      result = await callModel('gemini-2.5-flash');",
+            "    }",
+            "    return res.status(result.status).json(result.data);",
+            "  } catch (err) {",
+            "    return res.status(500).json({ error: 'Yapay zekâ sunucusuna bağlanılamadı.' });",
+            "  }",
+            "};"
+        ].join("\n");
+
+        // Starter Courier Process Modules (ready to test & replace with user's own SOPs)
+        const SAMPLE_MODULES = [
+            {
+                id: "courier-sample-1",
+                title: "1. Vardiya Başlangıcı, Zimmet ve Araç Yükleme",
+                category: "Depo & Zimmet",
+                type: "text",
+                mimeType: "text/plain",
+                content: `VARDİYA BAŞLANGICI VE ZİMMET ALMA SÜRECİ\n\n1. Vardiya Öncesi Hazırlık:\n- Kurye uygulamasına giriş yapılır, konum ve internet bağlantısı kontrol edilir.\n- Araç/motosiklet yakıt, lastik basıncı, aydınlatma ve ekipman (kask, mont, POS cihazı, şarj kablosu) kontrolü tamamlanır.\n\n2. Barkod Okutma ve Zimmet:\n- Dağıtıma çıkılacak her paket el terminali veya kurye uygulaması ile tek tek okutularak zimmete alınır.\n- Barkodu okunmayan, yırtık, ıslak veya ezilmiş paketler kesinlikle zimmete alınmaz; depo sorumlusuna bildirilip hasar tutanağı tutulur.\n\n3. Rota ve Araç İçi Dizilim:\n- İlk teslim edilecek paketler aracın kapısına/çantanın üst kısmına, son teslimatlar iç kısma yerleştirilir.\n- Ağır koliler alta, kırılacak/hassas veya soğuk zincir ürünler koruyucu bölmeye konur.`,
+                createdAt: Date.now() - 120000000
+            },
+            {
+                id: "courier-sample-2",
+                title: "2. Teslimat, Doğrulama Kodu ve Kapıda Tahsilat",
+                category: "Teslimat & Müşteri",
+                type: "text",
+                mimeType: "text/plain",
+                content: `TESLİMAT VE MÜŞTERİ İLETİŞİMİ PROSEDÜRÜ\n\n1. Kapıda Karşılama:\n- Müşteri güler yüzle selamlanır, firma adı belirtilir ve alıcı adı doğrulanır.\n\n2. Teslimat Doğrulaması:\n- Uygulamanın istediği teslimat kodu (OTP) veya kimlik/TC son hanesi doğrulaması yapılmadan paket teslim edilmez.\n- Alıcı dışında birine (komşu, danışma, güvenlik) teslimat ancak alıcının yazılı/sesli onayı ve sistemde teslim alan kişi bilgisinin girilmesiyle yapılabilir.\n\n3. Kapıda Ödeme (Nakit & POS):\n- Ödeme alınmadan paket müşteriye açtırılmaz.\n- POS ödemelerinde işlemin 'ONAYLANDI' çıktısı görülmeden teslimat kapatılmaz.\n\n4. Adreste Bulunamama:\n- Kapı zili çalınır, yanıt yoksa müşteri en az 2 kez sistem üzerinden aranır.\n- Ulaşılamazsa uygulama üzerinden 'Adreste Bulunamadı' kodu seçilir, kanıt fotoğrafı eklenir ve paket gün sonunda depoya iade edilir.`,
+                createdAt: Date.now() - 80000000
+            },
+            {
+                id: "courier-sample-3",
+                title: "3. İade Alımı, Hasarlı Gönderi ve Gün Sonu Kapanışı",
+                category: "İade & Hasar",
+                type: "text",
+                mimeType: "text/plain",
+                content: `İADE, SORUN YÖNETİMİ VE GÜN SONU KAPANIŞI\n\n1. Adresten İade Alımı:\n- İade kodu veya irsaliyesi sistemden doğrulanır. Paketin ağzı kapalı ve taşımaya uygun ambalajda olması kontrol edilir.\n- Barkod okutularak teslim alınır ve müşteriye sistem onay bildirimi düşmesi sağlanır.\n\n2. Acil Durum / Kaza / Arıza:\n- Önce kendi can güvenliğiniz sağlanır, ardından derhal operasyon destek hattı aranır.\n- Araçtaki bekleyen paketlerin devri için operasyon ekibinin yönlendirmesi beklenir.\n\n3. Gün Sonu Zimmet ve Kasa Kapanışı:\n- Teslim edilemeyen tüm paketler eksiksiz olarak depo görevlisine barkod okutularak devredilir.\n- Kapıda tahsil edilen nakit tutar ve POS Z-raporu gün sonu mutabakatında eksiksiz teslim edilip vardiya kapatılır.`,
+                createdAt: Date.now() - 40000000
+            }
+        ];
+
+        // Cloud runtime handles
+        let db = null;
+        let auth = null;
+        let cloudEnabled = false;
+        let currentUserId = "kurye-" + Math.random().toString(36).slice(2, 8);
+        let unsubscribeModules = null;
+
+        // Reactive UI state
+        const state = {
+            modules: [],
+            selectedModuleIds: [],
+            completedModuleIds: [],
+            messages: [],
+            autoSpeak: true,
+            voice: "Kore",
+            playbackRate: 1.0,
+            isGenerating: false,
+            activeTab: "file",
+            pendingFile: null,
+            useSameOriginProxy: false,
+            pendingConfirmCallback: null
+        };
+
+        // Audio & Speech Recognition state
+        let currentAudio = null;
+        let activeAudioMsgId = null;
+        let speechRecognition = null;
+        let isRecording = false;
+        let usingBrowserSpeech = false;
+
+        /* =====================================================================
+           2. INITIALIZATION, THEME & STORAGE
+           ===================================================================== */
+        async function initApp() {
+            initTheme();
+            loadLocalSettings();
+            loadCompletedModules();
+
+            state.modules = loadLocalFallbackModules();
+            if (state.modules.length > 0) {
+                state.selectedModuleIds = [state.modules[0].id];
+            }
+
+            syncVoiceControlsUI();
+            updateUserIdDisplay(currentUserId);
+            setupDragAndDrop();
+            renderModules();
+            renderChat();
+
+            await initCloudSyncIfAvailable();
+        }
+
+        function initTheme() {
+            try {
+                const saved = localStorage.getItem("courier_training_theme");
+                const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+                const useDark = saved ? saved === "dark" : prefersDark;
+                document.documentElement.classList.toggle("dark", useDark);
+                document.documentElement.classList.toggle("light", !useDark);
+            } catch (e) {}
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle("dark");
+            document.documentElement.classList.toggle("light", !isDark);
+            try {
+                localStorage.setItem("courier_training_theme", isDark ? "dark" : "light");
+            } catch (e) {}
+        }
+
+        function loadLocalSettings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_SETTINGS);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.autoSpeak === "boolean") state.autoSpeak = parsed.autoSpeak;
+                if (parsed.voice) state.voice = parsed.voice;
+                if (parsed.playbackRate) state.playbackRate = Number(parsed.playbackRate) || 1.0;
+            } catch (e) {}
+        }
+
+        function persistLocalSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify({
+                    autoSpeak: state.autoSpeak,
+                    voice: state.voice,
+                    playbackRate: state.playbackRate
+                }));
+            } catch (e) {}
+        }
+
+        function loadCompletedModules() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_COMPLETED);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) state.completedModuleIds = parsed;
+                }
+            } catch (e) {}
+        }
+
+        function saveCompletedModules() {
+            try {
+                localStorage.setItem(STORAGE_KEY_COMPLETED, JSON.stringify(state.completedModuleIds));
+            } catch (e) {}
+        }
+
+        function loadLocalFallbackModules() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_MODULES);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed;
+                    }
+                }
+            } catch (e) {}
+            return SAMPLE_MODULES.map(m => ({ ...m }));
+        }
+
+        function saveLocalModules() {
+            try {
+                localStorage.setItem(STORAGE_KEY_MODULES, JSON.stringify(state.modules));
+            } catch (e) {
+                showToast("Dosya tarayıcı hafızası için büyük, oturum boyunca aktif kalacak.", "info");
+            }
+        }
+
+        async function initCloudSyncIfAvailable() {
+            const statusDot = document.getElementById("syncStatusDot");
+            const statusText = document.getElementById("syncStatusText");
+
+            if (typeof __firebase_config === "undefined" || !__firebase_config) {
+                statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+                statusText.textContent = "Tarayıcı Kaydı Aktif";
+                return;
+            }
+
+            try {
+                statusDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0";
+                statusText.textContent = "Ortak süreç kütüphanesi bağlanıyor...";
+
+                const firebaseConfig = typeof __firebase_config === "string"
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (auth.currentUser) {
+                    currentUserId = auth.currentUser.uid;
+                    updateUserIdDisplay(currentUserId);
+                }
+
+                const modulesCol = collection(db, "artifacts", appId, "public", "data", PUBLIC_COLLECTION_NAME);
+                unsubscribeModules = onSnapshot(modulesCol, (snapshot) => {
+                    cloudEnabled = true;
+                    statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+                    statusText.textContent = "Ekip Kütüphanesi Canlı";
+
+                    const cloudModules = [];
+                    snapshot.forEach(docSnap => {
+                        cloudModules.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    cloudModules.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+                    if (cloudModules.length > 0) {
+                        state.modules = cloudModules;
+                        const existingIds = new Set(cloudModules.map(m => m.id));
+                        state.selectedModuleIds = state.selectedModuleIds.filter(id => existingIds.has(id));
+                        if (state.selectedModuleIds.length === 0) {
+                            state.selectedModuleIds = [cloudModules[0].id];
+                        }
+                        renderModules();
+                    }
+                }, () => {
+                    cloudEnabled = false;
+                    statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+                    statusText.textContent = "Yerel Kayıt Aktif";
+                });
+            } catch (err) {
+                cloudEnabled = false;
+                statusDot.className = "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+                statusText.textContent = "Yerel Kayıt Aktif";
+            }
+        }
+
+        function updateUserIdDisplay(uid) {
+            const sideEl = document.getElementById("sidebarUserId");
+            const modalEl = document.getElementById("modalUserId");
+            if (sideEl) sideEl.textContent = uid;
+            if (modalEl) modalEl.textContent = uid;
+        }
+
+        /* =====================================================================
+           3. SIDEBAR, PROCESS MODULES & TRAINING PROGRESS
+           ===================================================================== */
+        function toggleSidebar(open) {
+            const sidebar = document.getElementById("sidebar");
+            const backdrop = document.getElementById("sidebarBackdrop");
+            if (open) {
+                sidebar.classList.remove("-translate-x-full");
+                backdrop.classList.remove("hidden");
+            } else {
+                sidebar.classList.add("-translate-x-full");
+                backdrop.classList.add("hidden");
+            }
+        }
+
+        function updateProgressUI() {
+            const total = state.modules.length;
+            const validIds = new Set(state.modules.map(m => m.id));
+            const completedCount = state.completedModuleIds.filter(id => validIds.has(id)).length;
+            const pct = total > 0 ? Math.round((completedCount / total) * 100) : 0;
+
+            const badge = document.getElementById("progressBadge");
+            const fill = document.getElementById("progressBarFill");
+            if (badge) badge.textContent = `${completedCount} / ${total} Tamamlandı`;
+            if (fill) fill.style.width = `${pct}%`;
+        }
+
+        function toggleModuleCompleted(id) {
+            if (state.completedModuleIds.includes(id)) {
+                state.completedModuleIds = state.completedModuleIds.filter(item => item !== id);
+                showToast("Modül tamamlandı işareti kaldırıldı.", "info");
+            } else {
+                state.completedModuleIds.push(id);
+                showToast("Tebrikler! Bu kurye süreci tamamlandı olarak işaretlendi.", "success");
+            }
+            saveCompletedModules();
+            renderModules();
+        }
+
+        function renderModules() {
+            const listEl = document.getElementById("moduleList");
+            const countEl = document.getElementById("moduleCount");
+            const selectAllBtn = document.getElementById("selectAllBtn");
+
+            countEl.textContent = state.modules.length;
+            const allSelected = state.modules.length > 0 && state.selectedModuleIds.length === state.modules.length;
+            selectAllBtn.textContent = allSelected ? "Seçimi Temizle" : "Tümünü Seç";
+            updateProgressUI();
+
+            if (state.modules.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-6 text-center rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
+                        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Henüz süreç modülü yok</p>
+                        <p class="text-[11px] text-slate-400">Yukarıdan kendi kurye talimatlarınızı, PDF veya notlarınızı yükleyin.</p>
+                    </div>
+                `;
+                updateActiveContextHeader();
+                return;
+            }
+
+            listEl.innerHTML = state.modules.map(mod => {
+                const isSelected = state.selectedModuleIds.includes(mod.id);
+                const isCompleted = state.completedModuleIds.includes(mod.id);
+                const typeBadge = mod.type === "pdf"
+                    ? "PDF"
+                    : mod.type === "image"
+                        ? "Görsel"
+                        : "Talimat";
+                const snippet = mod.type === "text"
+                    ? escapeHtml((mod.content || "").replace(/\s+/g, " ").slice(0, 72))
+                    : escapeHtml(mod.fileName || "Ekli süreç dosyası");
+
+                return `
+                    <div onclick="toggleModuleSelection('${escapeJs(mod.id)}')"
+                         class="group relative p-3 rounded-xl border cursor-pointer transition-all ${
+                             isSelected
+                                 ? "bg-courier-50/90 dark:bg-courier-950/40 border-courier-400 dark:border-courier-600 shadow-xs"
+                                 : "bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700"
+                         }">
+                        <div class="flex items-start gap-2.5">
+                            <div class="mt-0.5 w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                                isSelected
+                                    ? "bg-courier-600 border-courier-600 text-white"
+                                    : "border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800"
+                            }">
+                                ${isSelected ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ""}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center flex-wrap gap-1.5 mb-0.5 pr-12">
+                                    <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 truncate max-w-[115px]">
+                                        ${escapeHtml(mod.category || "Operasyon")}
+                                    </span>
+                                    <span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-courier-100/80 dark:bg-courier-900/50 text-courier-700 dark:text-courier-300">
+                                        ${typeBadge}
+                                    </span>
+                                    ${isCompleted ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300">Tamamlandı</span>` : ""}
+                                </div>
+                                <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate pr-10">
+                                    ${escapeHtml(mod.title)}
+                                </h4>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                    ${snippet}
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Action Icons: Mark Complete & Delete -->
+                        <div class="absolute top-2.5 right-2 flex items-center gap-0.5">
+                            <button type="button"
+                                    onclick="event.stopPropagation(); toggleModuleCompleted('${escapeJs(mod.id)}')"
+                                    title="${isCompleted ? 'Tamamlandı işaretini kaldır' : 'Öğrenildi / Tamamlandı olarak işaretle'}"
+                                    class="p-1.5 rounded-lg transition-all ${
+                                        isCompleted
+                                            ? "text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60"
+                                            : "text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/60"
+                                    }">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </button>
+                            <button type="button"
+                                    onclick="event.stopPropagation(); deleteModulePrompt('${escapeJs(mod.id)}')"
+                                    title="Modülü sil"
+                                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-all">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            updateActiveContextHeader();
+        }
+
+        function updateActiveContextHeader() {
+            const titleEl = document.getElementById("activeContextTitle");
+            const subEl = document.getElementById("activeContextSubtitle");
+            const active = getSelectedModules();
+
+            if (active.length === 0) {
+                titleEl.textContent = "Genel Kurye Eğitim Modu";
+                subEl.textContent = "Soldan bir süreç modülü seçebilir veya doğrudan saha sorusu sorabilirsiniz";
+            } else if (active.length === 1) {
+                titleEl.textContent = active[0].title;
+                subEl.textContent = `${active[0].category || "Operasyon"} • Sesli eğitim & senaryo pratiği aktif`;
+            } else {
+                titleEl.textContent = `${active.length} Kurye Süreci Seçili`;
+                subEl.textContent = active.map(m => m.title).join(", ");
+            }
+        }
+
+        function getSelectedModules() {
+            return state.modules.filter(m => state.selectedModuleIds.includes(m.id));
+        }
+
+        function toggleModuleSelection(id) {
+            if (state.selectedModuleIds.includes(id)) {
+                state.selectedModuleIds = state.selectedModuleIds.filter(item => item !== id);
+            } else {
+                state.selectedModuleIds.push(id);
+            }
+            renderModules();
+        }
+
+        function toggleSelectAllModules() {
+            if (state.selectedModuleIds.length === state.modules.length) {
+                state.selectedModuleIds = [];
+            } else {
+                state.selectedModuleIds = state.modules.map(m => m.id);
+            }
+            renderModules();
+        }
+
+        function deleteModulePrompt(id) {
+            const mod = state.modules.find(m => m.id === id);
+            if (!mod) return;
+            openConfirmModal(
+                "Süreç Modülünü Sil",
+                `"${mod.title}" modülünü listeden kaldırmak istediğinize emin misiniz?`,
+                async () => {
+                    try {
+                        if (cloudEnabled && db && !id.startsWith("courier-sample-") && !id.startsWith("local-")) {
+                            await deleteDoc(doc(db, "artifacts", appId, "public", "data", PUBLIC_COLLECTION_NAME, id));
+                        }
+                        state.modules = state.modules.filter(m => m.id !== id);
+                        state.selectedModuleIds = state.selectedModuleIds.filter(item => item !== id);
+                        state.completedModuleIds = state.completedModuleIds.filter(item => item !== id);
+                        saveLocalModules();
+                        saveCompletedModules();
+                        renderModules();
+                        showToast("Süreç modülü silindi.", "info");
+                    } catch (err) {
+                        showToast("Modül silinirken bir sorun oluştu.", "error");
+                    }
+                }
+            );
+        }
+
+        /* =====================================================================
+           4. FILE UPLOAD & ADD NEW COURIER PROCESS MODULE
+           ===================================================================== */
+        function openAddModal() {
+            document.getElementById("moduleTitleInput").value = "";
+            document.getElementById("moduleCategoryInput").value = "";
+            document.getElementById("moduleTextInput").value = "";
+            clearPendingFile();
+            switchAddTab("file");
+            const modal = document.getElementById("addModuleModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById("addModuleModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function switchAddTab(tab) {
+            state.activeTab = tab;
+            const fileBtn = document.getElementById("tabFileBtn");
+            const textBtn = document.getElementById("tabTextBtn");
+            const filePanel = document.getElementById("addFilePanel");
+            const textPanel = document.getElementById("addTextPanel");
+
+            const activeClasses = ["bg-white", "dark:bg-slate-700", "text-slate-900", "dark:text-white", "shadow-xs"];
+            const inactiveClasses = ["text-slate-500", "dark:text-slate-400"];
+
+            if (tab === "file") {
+                fileBtn.classList.add(...activeClasses);
+                fileBtn.classList.remove(...inactiveClasses);
+                textBtn.classList.remove(...activeClasses);
+                textBtn.classList.add(...inactiveClasses);
+                filePanel.classList.remove("hidden");
+                textPanel.classList.add("hidden");
+            } else {
+                textBtn.classList.add(...activeClasses);
+                textBtn.classList.remove(...inactiveClasses);
+                fileBtn.classList.remove(...activeClasses);
+                fileBtn.classList.add(...inactiveClasses);
+                textPanel.classList.remove("hidden");
+                filePanel.classList.add("hidden");
+            }
+        }
+
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById("dropZone");
+            if (!dropZone) return;
+
+            ["dragenter", "dragover"].forEach(ev => {
+                dropZone.addEventListener(ev, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.add("border-courier-500", "bg-courier-50/50", "dark:bg-courier-950/30");
+                });
+            });
+
+            ["dragleave", "drop"].forEach(ev => {
+                dropZone.addEventListener(ev, (e) => {
+                    e.preventDefault();
+                    dropZone.classList.remove("border-courier-500", "bg-courier-50/50", "dark:bg-courier-950/30");
+                });
+            });
+
+            dropZone.addEventListener("drop", (e) => {
+                const file = e.dataTransfer?.files?.[0];
+                if (file) processUploadedFile(file);
+            });
+        }
+
+        function handleFileInputChange(event) {
+            const file = event.target?.files?.[0];
+            if (file) processUploadedFile(file);
+        }
+
+        function processUploadedFile(file) {
+            const maxSizeBytes = 3.5 * 1024 * 1024;
+            if (file.size > maxSizeBytes) {
+                showToast("Dosya boyutu en fazla 3.5 MB olmalıdır.", "error");
+                return;
+            }
+
+            const titleInput = document.getElementById("moduleTitleInput");
+            if (!titleInput.value.trim()) {
+                titleInput.value = file.name.replace(/\.[^/.]+$/, "");
+            }
+
+            const ext = (file.name.split(".").pop() || "").toLowerCase();
+            const isText = ["txt", "md", "csv", "json"].includes(ext) || file.type.startsWith("text/");
+            const isPdf = ext === "pdf" || file.type === "application/pdf";
+            const isImage = file.type.startsWith("image/");
+
+            if (!isText && !isPdf && !isImage) {
+                showToast("Desteklenmeyen dosya türü. PDF, ekran görüntüsü veya metin dosyası seçin.", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            if (isText) {
+                reader.onload = () => {
+                    state.pendingFile = {
+                        name: file.name,
+                        size: file.size,
+                        type: "text",
+                        mimeType: "text/plain",
+                        content: String(reader.result || "")
+                    };
+                    showSelectedFileCard();
+                };
+                reader.readAsText(file, "UTF-8");
+            } else {
+                reader.onload = () => {
+                    const dataUrl = String(reader.result || "");
+                    const base64 = dataUrl.includes(",") ? dataUrl.split(",")[1] : dataUrl;
+                    state.pendingFile = {
+                        name: file.name,
+                        size: file.size,
+                        type: isPdf ? "pdf" : "image",
+                        mimeType: isPdf ? "application/pdf" : (file.type || "image/png"),
+                        base64
+                    };
+                    showSelectedFileCard();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function showSelectedFileCard() {
+            if (!state.pendingFile) return;
+            const card = document.getElementById("selectedFileCard");
+            document.getElementById("selectedFileName").textContent = state.pendingFile.name;
+            const kb = Math.max(1, Math.round(state.pendingFile.size / 1024));
+            document.getElementById("selectedFileMeta").textContent = `${kb} KB • Yüklemeye Hazır`;
+            card.classList.remove("hidden");
+        }
+
+        function clearPendingFile() {
+            state.pendingFile = null;
+            const input = document.getElementById("fileUploadInput");
+            if (input) input.value = "";
+            const card = document.getElementById("selectedFileCard");
+            if (card) card.classList.add("hidden");
+        }
+
+        async function saveNewModule() {
+            const title = document.getElementById("moduleTitleInput").value.trim();
+            const category = document.getElementById("moduleCategoryInput").value.trim() || "Operasyon";
+
+            if (!title) {
+                showToast("Lütfen bir süreç veya modül başlığı girin.", "error");
+                return;
+            }
+
+            let newModule = null;
+            if (state.activeTab === "file") {
+                if (!state.pendingFile) {
+                    showToast("Lütfen önce bir dosya seçin veya metin sekmesine geçin.", "error");
+                    return;
+                }
+                newModule = {
+                    id: "local-" + Date.now(),
+                    title,
+                    category,
+                    type: state.pendingFile.type,
+                    mimeType: state.pendingFile.mimeType,
+                    fileName: state.pendingFile.name,
+                    content: state.pendingFile.content || "",
+                    base64: state.pendingFile.base64 || "",
+                    createdAt: Date.now()
+                };
+            } else {
+                const textContent = document.getElementById("moduleTextInput").value.trim();
+                if (!textContent) {
+                    showToast("Lütfen süreç talimatlarını veya kurye kurallarını yapıştırın.", "error");
+                    return;
+                }
+                newModule = {
+                    id: "local-" + Date.now(),
+                    title,
+                    category,
+                    type: "text",
+                    mimeType: "text/plain",
+                    content: textContent,
+                    createdAt: Date.now()
+                };
+            }
+
+            try {
+                const payloadSize = (newModule.base64?.length || 0) + (newModule.content?.length || 0);
+                if (cloudEnabled && db && payloadSize < 850000) {
+                    const { id, ...docData } = newModule;
+                    const docRef = await addDoc(collection(db, "artifacts", appId, "public", "data", PUBLIC_COLLECTION_NAME), docData);
+                    state.selectedModuleIds = [docRef.id];
+                } else {
+                    state.modules.unshift(newModule);
+                    state.selectedModuleIds = [newModule.id];
+                    saveLocalModules();
+                    renderModules();
+                }
+
+                closeAddModal();
+                toggleSidebar(false);
+                showToast(`"${title}" süreç modüllerine eklendi!`, "success");
+            } catch (err) {
+                state.modules.unshift(newModule);
+                state.selectedModuleIds = [newModule.id];
+                saveLocalModules();
+                renderModules();
+                closeAddModal();
+                showToast(`"${title}" yerel olarak eklendi!`, "success");
+            }
+        }
+
+        function openPreviewModal() {
+            const active = getSelectedModules();
+            const body = document.getElementById("previewModalBody");
+
+            if (active.length === 0) {
+                body.innerHTML = `<p class="text-xs text-slate-500">Şu anda seçili bir süreç modülü bulunmuyor. Sol menüden bir modül işaretleyebilirsiniz.</p>`;
+            } else {
+                body.innerHTML = active.map(mod => {
+                    let previewHtml = "";
+                    if (mod.type === "image" && mod.base64) {
+                        previewHtml = `<img src="data:${mod.mimeType};base64,${mod.base64}" alt="${escapeHtml(mod.title)}" class="rounded-xl max-h-72 object-contain border border-slate-200 dark:border-slate-700">`;
+                    } else if (mod.type === "pdf") {
+                        previewHtml = `<div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs text-slate-600 dark:text-slate-300">PDF Dokümanı: <strong>${escapeHtml(mod.fileName || mod.title)}</strong> (Eğitmen asistan bu PDF'in tüm adımlarını okuyup sesli olarak anlatır.)</div>`;
+                    } else {
+                        previewHtml = `<pre class="whitespace-pre-wrap font-sans text-xs text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/70 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 max-h-60 overflow-y-auto">${escapeHtml(mod.content || "")}</pre>`;
+                    }
+                    return `
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-courier-100 dark:bg-courier-900/60 text-courier-700 dark:text-courier-300">${escapeHtml(mod.category || "Operasyon")}</span>
+                                <h4 class="font-bold text-sm">${escapeHtml(mod.title)}</h4>
+                            </div>
+                            ${previewHtml}
+                        </div>
+                    `;
+                }).join(`<hr class="border-slate-200 dark:border-slate-800">`);
+            }
+
+            const modal = document.getElementById("previewModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById("previewModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        /* =====================================================================
+           5. SHARE & VERCEL DEPLOYMENT MODAL
+           ===================================================================== */
+        function openShareModal(initialTab = "link") {
+            document.getElementById("shareLinkInput").value = window.location.href;
+            document.getElementById("proxyCodePreview").textContent = PROXY_CODE_TEMPLATE;
+            switchShareTab(initialTab);
+            const modal = document.getElementById("shareModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById("shareModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function switchShareTab(tab) {
+            const linkBtn = document.getElementById("shareTabLinkBtn");
+            const deployBtn = document.getElementById("shareTabDeployBtn");
+            const linkPanel = document.getElementById("shareLinkPanel");
+            const deployPanel = document.getElementById("shareDeployPanel");
+
+            const activeClass = ["bg-white", "dark:bg-slate-700", "text-slate-900", "dark:text-white", "shadow-xs"];
+            const inactiveClass = ["text-slate-500", "dark:text-slate-400"];
+
+            if (tab === "deploy") {
+                deployBtn.classList.add(...activeClass);
+                deployBtn.classList.remove(...inactiveClass);
+                linkBtn.classList.remove(...activeClass);
+                linkBtn.classList.add(...inactiveClass);
+                deployPanel.classList.remove("hidden");
+                linkPanel.classList.add("hidden");
+            } else {
+                linkBtn.classList.add(...activeClass);
+                linkBtn.classList.remove(...inactiveClass);
+                deployBtn.classList.remove(...activeClass);
+                deployBtn.classList.add(...inactiveClass);
+                linkPanel.classList.remove("hidden");
+                deployPanel.classList.add("hidden");
+            }
+        }
+
+        function copyProxyCode() {
+            copyTextToClipboard(PROXY_CODE_TEMPLATE, "api/gemini.js kodu kopyalandı!");
+        }
+
+        function downloadProxyFile() {
+            try {
+                const blob = new Blob([PROXY_CODE_TEMPLATE], { type: "application/javascript;charset=utf-8" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.download = "gemini.js";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast("gemini.js indirildi! 'api' klasörünün içine koyabilirsiniz.", "success");
+            } catch (e) {
+                showToast("İndirme başarısız, 'Kodu Kopyala' butonunu kullanabilirsiniz.", "error");
+            }
+        }
+
+        function copyShareLink() {
+            copyTextToClipboard(window.location.href, "Paylaşım linki kopyalandı!");
+        }
+
+        function copyUserId() {
+            copyTextToClipboard(currentUserId, "Oturum kimliği kopyalandı!");
+        }
+
+        /* =====================================================================
+           6. CHAT UI, MARKDOWN RENDERING & COURIER QUICK ACTIONS
+           ===================================================================== */
+        function renderChat() {
+            const container = document.getElementById("chatMessages");
+
+            if (state.messages.length === 0 && !state.isGenerating) {
+                container.innerHTML = `
+                    <div class="py-10 sm:py-14 text-center max-w-xl mx-auto space-y-5">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-courier-500 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-courier-500/25">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/>
+                            </svg>
+                        </div>
+                        <div class="space-y-2">
+                            <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">Kurye Süreç Eğitimine Hoş Geldin!</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                                Sol menüden kendi şirketinin <strong>teslimat, zimmet, POS veya iade</strong> talimatlarını yükle. İster yazarak ister mikrofona konuşarak sor; operasyon eğitmenin <strong>sesli olarak</strong> anlatsın.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left pt-2">
+                            <button onclick="triggerQuickAction('summarize')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-courier-400 transition-all shadow-xs">
+                                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Seçili Süreci Sesli Dinle</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Adım adım saha akışını hızlıca özetlesin</p>
+                            </button>
+                            <button onclick="triggerQuickAction('scenario')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-courier-400 transition-all shadow-xs">
+                                <p class="text-xs font-bold text-slate-800 dark:text-slate-100">Gerçek Saha Senaryosu Pratiği</p>
+                                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Örnek bir müşteri/paket durumu sorup seni değerlendirsin</p>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = state.messages.map(msg => {
+                if (msg.role === "user") {
+                    return `
+                        <div class="flex justify-end">
+                            <div class="max-w-[85%] sm:max-w-[75%] rounded-2xl rounded-tr-sm bg-courier-600 text-white px-4 py-3 text-sm leading-relaxed shadow-sm">
+                                ${escapeHtml(msg.text).replace(/\n/g, "<br>")}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                const isPlaying = activeAudioMsgId === msg.id;
+                const isLoadingAudio = msg.audioLoading === true;
+
+                return `
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-courier-500 to-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0 max-w-[90%] sm:max-w-[82%] space-y-2">
+                            <div class="rounded-2xl rounded-tl-sm bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-4 py-3.5 text-sm text-slate-800 dark:text-slate-100 shadow-xs prose-chat">
+                                ${formatMarkdown(msg.text)}
+                            </div>
+                            <div class="flex items-center gap-2 pl-1">
+                                <button type="button"
+                                        onclick="toggleMessageAudio('${escapeJs(msg.id)}')"
+                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                                            isPlaying
+                                                ? "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800"
+                                                : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-courier-100 dark:hover:bg-courier-950/60 hover:text-courier-700 dark:hover:text-courier-300"
+                                        }">
+                                    ${isLoadingAudio
+                                        ? `<span class="w-3 h-3 rounded-full border-2 border-courier-500 border-t-transparent animate-spin"></span><span>Ses hazırlanıyor...</span>`
+                                        : isPlaying
+                                            ? `<span class="flex items-end gap-0.5 h-3"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span><span>Durdur</span>`
+                                            : `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/></svg><span>Sesli Dinle</span>`
+                                    }
+                                </button>
+                                <button type="button"
+                                        onclick="copyMessageText('${escapeJs(msg.id)}')"
+                                        class="px-2.5 py-1.5 rounded-full text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                    Kopyala
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            if (state.isGenerating) {
+                html += `
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-courier-500 to-amber-500 text-white flex items-center justify-center shrink-0 shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/>
+                            </svg>
+                        </div>
+                        <div class="rounded-2xl rounded-tl-sm bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-4 py-3.5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                            <span>Operasyon eğitmeni hazırlıyor</span>
+                            <span class="flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-courier-500 typing-dot"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-courier-500 typing-dot"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-courier-500 typing-dot"></span>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            scrollToChatBottom();
+        }
+
+        function scrollToChatBottom() {
+            const chatContainer = document.getElementById("chatContainer");
+            if (chatContainer) {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }
+        }
+
+        function triggerQuickAction(action) {
+            const prompts = {
+                summarize: "Seçili kurye süreci modülünü sahada çalışan bir kuryenin kolayca aklında tutabileceği şekilde akıcı ve sesli dinlemeye uygun olarak özetler misin?",
+                scenario: "Seçili kurye sürecinden gerçek bir saha senaryosu veya müşteri durumu oluşturup bana 'Bu durumda ne yaparsın?' diye 1 soru sor. Cevabımı bekle, hemen çözümü söyleme.",
+                checklist: "Seçili süreç için kuryenin sahada sırayla uygulayacağı kısa ve net bir adım adım kontrol listesi (checklist) çıkarır mısın?",
+                rules: "Seçili süreçte kuryelerin kesinlikle dikkat etmesi gereken kritik kurallar, yapılmaması gereken hatalar ve ceza/sorun doğurabilecek noktalar nelerdir?"
+            };
+            const promptText = prompts[action];
+            if (promptText) sendQuestion(promptText);
+        }
+
+        function requestClearChat() {
+            if (state.messages.length === 0) {
+                showToast("Sohbet zaten temiz.", "info");
+                return;
+            }
+            openConfirmModal(
+                "Sohbeti Temizle",
+                "Mevcut tüm eğitim soru-cevap geçmişi silinecek. Yüklediğiniz kurye süreç modülleri korunacaktır.",
+                () => {
+                    stopCurrentAudio();
+                    state.messages = [];
+                    renderChat();
+                    showToast("Sohbet temizlendi.", "info");
+                }
+            );
+        }
+
+        /* =====================================================================
+           7. QUESTION SUBMISSION & GEMINI TEXT GENERATION (COURIER TRAINER)
+           ===================================================================== */
+        function handleInputKeydown(event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                handleQuestionSubmit(event);
+            }
+        }
+
+        function autoResizeTextarea(el) {
+            el.style.height = "auto";
+            el.style.height = Math.min(el.scrollHeight, 144) + "px";
+        }
+
+        function handleQuestionSubmit(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById("questionInput");
+            const question = input.value.trim();
+            if (!question || state.isGenerating) return;
+
+            if (isRecording) stopVoiceInput();
+
+            input.value = "";
+            autoResizeTextarea(input);
+            sendQuestion(question);
+        }
+
+        async function sendQuestion(questionText) {
+            if (state.isGenerating) return;
+
+            stopCurrentAudio();
+            state.messages.push({
+                id: "u-" + Date.now(),
+                role: "user",
+                text: questionText
+            });
+            state.isGenerating = true;
+            document.getElementById("sendBtn").disabled = true;
+            renderChat();
+
+            try {
+                const replyText = await generateCourierAnswer(questionText);
+                const assistantMsg = {
+                    id: "a-" + Date.now(),
+                    role: "assistant",
+                    text: replyText,
+                    audioUrl: null,
+                    audioLoading: false
+                };
+                state.messages.push(assistantMsg);
+                state.isGenerating = false;
+                renderChat();
+
+                if (state.autoSpeak) {
+                    playMessageAudio(assistantMsg.id);
+                }
+            } catch (err) {
+                state.isGenerating = false;
+                renderChat();
+                if (err && err.code === "PROXY_REQUIRED") {
+                    showToast("Dış linkte çalışması için Vercel sunucu kurulumu gerekli. Üstteki 'Paylaş' butonuna tıklayın.", "error");
+                } else {
+                    showToast("Cevap alınırken bir bağlantı sorunu oluştu. Lütfen tekrar deneyin.", "error");
+                }
+            } finally {
+                document.getElementById("sendBtn").disabled = false;
+            }
+        }
+
+        async function generateCourierAnswer(userQuestion) {
+            const activeModules = getSelectedModules();
+
+            const systemInstructionText = [
+                "Sen deneyimli, net ve yol gösterici bir Türkçe Kurye Operasyon ve Saha Eğitmenisin.",
+                "Cevapların kulaklıktan veya telefondan sesli olarak dinleneceği için sade, akıcı, günlük iş diline uygun ve hemen uygulanabilir cümleler kur.",
+                "Kullanıcının yüklediği ve seçtiği kurye süreç dokümanlarına (teslimat, zimmet, tahsilat, iade, müşteri iletişimi vb.) öncelikli olarak bağlı kal; dokümanda yer almayan genel bir saha sorusuysa güvenli ve profesyonel kurye standartlarına göre yardımcı ol.",
+                "Eğer kullanıcıdan bir saha senaryosu cevabı geldiyse, doğru yaptığı noktaları tebrik et, eksik veya riskli bir nokta varsa nazikçe ve net şekilde düzelt.",
+                "Karmaşık semboller veya uzun tablolar kullanma; kısa, net maddeler ve akıcı konuşma paragrafları tercih et."
+            ].join(" ");
+
+            const contents = [];
+            if (activeModules.length > 0) {
+                const contextParts = [{ text: "Aşağıdaki dokümanlar kuryenin eğitim aldığı resmi şirket/süreç talimatlarıdır:" }];
+                for (const mod of activeModules) {
+                    if (mod.type === "text") {
+                        contextParts.push({
+                            text: `\n--- SÜREÇ MODÜLÜ: ${mod.title} (${mod.category || "Operasyon"}) ---\n${mod.content || ""}`
+                        });
+                    } else if ((mod.type === "pdf" || mod.type === "image") && mod.base64) {
+                        contextParts.push({
+                            text: `\n--- EKLİ TALİMAT DOSYASI: ${mod.title} (${mod.category || "Operasyon"}) ---`
+                        });
+                        contextParts.push({
+                            inlineData: {
+                                mimeType: mod.mimeType,
+                                data: mod.base64
+                            }
+                        });
+                    }
+                }
+                contents.push({ role: "user", parts: contextParts });
+                contents.push({
+                    role: "model",
+                    parts: [{ text: "Anlaşıldı. Bu kurye süreç talimatlarını inceledim. Saha çalışanının sorularını bu kurallara göre net, pratik ve sesli anlatıma uygun şekilde yanıtlamaya hazırım." }]
+                });
+            }
+
+            // Include recent conversation history (last 8 messages)
+            const recentHistory = state.messages.slice(-9, -1);
+            for (const msg of recentHistory) {
+                contents.push({
+                    role: msg.role === "user" ? "user" : "model",
+                    parts: [{ text: msg.text }]
+                });
+            }
+
+            contents.push({
+                role: "user",
+                parts: [{ text: userQuestion }]
+            });
+
+            const payload = {
+                contents,
+                systemInstruction: {
+                    parts: [{ text: systemInstructionText }]
+                }
+            };
+
+            let data;
+            try {
+                data = await callGeminiApi(TEXT_MODEL_NAME, TEXT_MODEL_URL, payload);
+            } catch (err) {
+                if (err && err.code !== "PROXY_REQUIRED" && state.useSameOriginProxy) {
+                    const fallbackUrl = `https://generativelanguage.googleapis.com/v1beta/models/${FALLBACK_TEXT_MODEL_NAME}:generateContent?key=${apiKey}`;
+                    data = await callGeminiApi(FALLBACK_TEXT_MODEL_NAME, fallbackUrl, payload);
+                } else {
+                    throw err;
+                }
+            }
+
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) {
+                throw new Error("Model yanıtı boş döndü.");
+            }
+            return text.trim();
+        }
+
+        /* =====================================================================
+           8. VOICE OUTPUT (GEMINI TTS + BROWSER SPEECH FALLBACK)
+           ===================================================================== */
+        function syncVoiceControlsUI() {
+            const toggleBtn = document.getElementById("autoSpeakToggle");
+            const knob = document.getElementById("autoSpeakKnob");
+            const voiceSelect = document.getElementById("voiceSelect");
+            const speedSelect = document.getElementById("speedSelect");
+
+            toggleBtn.setAttribute("aria-checked", String(state.autoSpeak));
+            toggleBtn.classList.toggle("bg-courier-600", state.autoSpeak);
+            toggleBtn.classList.toggle("bg-slate-300", !state.autoSpeak);
+            toggleBtn.classList.toggle("dark:bg-slate-700", !state.autoSpeak);
+            knob.classList.toggle("translate-x-6", state.autoSpeak);
+            knob.classList.toggle("translate-x-1", !state.autoSpeak);
+
+            voiceSelect.value = state.voice;
+            speedSelect.value = String(state.playbackRate);
+        }
+
+        function toggleAutoSpeak() {
+            state.autoSpeak = !state.autoSpeak;
+            syncVoiceControlsUI();
+            persistLocalSettings();
+        }
+
+        function saveVoiceSettings() {
+            state.voice = document.getElementById("voiceSelect").value;
+            state.messages.forEach(m => {
+                if (m.audioUrl) {
+                    URL.revokeObjectURL(m.audioUrl);
+                    m.audioUrl = null;
+                }
+            });
+            persistLocalSettings();
+        }
+
+        function updatePlaybackRate() {
+            state.playbackRate = Number(document.getElementById("speedSelect").value) || 1.0;
+            if (currentAudio) {
+                currentAudio.playbackRate = state.playbackRate;
+            }
+            persistLocalSettings();
+        }
+
+        function toggleMessageAudio(msgId) {
+            if (activeAudioMsgId === msgId) {
+                stopCurrentAudio();
+                return;
+            }
+            playMessageAudio(msgId);
+        }
+
+        async function playMessageAudio(msgId) {
+            const msg = state.messages.find(m => m.id === msgId);
+            if (!msg) return;
+
+            stopCurrentAudio();
+
+            if (msg.audioUrl) {
+                startHtmlAudio(msg.audioUrl, msg.id);
+                return;
+            }
+
+            msg.audioLoading = true;
+            renderChat();
+
+            const cleanText = stripMarkdownForSpeech(msg.text).slice(0, 2200);
+            const payload = {
+                contents: [{
+                    parts: [{ text: `Aşağıdaki kurye operasyon eğitim anlatımını net, doğal ve anlaşılır bir Türkçe eğitmen tonuyla seslendir:\n\n${cleanText}` }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: {
+                                voiceName: state.voice || "Kore"
+                            }
+                        }
+                    }
+                }
+            };
+
+            try {
+                let result;
+                try {
+                    result = await callGeminiApi(TTS_MODEL_NAME, TTS_MODEL_URL, payload);
+                } catch (primaryTtsErr) {
+                    if (state.useSameOriginProxy) {
+                        const fallbackTtsUrl = `https://generativelanguage.googleapis.com/v1beta/models/${FALLBACK_TTS_MODEL_NAME}:generateContent?key=${apiKey}`;
+                        result = await callGeminiApi(FALLBACK_TTS_MODEL_NAME, fallbackTtsUrl, payload);
+                    } else {
+                        throw primaryTtsErr;
+                    }
+                }
+
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType || "audio/L16;rate=24000";
+
+                if (!audioData) {
+                    throw new Error("Ses verisi alınamadı.");
+                }
+
+                const wavBlob = mimeType.toLowerCase().includes("l16") || mimeType.toLowerCase().includes("pcm")
+                    ? pcmBase64ToWavBlob(audioData, extractSampleRate(mimeType))
+                    : base64ToBlob(audioData, mimeType);
+
+                msg.audioUrl = URL.createObjectURL(wavBlob);
+                msg.audioLoading = false;
+                startHtmlAudio(msg.audioUrl, msg.id);
+            } catch (err) {
+                msg.audioLoading = false;
+                renderChat();
+                speakWithBrowserFallback(cleanText, msg.id);
+            }
+        }
+
+        function startHtmlAudio(url, msgId) {
+            try {
+                const audio = new Audio(url);
+                audio.playbackRate = state.playbackRate;
+                currentAudio = audio;
+                activeAudioMsgId = msgId;
+                updateGlobalStopButton(true);
+                renderChat();
+
+                audio.onended = () => {
+                    if (activeAudioMsgId === msgId) stopCurrentAudio();
+                };
+                audio.onerror = () => stopCurrentAudio();
+                audio.play().catch(() => {
+                    stopCurrentAudio();
+                    showToast("Otomatik ses başlatılamadı; 'Sesli Dinle' butonuna tıklayabilirsiniz.", "info");
+                });
+            } catch (e) {
+                stopCurrentAudio();
+            }
+        }
+
+        function speakWithBrowserFallback(text, msgId) {
+            if (!("speechSynthesis" in window)) {
+                showToast("Sesli okuma şu an kullanılamıyor.", "error");
+                return;
+            }
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = "tr-TR";
+                utterance.rate = state.playbackRate;
+                usingBrowserSpeech = true;
+                activeAudioMsgId = msgId;
+                updateGlobalStopButton(true);
+                renderChat();
+
+                utterance.onend = () => stopCurrentAudio();
+                utterance.onerror = () => stopCurrentAudio();
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {
+                stopCurrentAudio();
+            }
+        }
+
+        function stopCurrentAudio() {
+            if (currentAudio) {
+                try {
+                    currentAudio.pause();
+                    currentAudio.currentTime = 0;
+                } catch (e) {}
+                currentAudio = null;
+            }
+            if (usingBrowserSpeech && "speechSynthesis" in window) {
+                try {
+                    window.speechSynthesis.cancel();
+                } catch (e) {}
+                usingBrowserSpeech = false;
+            }
+            activeAudioMsgId = null;
+            updateGlobalStopButton(false);
+            renderChat();
+        }
+
+        function updateGlobalStopButton(visible) {
+            const btn = document.getElementById("globalStopAudioBtn");
+            if (!btn) return;
+            if (visible) {
+                btn.classList.remove("hidden");
+                btn.classList.add("inline-flex");
+            } else {
+                btn.classList.add("hidden");
+                btn.classList.remove("inline-flex");
+            }
+        }
+
+        /* =====================================================================
+           9. VOICE INPUT (WEB SPEECH RECOGNITION)
+           ===================================================================== */
+        function toggleVoiceInput() {
+            if (isRecording) {
+                stopVoiceInput();
+            } else {
+                startVoiceInput();
+            }
+        }
+
+        function startVoiceInput() {
+            const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognitionAPI) {
+                showToast("Tarayıcınız sesli mikrofon girişini desteklemiyor. Chrome veya Edge deneyebilirsiniz.", "error");
+                return;
+            }
+
+            stopCurrentAudio();
+
+            try {
+                speechRecognition = new SpeechRecognitionAPI();
+                speechRecognition.lang = "tr-TR";
+                speechRecognition.interimResults = true;
+                speechRecognition.continuous = false;
+
+                const input = document.getElementById("questionInput");
+                const micBtn = document.getElementById("micBtn");
+                const banner = document.getElementById("recordingBanner");
+
+                speechRecognition.onstart = () => {
+                    isRecording = true;
+                    micBtn.classList.add("bg-rose-600", "text-white", "mic-recording");
+                    micBtn.classList.remove("bg-slate-100", "dark:bg-slate-800", "text-slate-600", "dark:text-slate-300");
+                    banner.classList.remove("hidden");
+                };
+
+                speechRecognition.onresult = (event) => {
+                    let transcript = "";
+                    for (let i = 0; i < event.results.length; i++) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    input.value = transcript;
+                    autoResizeTextarea(input);
+                };
+
+                speechRecognition.onerror = (event) => {
+                    stopVoiceInput();
+                    if (event.error === "not-allowed") {
+                        showToast("Mikrofon izni verilmedi. Tarayıcı ayarlarından izin verin.", "error");
+                    }
+                };
+
+                speechRecognition.onend = () => {
+                    const finalQuestion = input.value.trim();
+                    stopVoiceInput();
+                    if (finalQuestion) {
+                        input.value = "";
+                        autoResizeTextarea(input);
+                        sendQuestion(finalQuestion);
+                    }
+                };
+
+                speechRecognition.start();
+            } catch (err) {
+                stopVoiceInput();
+                showToast("Mikrofon başlatılamadı.", "error");
+            }
+        }
+
+        function stopVoiceInput() {
+            isRecording = false;
+            if (speechRecognition) {
+                try {
+                    speechRecognition.onend = null;
+                    speechRecognition.stop();
+                } catch (e) {}
+                speechRecognition = null;
+            }
+            const micBtn = document.getElementById("micBtn");
+            const banner = document.getElementById("recordingBanner");
+            if (micBtn) {
+                micBtn.classList.remove("bg-rose-600", "text-white", "mic-recording");
+                micBtn.classList.add("bg-slate-100", "dark:bg-slate-800", "text-slate-600", "dark:text-slate-300");
+            }
+            if (banner) {
+                banner.classList.add("hidden");
+            }
+        }
+
+        /* =====================================================================
+           10. NETWORK ROUTING (PREVIEW DIRECT + VERCEL /api/gemini PROXY)
+           ===================================================================== */
+        async function callGeminiApi(modelName, directUrl, payload) {
+            if (state.useSameOriginProxy) {
+                return await fetchJsonWithRetry(DEFAULT_PROXY_PATH, { model: modelName, payload });
+            }
+
+            try {
+                return await fetchJsonWithRetry(directUrl, payload);
+            } catch (err) {
+                const isAuthOrKeyError = err && (err.status === 400 || err.status === 401 || err.status === 403);
+                if (!isAuthOrKeyError) {
+                    throw err;
+                }
+
+                try {
+                    const proxyResult = await fetchJsonWithRetry(DEFAULT_PROXY_PATH, { model: modelName, payload }, 1);
+                    state.useSameOriginProxy = true;
+                    return proxyResult;
+                } catch (proxyErr) {
+                    const deployErr = new Error("Sunucu aracısı bulunamadı.");
+                    deployErr.code = "PROXY_REQUIRED";
+                    throw deployErr;
+                }
+            }
+        }
+
+        async function fetchJsonWithRetry(url, payload, maxRetries = 3) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        return await response.json();
+                    }
+
+                    if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+
+                    const httpErr = new Error(`HTTP ${response.status}`);
+                    httpErr.status = response.status;
+                    httpErr.noRetry = true;
+                    throw httpErr;
+                } catch (err) {
+                    if (err && err.noRetry) throw err;
+                    if (attempt < maxRetries) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    throw err;
+                }
+            }
+        }
+
+        /* =====================================================================
+           11. PCM/WAV AUDIO CONVERSION, MARKDOWN & UI HELPERS
+           ===================================================================== */
+        function extractSampleRate(mimeType) {
+            const match = /rate=(\d+)/i.exec(mimeType || "");
+            return match ? parseInt(match[1], 10) : 24000;
+        }
+
+        function base64ToUint8Array(base64) {
+            const binary = atob(base64);
+            const bytes = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                bytes[i] = binary.charCodeAt(i);
+            }
+            return bytes;
+        }
+
+        function base64ToBlob(base64, mimeType) {
+            return new Blob([base64ToUint8Array(base64)], { type: mimeType });
+        }
+
+        function pcmBase64ToWavBlob(base64, sampleRate = 24000) {
+            const pcmBytes = base64ToUint8Array(base64);
+            const buffer = new ArrayBuffer(44 + pcmBytes.length);
+            const view = new DataView(buffer);
+
+            const writeStr = (offset, str) => {
+                for (let i = 0; i < str.length; i++) {
+                    view.setUint8(offset + i, str.charCodeAt(i));
+                }
+            };
+
+            writeStr(0, "RIFF");
+            view.setUint32(4, 36 + pcmBytes.length, true);
+            writeStr(8, "WAVE");
+            writeStr(12, "fmt ");
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, "data");
+            view.setUint32(40, pcmBytes.length, true);
+
+            new Uint8Array(buffer, 44).set(pcmBytes);
+            return new Blob([buffer], { type: "audio/wav" });
+        }
+
+        function stripMarkdownForSpeech(text) {
+            return String(text || "")
+                .replace(/```[\s\S]*?```/g, " ")
+                .replace(/`([^`]+)`/g, "$1")
+                .replace(/\*\*([^*]+)\*\*/g, "$1")
+                .replace(/\*([^*]+)\*/g, "$1")
+                .replace(/^#+\s+/gm, "")
+                .replace(/^[-*]\s+/gm, "")
+                .replace(/\n{2,}/g, ". ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function formatMarkdown(raw) {
+            let safe = escapeHtml(raw || "");
+            safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+            safe = safe.replace(/`([^`]+)`/g, "<code>$1</code>");
+            safe = safe.replace(/^###\s+(.+)$/gm, "<h4>$1</h4>");
+            safe = safe.replace(/^##\s+(.+)$/gm, "<h3>$1</h3>");
+
+            const lines = safe.split("\n");
+            let out = "";
+            let inUl = false;
+            let inOl = false;
+
+            const closeLists = () => {
+                if (inUl) { out += "</ul>"; inUl = false; }
+                if (inOl) { out += "</ol>"; inOl = false; }
+            };
+
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (/^[-*•]\s+/.test(trimmed)) {
+                    if (inOl) { out += "</ol>"; inOl = false; }
+                    if (!inUl) { out += "<ul>"; inUl = true; }
+                    out += `<li>${trimmed.replace(/^[-*•]\s+/, "")}</li>`;
+                } else if (/^\d+\.\s+/.test(trimmed)) {
+                    if (inUl) { out += "</ul>"; inUl = false; }
+                    if (!inOl) { out += "<ol>"; inOl = true; }
+                    out += `<li>${trimmed.replace(/^\d+\.\s+/, "")}</li>`;
+                } else if (!trimmed) {
+                    closeLists();
+                } else if (trimmed.startsWith("<h3") || trimmed.startsWith("<h4")) {
+                    closeLists();
+                    out += trimmed;
+                } else {
+                    closeLists();
+                    out += `<p>${trimmed}</p>`;
+                }
+            }
+            closeLists();
+            return out;
+        }
+
+        function copyMessageText(msgId) {
+            const msg = state.messages.find(m => m.id === msgId);
+            if (msg) copyTextToClipboard(msg.text, "Anlatım metni kopyalandı!");
+        }
+
+        function copyTextToClipboard(text, successMessage) {
+            try {
+                const ta = document.createElement("textarea");
+                ta.value = text;
+                ta.style.position = "fixed";
+                ta.style.opacity = "0";
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                showToast(successMessage, "success");
+            } catch (e) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(() => showToast(successMessage, "success"))
+                        .catch(() => showToast("Kopyalama başarısız oldu.", "error"));
+                } else {
+                    showToast("Kopyalama başarısız oldu.", "error");
+                }
+            }
+        }
+
+        function openConfirmModal(title, desc, onConfirm) {
+            document.getElementById("confirmModalTitle").textContent = title;
+            document.getElementById("confirmModalDesc").textContent = desc;
+            state.pendingConfirmCallback = onConfirm;
+            const modal = document.getElementById("confirmModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeConfirmModal() {
+            state.pendingConfirmCallback = null;
+            const modal = document.getElementById("confirmModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function confirmModalAction() {
+            const cb = state.pendingConfirmCallback;
+            closeConfirmModal();
+            if (typeof cb === "function") cb();
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toastContainer");
+            const colors = {
+                success: "bg-emerald-600 text-white",
+                error: "bg-rose-600 text-white",
+                info: "bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900"
+            };
+            const el = document.createElement("div");
+            el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-semibold leading-snug transition-all duration-300 ${colors[type] || colors.info}`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transform = "translateY(8px)";
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function escapeJs(str) {
+            return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        }
+
+        /* =====================================================================
+           12. EXPOSE HANDLERS TO GLOBAL WINDOW & START APP
+           ===================================================================== */
+        Object.assign(window, {
+            toggleSidebar,
+            openAddModal,
+            closeAddModal,
+            switchAddTab,
+            handleFileInputChange,
+            clearPendingFile,
+            saveNewModule,
+            toggleSelectAllModules,
+            toggleModuleSelection,
+            toggleModuleCompleted,
+            deleteModulePrompt,
+            openPreviewModal,
+            closePreviewModal,
+            openShareModal,
+            closeShareModal,
+            switchShareTab,
+            copyProxyCode,
+            downloadProxyFile,
+            copyShareLink,
+            copyUserId,
+            toggleAutoSpeak,
+            saveVoiceSettings,
+            updatePlaybackRate,
+            stopCurrentAudio,
+            requestClearChat,
+            closeConfirmModal,
+            confirmModalAction,
+            toggleTheme,
+            triggerQuickAction,
+            toggleVoiceInput,
+            stopVoiceInput,
+            handleQuestionSubmit,
+            handleInputKeydown,
+            autoResizeTextarea,
+            toggleMessageAudio,
+            copyMessageText
+        });
+
+        initApp();
+    </script>
+</body>
+</html>
