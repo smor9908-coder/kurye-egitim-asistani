@@ -1,64 +1,46 @@
-// Vercel Sunucu Aracı Fonksiyonu (api/gemini.js)
-// GitHub reponuzda dosya adını 'api/gemini.js' yazarak bu kodun tamamını yapıştırabilirsiniz.
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  // Tarayıcı ön kontrol (CORS preflight) isteğini onayla
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
-  // Yalnızca POST isteklerini kabul et
   if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Sadece POST isteği desteklenir.' });
+    return res.status(405).json({ error: 'Sadece POST istekleri desteklenir.' });
   }
 
-  // Vercel Environment Variables içinden gizli API anahtarını oku
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'Sunucuda GEMINI_API_KEY ortam değişkeni tanımlı değil.' });
+    return res.status(500).json({ error: 'Vercel üzerinde GEMINI_API_KEY tanımlı değil.' });
   }
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const { model, payload } = body;
+    const { model: requestedModel, payload: wrappedPayload, ...rest } = body;
 
-    // İzin verilen Gemini metin ve sesli okuma (TTS) modelleri
-    const allowedModels = [
-      'gemini-3-flash-preview',
-      'gemini-2.5-flash',
-      'gemini-3.5-flash-lite',
-      'gemini-2.5-flash-preview-tts',
-      'gemini-3.8-flash-lite-tts'
-    ];
-
-    if (!model || !allowedModels.includes(model) || !payload) {
-      return res.status(400).json({ error: 'Geçersiz model veya istek verisi.' });
+    let model = (requestedModel || 'gemini-3.5-flash-lite').replace(/^models\//, '');
+    if (!model.includes('tts') && model.startsWith('gemini-2.5-flash')) {
+      model = 'gemini-3.5-flash-lite';
     }
 
-    // Seçilen Gemini modeline istek gönderen yardımcı fonksiyon
-    const callModel = async (targetModel) => {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${targetModel}:generateContent?key=${apiKey}`;
-      const upstream = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await upstream.json();
-      return { status: upstream.status, data };
-    };
+    const payload = wrappedPayload || rest;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
-    let result = await callModel(model);
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
 
-    // Eğer metin modeli 404 verirse kararlı modele otomatik yedek geçiş yap
-    if (result.status === 404 && !model.includes('tts')) {
-      result = await callModel('gemini-2.5-flash');
+    const text = await response.text();
+    try {
+      return res.status(response.status).json(JSON.parse(text));
+    } catch {
+      return res.status(response.status).send(text);
     }
-
-    return res.status(result.status).json(result.data);
-  } catch (err) {
-    return res.status(500).json({ error: 'Yapay zekâ sunucusuna bağlanılamadı.' });
+  } catch (error) {
+    return res.status(500).json({ error: error.message || 'Sunucu hatası' });
   }
-};
+}
