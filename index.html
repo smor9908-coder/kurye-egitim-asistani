@@ -220,10 +220,10 @@
                         <label for="speedSelect" class="block text-[11px] font-medium text-slate-400 mb-1">Konuşma Hızı</label>
                         <select id="speedSelect" onchange="handleSpeedChange()"
                                 class="w-full text-xs rounded-lg border border-slate-700 bg-surface-900 px-2.5 py-2 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                            <option value="0.75">0.75x (Yavaş)</option>
+                            <option value="0.85">0.85x (Yavaş)</option>
                             <option value="1" selected>1.0x (Normal)</option>
+                            <option value="1.15">1.15x (Akıcı)</option>
                             <option value="1.25">1.25x (Hızlı)</option>
-                            <option value="1.5">1.5x (Çok Hızlı)</option>
                         </select>
                     </div>
                 </div>
@@ -260,6 +260,15 @@
 
                 <!-- Right Header Actions -->
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- Header Auto-Speak Toggle -->
+                    <button type="button" id="headerAutoSpeakBtn" onclick="toggleAutoSpeak()" title="Otomatik seslendirmeyi aç/kapat"
+                            class="hidden md:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-brand-500/15 hover:bg-brand-500/25 text-indigo-200 border border-brand-500/35 text-xs font-semibold transition-colors">
+                        <span>Otomatik Seslendir</span>
+                        <span id="headerAutoSpeakTrack" class="relative inline-flex h-4 w-7 items-center rounded-full bg-brand-600 transition-colors">
+                            <span id="headerAutoSpeakKnob" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform translate-x-3.5"></span>
+                        </span>
+                    </button>
+
                     <!-- Share Live Link Button -->
                     <button type="button" onclick="shareLiveLink()" title="Canlı site linkini kopyala"
                             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-colors">
@@ -1265,7 +1274,7 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
                     </svg>
-                    <span>Sesli Dinle</span>
+                    <span>Sesli Dinle (▶)</span>
                 </button>
             `;
         }
@@ -1350,8 +1359,14 @@
                 }
             } catch (err) {
                 state.isGenerating = false;
+                const detailedMsg = err?.message || "Sunucudan yanıt alınamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.";
+                state.messages.push({
+                    id: "err-" + Date.now(),
+                    role: "assistant",
+                    text: `⚠️ **Bağlantı Hatası:** ${detailedMsg}`
+                });
                 renderChat();
-                showToast("Sunucudan yanıt alınamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.", "error");
+                showToast(detailedMsg, "error");
             } finally {
                 document.getElementById("sendBtn").disabled = false;
             }
@@ -1396,7 +1411,8 @@
 
             const payload = {
                 contents,
-                systemInstruction: { parts: [{ text: systemPrompt }] }
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: { temperature: 0.4 }
             };
 
             const data = await callGeminiProxy(TEXT_MODEL, payload);
@@ -1405,39 +1421,54 @@
                 data?.text ||
                 data?.reply;
 
-            if (!text) throw new Error("Boş yanıt");
+            if (!text) throw new Error("Sunucudan boş yanıt döndü.");
             return String(text).trim();
         }
 
         /**
-         * Calls Vercel /api/gemini proxy.
-         * Tries { model, payload } first (matching user's api/gemini.js),
-         * then falls back to direct { contents, systemInstruction } if HTTP 400.
+         * Calls Vercel POST /api/gemini serverless backend strictly with { model, payload }.
+         * Parses JSON error details and returns clear Turkish diagnostics for 404/500/429/etc.
          */
         async function callGeminiProxy(model, payload) {
-            const schemas = [
-                { model, payload },
-                payload
-            ];
-
-            let lastErr = null;
-            for (let i = 0; i < schemas.length; i++) {
-                const response = await fetch(PROXY_ENDPOINT, {
+            let response;
+            try {
+                response = await fetch(PROXY_ENDPOINT, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(schemas[i])
+                    body: JSON.stringify({ model, payload })
                 });
-
-                if (response.ok) {
-                    return await response.json();
-                }
-
-                lastErr = new Error(`HTTP ${response.status}`);
-                if (response.status !== 400) {
-                    throw lastErr;
-                }
+            } catch (networkErr) {
+                throw new Error("Ağ hatası: /api/gemini sunucusuna ulaşılamadı. Canlı Vercel linkinden açtığınızdan emin olun.");
             }
-            throw lastErr || new Error("Proxy isteği başarısız.");
+
+            let data = null;
+            try {
+                data = await response.json();
+            } catch (e) {
+                data = null;
+            }
+
+            if (!response.ok) {
+                const serverDetail =
+                    data?.error?.message ||
+                    (typeof data?.error === "string" ? data.error : "") ||
+                    data?.message ||
+                    response.statusText ||
+                    "Bilinmeyen sunucu hatası";
+
+                if (response.status === 404) {
+                    throw new Error(`HTTP 404: /api/gemini bulunamadı (GitHub deponuzda api/gemini.js dosyası eksik olabilir). Detay: ${serverDetail}`);
+                }
+                if (response.status === 500) {
+                    throw new Error(`HTTP 500 (Sunucu Hatası): ${serverDetail}`);
+                }
+                if (response.status === 429) {
+                    throw new Error(`HTTP 429 (Kota / Limit): API istek limiti doldu, biraz bekleyip tekrar deneyin. Detay: ${serverDetail}`);
+                }
+                throw new Error(`HTTP ${response.status}: ${serverDetail}`);
+            }
+
+            return data;
         }
 
         /* =====================================================================
@@ -1451,6 +1482,15 @@
             toggleBtn.classList.toggle("bg-slate-700", !state.autoSpeak);
             knob.classList.toggle("translate-x-6", state.autoSpeak);
             knob.classList.toggle("translate-x-1", !state.autoSpeak);
+
+            const headerTrack = document.getElementById("headerAutoSpeakTrack");
+            const headerKnob = document.getElementById("headerAutoSpeakKnob");
+            if (headerTrack && headerKnob) {
+                headerTrack.classList.toggle("bg-brand-600", state.autoSpeak);
+                headerTrack.classList.toggle("bg-slate-700", !state.autoSpeak);
+                headerKnob.classList.toggle("translate-x-3.5", state.autoSpeak);
+                headerKnob.classList.toggle("translate-x-0.5", !state.autoSpeak);
+            }
 
             document.getElementById("voiceSelect").value = state.voice;
             document.getElementById("speedSelect").value = String(state.playbackRate);
