@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kurye Voice Eğitim Robotu | Operasyon Akademisi &amp; Canlı Çağrı Simülatörü</title>
+    <title>Kurye Voice Eğitim Robotu | Operasyonel Eğitim &amp; Canlı Çağrı Simülatörü</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -50,13 +50,11 @@
             overflow-x: hidden;
         }
 
-        /* Subtle custom scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.24); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.42); }
 
-        /* Equalizer bars for active playback */
         @keyframes eqBounce {
             0%, 100% { height: 4px; }
             50% { height: 14px; }
@@ -70,7 +68,6 @@
         .eq-bar:nth-child(2) { animation-delay: 0.16s; }
         .eq-bar:nth-child(3) { animation-delay: 0.32s; }
 
-        /* Microphone active recording pulse */
         @keyframes micPulse {
             0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
             70% { box-shadow: 0 0 0 12px rgba(244, 63, 94, 0); }
@@ -78,7 +75,6 @@
         }
         .mic-recording { animation: micPulse 1.5s infinite; }
 
-        /* Typing dots */
         @keyframes typingDot {
             0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
             40% { transform: scale(1); opacity: 1; }
@@ -87,7 +83,6 @@
         .typing-dot:nth-child(2) { animation-delay: 0.18s; }
         .typing-dot:nth-child(3) { animation-delay: 0.36s; }
 
-        /* Formatted Markdown inside chat bubbles */
         .prose-chat p { margin-bottom: 0.6rem; line-height: 1.65; }
         .prose-chat p:last-child { margin-bottom: 0; }
         .prose-chat ul { list-style-type: disc; padding-left: 1.35rem; margin-bottom: 0.6rem; }
@@ -131,7 +126,7 @@
                     </div>
                     <div class="min-w-0">
                         <h1 class="font-bold text-sm sm:text-base tracking-tight text-white truncate">Kurye Voice Eğitim Robotu</h1>
-                        <p class="text-[11px] text-slate-400 truncate">Operasyon Akademisi &amp; Çağrı Simülatörü</p>
+                        <p class="text-[11px] text-slate-400 truncate">Operasyonel Eğitim &amp; Canlı Çağrı Simülatörü</p>
                     </div>
                 </div>
                 <button type="button" onclick="toggleSidebar(false)" aria-label="Menüyü kapat"
@@ -156,7 +151,7 @@
                 </div>
             </div>
 
-            <!-- Progress Summary Card (Adapts to Active Tab) -->
+            <!-- Progress Summary Card -->
             <div class="px-3.5 pb-2.5 shrink-0">
                 <div class="p-3 rounded-xl bg-surface-950/90 border border-slate-800 space-y-1.5">
                     <div class="flex items-center justify-between text-xs gap-2">
@@ -192,20 +187,16 @@
                     </button>
                 </div>
 
-                <div id="moduleList" class="flex-1 overflow-y-auto px-3 pb-4 space-y-2">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="moduleList" class="flex-1 overflow-y-auto px-3 pb-4 space-y-2"></div>
             </div>
 
-            <!-- TAB 2 SIDEBAR CONTENT: 3 Uygulamalı Mikro Eğitim Senaryosu -->
+            <!-- TAB 2 SIDEBAR CONTENT: 4 Uygulamalı Mikro Eğitim Senaryosu -->
             <div id="sidebarRoleplayPanel" class="hidden flex-1 flex-col min-h-0 overflow-hidden">
                 <div class="px-4 pb-2 flex items-center justify-between text-[11px] shrink-0">
-                    <span class="font-bold uppercase tracking-wider text-indigo-400">Uygulamalı Mikro Eğitimler</span>
-                    <span class="text-slate-500 font-medium">15-20 dk</span>
+                    <span class="font-bold uppercase tracking-wider text-indigo-400">Operasyonel Vakalar (4)</span>
+                    <span class="text-slate-500 font-medium">QA ≥ 70</span>
                 </div>
-                <div id="scenarioList" class="flex-1 overflow-y-auto px-3 pb-4 space-y-2.5">
-                    <!-- Populated dynamically -->
-                </div>
+                <div id="scenarioList" class="flex-1 overflow-y-auto px-3 pb-4 space-y-2.5"></div>
             </div>
 
             <!-- Sidebar Footer -->
@@ -225,13 +216,13 @@
         </aside>
 
         <!-- =====================================================================
-             MAIN WORKSPACE: HEADER, AUDIO CONTROLS, TOOLS, CHAT & INPUT
+             MAIN WORKSPACE: HEADER, AUDIO BAR, CASE CRM, CHAT & INPUT
              ===================================================================== -->
         <main class="flex-1 flex flex-col min-w-0 h-full bg-surface-950 relative">
 
             <!-- Top Header Bar -->
-            <header class="shrink-0 bg-surface-900/95 backdrop-blur-md border-b border-slate-800/90 px-3 sm:px-5 py-2.5 space-y-2.5 z-20">
-                <!-- Row 1: Mobile Menu + Prominent 2-Tab Mode Switcher + Context -->
+            <header class="shrink-0 bg-surface-900/95 backdrop-blur-md border-b border-slate-800/90 px-3 sm:px-5 py-2.5 space-y-2 z-20">
+                <!-- Row 1: Mobile Menu + Dual-Mode Tabs + Active Context -->
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2 min-w-0">
                         <button type="button" onclick="toggleSidebar(true)" aria-label="Menüyü aç"
@@ -241,7 +232,6 @@
                             </svg>
                         </button>
 
-                        <!-- Glowing Dual-Mode Tab Switcher -->
                         <div class="inline-flex p-1 rounded-xl bg-surface-950 border border-slate-800 shadow-inner">
                             <button type="button" id="topTabTraining" onclick="switchMainTab('training')"
                                     class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap">
@@ -254,7 +244,6 @@
                         </div>
                     </div>
 
-                    <!-- Active Context Pill -->
                     <div class="hidden xl:flex items-center gap-2 min-w-0 max-w-md">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                         <span id="headerContextTitle" class="text-xs font-semibold text-slate-300 truncate">
@@ -263,116 +252,139 @@
                     </div>
                 </div>
 
-                <!-- Row 2: Multi-Voice Selector + Test Voice + Speed + Auto-Speak -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
+                <!-- Row 2: 8 Validated Voices + Test + Speed + Auto-Speak + AI-Only Toggle -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-slate-800/70">
                     <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                        <!-- Voice Tone Dropdown (8 Gemini TTS Voices) -->
                         <div class="flex items-center gap-1">
-                            <label for="voiceSelect" class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Ses Tonu:</label>
-                            <select id="voiceSelect" onchange="handleVoiceChange()" title="Ses Tonu Seçin"
+                            <label for="voiceSelect" class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Ses:</label>
+                            <select id="voiceSelect" onchange="handleVoiceChange()" title="Gemini AI Ses Tonu Seçin"
                                     class="text-xs rounded-xl border border-slate-700 bg-surface-850 px-2.5 py-1.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                <option value="Kore">Kore (Net &amp; Profesyonel Kadın)</option>
-                                <option value="Zephyr">Zephyr (Sıcak &amp; Sakin Kadın)</option>
-                                <option value="Aoede">Aoede (Dengeli &amp; Anlatıcı Kadın)</option>
-                                <option value="Leda">Leda (Yumuşak &amp; Öğretici Kadın)</option>
-                                <option value="Puck">Puck (Samimi &amp; Dinamik Erkek)</option>
-                                <option value="Charon">Charon (Tok &amp; Otoriter Erkek)</option>
-                                <option value="Fenrir">Fenrir (Güçlü &amp; Kararlı Erkek)</option>
-                                <option value="Orus">Orus (Sakin &amp; Kurumsal Erkek)</option>
+                                <option value="Kore">Kore (Kadın - Net &amp; Kurumsal)</option>
+                                <option value="Zephyr">Zephyr (Kadın - Canlı &amp; Akıcı)</option>
+                                <option value="Aoede">Aoede (Kadın - Sakin &amp; Sıcak)</option>
+                                <option value="Leda">Leda (Kadın - Genç &amp; Enerjik)</option>
+                                <option value="Puck">Puck (Erkek - Dinamik &amp; Samimi)</option>
+                                <option value="Charon">Charon (Erkek - Bilgilendirici &amp; Oturaklı)</option>
+                                <option value="Fenrir">Fenrir (Erkek - Güçlü &amp; Tok)</option>
+                                <option value="Orus">Orus (Erkek - Dengeli &amp; Profesyonel)</option>
                             </select>
-                            <button type="button" id="testVoiceBtn" onclick="testSelectedVoice()" title="Seçili ses tonunu dinle"
+                            <button type="button" id="testVoiceBtn" onclick="testSelectedVoice()" title="Seçili Gemini AI sesini test et"
                                     class="px-2.5 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-500/40 text-xs font-semibold transition-colors whitespace-nowrap">
-                                🔊 Sesi Test Et
+                                🔊 Test Et
                             </button>
                         </div>
 
-                        <!-- Calm Pacing Speed Selector (Default 0.90x) -->
                         <div class="flex items-center gap-1">
                             <label for="speedSelect" class="text-[11px] font-semibold text-slate-400 hidden sm:inline">Hız:</label>
                             <select id="speedSelect" onchange="handleSpeedChange()" title="Konuşma Hızı"
                                     class="text-xs rounded-xl border border-slate-700 bg-surface-850 px-2.5 py-1.5 text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                <option value="0.75">0.75x (Çok Yavaş)</option>
-                                <option value="0.85">0.85x (Yavaş)</option>
-                                <option value="0.90" selected>0.90x (Sakin - Önerilen)</option>
-                                <option value="1.00">1.0x (Normal)</option>
-                                <option value="1.15">1.15x (Akıcı)</option>
+                                <option value="0.80">0.80x (Yavaş)</option>
+                                <option value="0.90" selected>0.90x (Sakin - Varsayılan)</option>
+                                <option value="1.00">1.00x (Normal)</option>
+                                <option value="1.10">1.10x (Akıcı)</option>
+                                <option value="1.20">1.20x (Hızlı)</option>
                             </select>
                         </div>
                     </div>
 
-                    <!-- Auto-Speak Toggle -->
-                    <button type="button" onclick="toggleAutoSpeak()"
-                            class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-surface-850 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
-                        <span>Otomatik Seslendir</span>
-                        <span id="autoSpeakTrack" class="relative inline-flex h-4 w-7 items-center rounded-full bg-brand-600 transition-colors">
-                            <span id="autoSpeakKnob" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform translate-x-3.5"></span>
-                        </span>
-                    </button>
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                        <!-- Strict AI-Only Voice Toggle -->
+                        <button type="button" onclick="toggleStrictAiVoice()" title="Açıkken Chrome sesine asla düşmez, hata olursa tekrar deneme butonu gösterir"
+                                class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-surface-850 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+                            <span>Sadece AI Ses</span>
+                            <span id="strictAiTrack" class="relative inline-flex h-4 w-7 items-center rounded-full bg-slate-700 transition-colors">
+                                <span id="strictAiKnob" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform translate-x-0.5"></span>
+                            </span>
+                        </button>
+
+                        <!-- Auto-Speak Toggle -->
+                        <button type="button" onclick="toggleAutoSpeak()"
+                                class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-surface-850 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors">
+                            <span>Otomatik Seslendir</span>
+                            <span id="autoSpeakTrack" class="relative inline-flex h-4 w-7 items-center rounded-full bg-brand-600 transition-colors">
+                                <span id="autoSpeakKnob" class="inline-block h-3 w-3 transform rounded-full bg-white transition-transform translate-x-3.5"></span>
+                            </span>
+                        </button>
+                    </div>
                 </div>
             </header>
 
-            <!-- Sticky Active Audio Control Bar -->
-            <div id="stickyAudioBar" class="hidden shrink-0 bg-indigo-950/90 border-b border-indigo-500/40 px-4 sm:px-6 py-2 z-20">
-                <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+            <!-- Persistent Active Audio Status & Engine Bar -->
+            <div id="stickyAudioBar" class="hidden shrink-0 bg-indigo-950/90 border-b border-indigo-500/40 px-3 sm:px-6 py-2 z-20">
+                <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <div id="stickyAudioIcon" class="w-7 h-7 rounded-lg bg-indigo-500/25 text-indigo-300 flex items-center justify-center shrink-0"></div>
                         <div class="min-w-0">
-                            <p id="stickyAudioStatus" class="text-xs font-bold text-white truncate">Sesli Anlatım</p>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <p id="stickyAudioStatus" class="text-xs font-bold text-white truncate">Sesli Anlatım</p>
+                                <span id="voiceEngineBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"></span>
+                            </div>
                             <p id="stickyAudioProgress" class="text-[11px] text-indigo-200/80 font-mono truncate"></p>
                         </div>
                     </div>
-                    <div id="stickyAudioButtons" class="flex items-center gap-1.5 shrink-0"></div>
+                    <div id="stickyAudioButtons" class="flex items-center flex-wrap gap-1.5 shrink-0"></div>
                 </div>
             </div>
 
-            <!-- TAB 2 ONLY: Role-Play Call Controls & Live Scenario Tool Bar -->
-            <div id="roleplayToolbar" class="hidden shrink-0 bg-surface-900/70 border-b border-slate-800/90 px-3 sm:px-6 py-2.5 space-y-2.5">
+            <!-- TAB 2 ONLY: Role-Play Controls, Expandable CRM Case Card & Scenario Tools -->
+            <div id="roleplayToolbar" class="hidden shrink-0 bg-surface-900/75 border-b border-slate-800/90 px-3 sm:px-6 py-2.5 space-y-2.5 max-h-[42dvh] overflow-y-auto">
                 <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center flex-wrap gap-2">
                         <button type="button" id="startCallBtn" onclick="startRolePlayCall()"
                                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-sm shadow-emerald-600/25 transition-all">
-                            <span>📞 Çağrıyı Başlat / Yeniden Başlat</span>
+                            <span>📞 Çağrıyı Başlat / Yenile</span>
                         </button>
 
                         <button type="button" id="finishCallBtn" onclick="evaluateRolePlayCall()" disabled
                                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold shadow-sm transition-all">
-                            <span>📊 Çağrıyı Bitir &amp; QA Puanla</span>
+                            <span>📊 Çağrıyı Bitir &amp; Detaylı QA Karnesi</span>
+                        </button>
+
+                        <button type="button" onclick="toggleCrmPanel()"
+                                class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-200 border border-indigo-500/35 text-xs font-semibold transition-colors">
+                            <span>📋 Vaka &amp; CRM</span>
                         </button>
 
                         <button type="button" onclick="toggleHintPanel()"
                                 class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-semibold transition-colors">
-                            <span>💡 İpucu / Kalıp</span>
+                            <span>💡 İpucu</span>
                         </button>
                     </div>
 
-                    <div class="px-3 py-1.5 rounded-xl bg-surface-950 border border-slate-800 flex items-center gap-2 text-xs font-mono">
-                        <span id="callLiveDot" class="w-2 h-2 rounded-full bg-slate-600"></span>
-                        <span id="callTimerDisplay" class="text-slate-300 font-semibold">00:00</span>
+                    <div class="flex items-center gap-2">
+                        <span id="courierMoodBadge" class="hidden px-2.5 py-1 rounded-xl text-[11px] font-bold border"></span>
+                        <div class="px-3 py-1.5 rounded-xl bg-surface-950 border border-slate-800 flex items-center gap-2 text-xs font-mono">
+                            <span id="callLiveDot" class="w-2 h-2 rounded-full bg-slate-600"></span>
+                            <span id="callTimerDisplay" class="text-slate-300 font-semibold">00:00</span>
+                        </div>
                     </div>
+                </div>
+
+                <!-- Expandable Detailed Case & CRM Card + Live Discovered Clues Tracker -->
+                <div id="crmCaseCard" class="max-w-4xl mx-auto p-3 rounded-xl bg-surface-950 border border-slate-800 space-y-2.5">
+                    <!-- Populated dynamically -->
                 </div>
 
                 <!-- Collapsible Hint Card -->
                 <div id="hintPanel" class="hidden max-w-4xl mx-auto p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs space-y-1">
                     <div class="flex items-center justify-between">
-                        <span class="font-bold text-amber-300">Eğitim Amacı &amp; Örnek İfadeler</span>
+                        <span class="font-bold text-amber-300">Eğitim Amacı &amp; Uygulama Kalıpları</span>
                         <button type="button" onclick="toggleHintPanel()" class="text-amber-200/70 hover:text-amber-200 text-[11px]">Gizle</button>
                     </div>
                     <p id="hintGoalText" class="text-slate-200 leading-relaxed"></p>
                     <p id="hintContentText" class="text-slate-300 leading-relaxed"></p>
                 </div>
 
-                <!-- Scenario-Specific Tool (30s Timer / Notepad / Hold Control) -->
+                <!-- Scenario-Specific Live Tool (30s Timer / Notepad / Hold Control) -->
                 <div id="scenarioToolContainer" class="max-w-4xl mx-auto"></div>
             </div>
 
             <!-- Main Chat Feed -->
             <div id="chatContainer" class="flex-1 overflow-y-auto px-3 sm:px-6 py-5">
-                <div id="chatMessages" class="max-w-4xl mx-auto space-y-4">
-                    <!-- Rendered dynamically -->
-                </div>
+                <div id="chatMessages" class="max-w-4xl mx-auto space-y-4"></div>
             </div>
 
-            <!-- TAB 1 ONLY: Quick One-Click Voice Training Action Bar (Always visible above input) -->
+            <!-- TAB 1 ONLY: Quick Training Actions -->
             <div id="trainingQuickBar" class="shrink-0 bg-surface-900/90 border-t border-slate-800/80 px-3 sm:px-5 py-2 overflow-x-auto">
                 <div class="max-w-4xl mx-auto flex items-center gap-1.5 sm:gap-2 min-w-max">
                     <button type="button" onclick="triggerTrainingAction('explain')"
@@ -381,31 +393,30 @@
                     </button>
                     <button type="button" onclick="triggerTrainingAction('summary')"
                             class="px-3 py-1.5 rounded-full bg-surface-850 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors">
-                        📋 Kısa Özet Çıkar
+                        📋 Kısa Özet
                     </button>
                     <button type="button" onclick="triggerTrainingAction('checklist')"
                             class="px-3 py-1.5 rounded-full bg-surface-850 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors">
-                        ✅ Adım Adım Kontrol Listesi
+                        ✅ Kontrol Listesi
                     </button>
                     <button type="button" onclick="triggerTrainingAction('rules')"
                             class="px-3 py-1.5 rounded-full bg-surface-850 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition-colors">
-                        ⚠️ Kritik Kurallar &amp; Hatalar
+                        ⚠️ Kritik Kurallar
                     </button>
                     <button type="button" onclick="triggerTrainingAction('quiz')"
                             class="px-3 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-xs font-semibold text-emerald-300 transition-colors">
-                        ❓ Sözlü Sınav (Quiz)
+                        📝 Sözlü Sınav Yap
                     </button>
                 </div>
             </div>
 
-            <!-- Bottom Input Bar (Text + Unhurried Patient Microphone) -->
+            <!-- Bottom Input Bar (Text + Patient Microphone) -->
             <div class="shrink-0 bg-surface-900 border-t border-slate-800/90 p-3 sm:p-4">
                 <div class="max-w-4xl mx-auto space-y-2">
-                    <!-- Patient Microphone Status Banner -->
                     <div id="recordingBanner" class="hidden px-3.5 py-2 rounded-xl bg-rose-950/75 border border-rose-700/60 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-100">
                         <div class="flex items-center gap-2 font-medium">
                             <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
-                            <span id="recordingStatusText">Dinliyorum (Sözünüzü kesmem, rahatça konuşup duraklayabilirsiniz)...</span>
+                            <span>Dinliyorum — duraksayabilirsiniz, sözünüzü kesmem.</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <span id="autoSendCountdown" class="hidden px-2 py-0.5 rounded-md bg-amber-500/25 text-amber-200 font-mono font-bold text-[11px]"></span>
@@ -413,7 +424,7 @@
                                 Dinlemeyi Bitir
                             </button>
                             <button type="button" onclick="stopVoiceInput(true)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px]">
-                                Bitir &amp; Gönder
+                                🎙️ Bitir &amp; Gönder
                             </button>
                         </div>
                     </div>
@@ -442,13 +453,12 @@
                         </button>
                     </form>
 
-                    <!-- Patient Mic Auto-Send Toggle (OFF by default so it never rushes user) -->
-                    <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
-                        <span>Mikrofon siz durakladığınızda sözünüzü kesmez; bitince gönder tuşuna basabilirsiniz.</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 px-1">
+                        <span>Enter gönderir, Shift+Enter yeni satır açar. Mikrofon duraksadığınızda sözünüzü kesmez.</span>
                         <label class="inline-flex items-center gap-1.5 cursor-pointer select-none shrink-0">
                             <input type="checkbox" id="micAutoSendCheckbox" onchange="handleMicAutoSendToggle()"
                                    class="rounded border-slate-600 bg-surface-950 text-brand-600 focus:ring-brand-500">
-                            <span class="text-slate-300 font-medium">Konuşunca Otomatik Gönder (3.5 sn)</span>
+                            <span class="text-slate-300 font-medium">Konuşunca Otomatik Gönder (3.5 sn sessizlik)</span>
                         </label>
                     </div>
                 </div>
@@ -457,7 +467,7 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 1: ADD / EDIT MODULE OR DOCUMENT (PDF / IMAGE / TEXT)
+         MODAL 1: ADD MODULE / DOCUMENT (PDF / IMAGE / TEXT)
          ===================================================================== -->
     <div id="addModuleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
         <div class="bg-surface-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90dvh] flex flex-col overflow-hidden">
@@ -476,17 +486,11 @@
             <div class="px-5 pt-4 shrink-0">
                 <div class="grid grid-cols-3 p-1 bg-surface-950 rounded-xl border border-slate-800 gap-1">
                     <button type="button" id="modTabPdfBtn" onclick="switchModUploadTab('pdf')"
-                            class="py-2 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-all">
-                        PDF Yükle
-                    </button>
+                            class="py-2 rounded-lg text-xs font-semibold bg-slate-800 text-white transition-all">PDF Yükle</button>
                     <button type="button" id="modTabImgBtn" onclick="switchModUploadTab('image')"
-                            class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
-                        Görsel Yükle
-                    </button>
+                            class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Görsel Yükle</button>
                     <button type="button" id="modTabTextBtn" onclick="switchModUploadTab('text')"
-                            class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">
-                        Metin / Not
-                    </button>
+                            class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition-all">Metin / Not</button>
                 </div>
             </div>
 
@@ -497,19 +501,17 @@
                            class="w-full rounded-xl border border-slate-700 bg-surface-950 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
 
-                <!-- PDF Upload Panel -->
                 <div id="modPdfPanel" class="space-y-3">
                     <label for="modPdfInput"
                            class="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-slate-700 hover:border-brand-500 bg-surface-950/60 cursor-pointer transition-colors text-center">
                         <span class="text-2xl">📄</span>
                         <span class="text-xs sm:text-sm font-semibold text-slate-200">PDF Dosyası Seçin</span>
-                        <span class="text-[11px] text-slate-400">PDF içindeki tüm metin otomatik çıkarılır (Maks. 5 MB)</span>
+                        <span class="text-[11px] text-slate-400">PDF içindeki metin tarayıcıda çıkarılır (Maks. 5 MB)</span>
                         <input id="modPdfInput" type="file" accept=".pdf,application/pdf" onchange="handlePdfFileChange(event)" class="hidden">
                     </label>
                     <div id="pdfStatusCard" class="hidden p-3 rounded-xl bg-indigo-500/15 border border-indigo-500/35 text-xs text-indigo-200"></div>
                 </div>
 
-                <!-- Image Upload Panel -->
                 <div id="modImgPanel" class="hidden space-y-3">
                     <label for="modImgInput"
                            class="flex flex-col items-center justify-center gap-2 p-6 rounded-2xl border-2 border-dashed border-slate-700 hover:border-brand-500 bg-surface-950/60 cursor-pointer transition-colors text-center">
@@ -524,7 +526,6 @@
                     </div>
                 </div>
 
-                <!-- Text / Note Panel -->
                 <div id="modTextPanel" class="hidden space-y-2.5">
                     <div class="flex items-center justify-between">
                         <label for="modTextInput" class="text-xs font-semibold text-slate-300">Süreç Metni veya Notlar</label>
@@ -570,14 +571,14 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 3: QA & KOÇLUK DEĞERLENDİRME KARNESİ
+         MODAL 3: DETAYLI QA & KOÇLUK DEĞERLENDİRME KARNESİ
          ===================================================================== -->
     <div id="qaModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-        <div class="bg-surface-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90dvh] flex flex-col overflow-hidden">
+        <div class="bg-surface-900 border border-slate-800 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92dvh] flex flex-col overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between shrink-0">
                 <div>
-                    <h3 class="font-bold text-base text-white">📊 QA &amp; Koçluk Değerlendirme Karnesi</h3>
-                    <p id="qaModalSubtitle" class="text-xs text-slate-400">Canlı çağrı performans analizi</p>
+                    <h3 class="font-bold text-base text-white">📊 Detaylı QA &amp; Çözüm Analizi Karnesi</h3>
+                    <p id="qaModalSubtitle" class="text-xs text-slate-400">Canlı çağrı performans ve operasyonel çözüm değerlendirmesi</p>
                 </div>
                 <button type="button" onclick="closeQaModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -586,9 +587,14 @@
                 </button>
             </div>
             <div id="qaModalBody" class="p-5 overflow-y-auto space-y-4"></div>
-            <div class="px-5 py-3.5 border-t border-slate-800 flex justify-end gap-2 bg-surface-950/60 shrink-0">
-                <button type="button" onclick="closeQaModal(); startRolePlayCall();" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200">Tekrar Pratik Yap</button>
-                <button type="button" onclick="closeQaModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white">Tamam</button>
+            <div class="px-5 py-3.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 bg-surface-950/60 shrink-0">
+                <button type="button" id="listenQaSummaryBtn" onclick="listenLastQaSummary()" class="hidden px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/35 text-indigo-200 border border-indigo-500/40">
+                    🔊 QA Özetini Sesli Dinle
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                    <button type="button" onclick="closeQaModal(); startRolePlayCall();" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200">Tekrar Pratik Yap</button>
+                    <button type="button" onclick="closeQaModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white">Tamam</button>
+                </div>
             </div>
         </div>
     </div>
@@ -609,12 +615,12 @@
         </div>
     </div>
 
-    <!-- Toast Notification Container -->
+    <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
     <script>
         /* =====================================================================
-           1. CONFIGURATION, DEFAULT MODULES & ROLE-PLAY SCENARIOS
+           1. CONFIGURATION, VALIDATED VOICES, MODULES & 4 DETAILED SCENARIOS
            ===================================================================== */
         if (window.pdfjsLib) {
             window.pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -623,15 +629,23 @@
 
         const API_ENDPOINT = "/api/gemini";
         const CHAT_MODEL = "gemini-3.5-flash-lite";
-        const TTS_MODEL = "gemini-2.5-flash-preview-tts";
 
-        const STORAGE_MODULES = "kv_pro_modules_v3";
-        const STORAGE_SCORES = "kv_pro_scores_v3";
-        const STORAGE_SETTINGS = "kv_pro_settings_v3";
+        // Gemini TTS Fallback Chain (Primary -> Fallback 1 -> Fallback 2)
+        const TTS_MODEL_CHAIN = [
+            { id: "gemini-3.8-flash-lite-tts", shortLabel: "3.8-lite" },
+            { id: "gemini-3.8-flash-tts", shortLabel: "3.8-flash" },
+            { id: "gemini-2.5-flash-preview-tts", shortLabel: "2.5-tts" }
+        ];
+        let lastWorkingTtsModel = TTS_MODEL_CHAIN[0].id;
 
+        const VALIDATED_VOICES = new Set(["Kore", "Zephyr", "Aoede", "Leda", "Puck", "Charon", "Fenrir", "Orus"]);
         const MALE_VOICES = new Set(["Puck", "Charon", "Fenrir", "Orus"]);
 
-        // Two clean default courier modules (NO Vardiya/Zimmet module)
+        const STORAGE_MODULES = "kv_pro_modules_v4";
+        const STORAGE_SCORES = "kv_pro_scores_v4";
+        const STORAGE_SETTINGS = "kv_pro_settings_v4";
+
+        // Default Operational Modules (No Vardiya/Zimmet module)
         const DEFAULT_MODULES = [
             {
                 id: "mod-teslimat-pos",
@@ -641,21 +655,21 @@
                 completed: false,
                 content: `TESLİMAT VE KAPIDA POS TAHSİLAT PROSEDÜRÜ
 
-1. Teslimat Öncesi & Kapıda Doğrulama:
-- Kurye, müşteri adresine ulaştığında uygulama üzerinden "Adrese Ulaştım" bildirimini işaretler.
-- Sipariş "Temassız Teslimat" ise paket temiz ve güvenli bir noktaya bırakılır, zil çalınır/aranır ve teslimat fotoğrafı net şekilde çekilerek sisteme yüklenir.
-- PIN / Teslimat Kodu zorunlu siparişlerde müşteri kodu uygulamaya girilmeden paket kesinlikle teslim edilmez.
+1. Adres Teyidi ve Müşteriye Ulaşamama (3 Arama + 5 Dakika Kuralı):
+- Kurye adrese ulaştığında uygulamada "Adrese Ulaştım" bildirimini işaretler ve GPS konumunu teyit eder.
+- Müşteri kapıyı açmazsa kurye zili çalar, uygulama üzerinden en az 5 dakika bekleyerek en az 3 kez arama yapar.
+- 3 arama + 5 dakika şartı ve konum teyidi tamamlanmadan "Müşteriye Ulaşılamadı" iptal kodu kesinlikle girilmez.
+- Temassız teslimat seçiliyse paket güvenli noktaya bırakılır ve net teslimat fotoğrafı yüklenir; PIN/Teslimat Kodu zorunlu siparişlerde kod alınmadan paket teslim edilmez.
 
-2. Kapıda POS ile Tahsilat Kuralları:
-- Kurye, ödeme yöntemi "Kapıda Kart / POS" olan siparişlerde POS cihazının şarj ve GSM/internet bağlantısını kapıya çıkmadan kontrol etmelidir.
-- POS cihazı çekim hatası veya "Bağlantı Yok" uyarısı verirse:
-  a) Kurye uygulamadan farklı bir noktada (bina girişi / açık alan) tekrar dener.
-  b) Sorun devam ederse Kurye Destek hattını arar; temsilci müşteri rızasıyla "Online Ödeme Linki" veya "Kapıda Nakit" alternatifini kontrol eder.
-  c) Ödeme onayı alınmadan ve slip/uygulama onayı görülmeden paket teslim edilmez.
+2. Kapıda POS Tahsilat, Bağlantı ve Slip Hataları:
+- POS cihazı "Bağlantı Hatası / Banka Zaman Aşımı (Kod 91)" verirse ve slip çıkmazsa işlem başarısız görünür; ancak müşteriye provizyon SMS'i düşmüş olabilir.
+- Temsilci önce sistemden ödeme provizyon durumunu kontrol eder (gerekirse sebep + tahmini süre vererek hattı bekletir).
+- Provizyon düşmüşse müşteriden ikinci kez kart çekimi kesinlikle yaptırılmaz; banka provizyon iptali / finans kayıt prosedürü uygulanır.
+- POS tamamen arızalıysa müşteri onayıyla "Online Ödeme Linki" veya "Kapıda Nakit" alternatifi sunulur.
 
-3. Nakit Tahsilat & Para Üstü:
-- Nakit siparişlerde kurye tutarı uygulama ekranından teyit eder, para üstünü eksiksiz teslim eder.
-- Müşteri nakit yerine IBAN/havale teklif ederse kesinlikle kabul edilmez; yalnızca sistemde tanımlı ödeme yöntemleri geçerlidir.`
+3. Nakit Üstü ve Ödeme Değişikliği Kuralları:
+- Nakit siparişlerde tutar uygulama ekranından teyit edilir, para üstü eksiksiz verilir.
+- Müşterinin kuryenin şahsi IBAN'ına havale teklifi kesinlikle kabul edilmez; yalnızca sistemdeki resmi ödeme kanalları geçerlidir.`
             },
             {
                 id: "mod-iptal-iade-hasar",
@@ -665,87 +679,125 @@
                 completed: false,
                 content: `İPTAL, İADE VE HASAR PROSEDÜRLERİ
 
-1. Hasarlı veya Dökülmüş Paket Süreci:
-- Paket taşıma sırasında dökülür veya hasar görürse kurye paketi müşteriye teslim etmeden önce Kurye Destek hattına bilgi verir.
-- Hasarın net göründüğü en az 2 fotoğraf (paketin dışı ve dökülen/hasarlı kısım) uygulama üzerinden yüklenmelidir.
-- Restoran paketleme hatası (gevşek kapak, ince poşet) ile kurye taşıma hatası fotoğraf ve notlarla ayrıştırılır; kurye tek başına müşteriye ücretsiz yeniden gönderim sözü vermez.
+1. Dökülen veya Hasarlı Paket Kanıt Süreci:
+- Paket taşıma sırasında veya restorandan teslim alınırken dökülürse kurye müşteriye teslim etmeden önce Kurye Destek hattını arar.
+- Hasarın net göründüğü en az 2 fotoğraf (dış poşet ve dökülen/hasarlı ürün) uygulama üzerinden yüklenmelidir.
+- Restoran paketleme hatası (gevşek kapak, zayıf poşet) ile kurye taşıma hatası fotoğraf ve notlarla ayrıştırılır; kurye tek başına müşteriye ücretsiz yeniden gönderim sözü vermez.
 
-2. Müşteriye Ulaşılamama (5 Dakika / 3 Arama Kuralı):
-- Adrese ulaşan kurye müşteriye ulaşamazsa en az 5 dakika beklemeli ve bu süre içinde uygulama üzerinden en az 3 kez arama yapmalıdır.
-- Temsilci çağrıda arama kayıtlarını ve konum teyidini kontrol eder; 5 dakika / 3 arama şartı tamamlanmadan "Müşteriye Ulaşılamadı" iptal kodu kesinlikle girilmez.
+2. Müşteri Kapıda İade Talebi & Gecikme İptalleri:
+- Müşteri gecikme veya soğuk ürün gerekçesiyle kapıda iade/iptal isterse temsilci siparişin hazırlanma ve bekleme sürelerini sistemden teyit eder.
+- Restoran kaynaklı gecikme/iptal ile kurye kaynaklı iptal ayrımı doğru yapılmalıdır; yanlış RA/iptal kodu seçimi kritik QA hatasıdır.
+- Çift siparişlerde (birleşik paket) bir paket hasarlıysa diğer sağlam paketin teslimatı riske atılmamalı, önceliklendirme net şekilde kuryeye bildirilmelidir.
 
-3. İptal Kodu ve Paket İmha / İade Kuralları:
-- Yanlış iptal kodu seçimi (örneğin müşteri iptalini restoran iptali gibi işlemek) kritik QA hatasıdır.
-- Sıcak yemek ve bozulabilir gıda iptallerinde paket restorana geri götürülmez, sistem talimatına göre imha süreci kaydedilir.
-- Market/elektronik/kuru ürün iadelerinde paket eksiksiz olarak çıkış noktasına iade edilir ve teslim alan personelden imza/kod onayı alınır.`
+3. İmha ve Geri İade Kuralları:
+- Sıcak yemek ve bozulabilir gıda iptallerinde paket restorana geri götürülmez, sistem talimatına göre imha kaydı açılır.
+- Market, kuru gıda ve elektronik ürün iadelerinde paket eksiksiz çıkış noktasına iade edilir ve teslim alan personelden imza/kod onayı alınır.`
             }
         ];
 
-        // 3 Interactive Micro-Training Role-Play Scenarios
+        // 4 Richly Detailed Operational Micro-Training Scenarios
         const ROLEPLAY_SCENARIOS = [
             {
                 id: "rp-30s-diagnosis",
                 toolType: "timer30",
                 title: "İlk 30 Saniyede Teşhis",
                 subtitle: "Huni Tekniğiyle Soru Sorma",
-                goal: "Temsilcinin konuyu anlamadan tahmin yürütmesini veya gereksiz sorularla süreyi uzatmasını engellemek.",
-                content: "Önce açık uçlu bir soru (\"Şu an tam olarak nasıl bir sorun yaşıyorsunuz?\"), ardından durumu daraltan kapalı/net sorular (\"Müşteriye ulaştınız mı?\", \"Uygulamada hangi hata kodu görünüyor?\") sorma pratiği.",
-                systemPrompt: `Sen stresli ve aceleci bir Türk kuryesin. Kurye Voice Destek hattını arıyorsun.
-SENARYO GERÇEKLERİ (Temsilci doğru soruyu sorana kadar bunları ASLA tek seferde söyleme!):
-- Uygulama hata kodu: ERR-402 (Konum Doğrulama Hatası).
-- Müşteriye ulaşma durumu: Müşteriyi 2 kez aradın ama açan olmadı.
-- Bekleme süresi: 4 dakikadır bina girişinin önünde bekliyorsun.
-- Paket durumu: Paket sağlam, hasar yok.
-
-DAVRANIŞ KURALLARI:
-1. İlk açılış cümlende belirsiz ve telaşlı bir şikayet söyle (Örn: "Merhaba, acil yardım lazım! Müşteri adresindeyim ama sistem hiçbir işlem yaptırmıyor, burada kaldım!").
-2. Temsilci önce açık uçlu soru sorarsa ("Tam olarak nasıl bir sorun yaşıyorsunuz?"), sadece teslimatı kapatamadığını ve uygulamanın hata verdiğini söyle.
-3. Temsilci kapalı/net sorular sordukça sadece sorduğu bilgiyi ver (hata kodunu sorduysa "ERR-402 yazıyor", müşteriyi sorduysa "2 kez aradım açmadı, 4 dakikadır bekliyorum", paketi sorduysa "Paket sağlam").
-4. Temsilci konuyu anlamadan tahmin yürütürse tepki ver ("Abi onu sormadım ki, tahmin yürütmeden önce ne olduğunu bir sor!").
-5. Gerçek telefon konuşması gibi doğal ve kısa (1-3 cümle) konuş.`,
-                qaCriteria: "1. İlk 30 saniyede kök neden teşhis edildi mi? 2. Önce açık uçlu soru soruldu mu? 3. Sonra kapalı/net sorularla (müşteri iletişimi, ERR-402 hata kodu) huni daraltıldı mı? 4. Tahmin yürütmekten kaçınıldı mı?"
+                goal: "Temsilcinin konuyu anlamadan tahmin yürütmesini engellemek; önce açık uçlu, sonra kapalı/daraltıcı sorularla ilk 30 saniyede kök nedeni tespit etmek.",
+                content: "Önce açık uçlu soru ('Şu an tam olarak nasıl bir sorun yaşıyorsunuz?'), ardından kapalı/net sorular ('Müşteriyi kaç kez aradınız?', 'Uygulamada hangi hata kodu görünüyor?', 'Konum pini doğru mu?') ile kök nedeni netleştirin.",
+                crm: {
+                    kurye: "Emre K. (Motosiklet)",
+                    siparis: "#TR-48291",
+                    restoran: "Hatay Usulü Döner",
+                    odeme: "Online Ödendi",
+                    eta: "4 dk gecikmeli",
+                    bolge: "Yoğun yağmur / Park yasağı"
+                },
+                clueCount: 5,
+                hiddenFactsForPrompt: `VAKA GERÇEKLERİ (Temsilci doğru soruları sorana kadar HEPSİNİ tek seferde söyleme; sordukça parça parça aç):
+1. Bina kapısındasın, zili 2 kez çaldın ama açan olmadı.
+2. Müşteriyi uygulamadan 2 kez aradın, ikisinde de meşgule atıldı (henüz 3. arama / 5 dk kuralı dolmadı).
+3. Uygulamada "Teslimatı Tamamla" butonuna basınca "ERR-402: GPS Konum / Teslimat Kodu Uyuşmazlığı" hatası veriyor.
+4. Müşterinin harita pini 1 sokak ötedeki eski konumda kalmış, o yüzden GPS eşleşmiyor.
+5. Yağmur altında park yasağı olduğu için paniklesin ve müşteriye ulaşamadan paketi kapıya bırakıp gitmek istiyorsun.`,
+                openingInstruction: "Kurye Emre K. olarak çağrıya bağlandın. İlk açılışta telaşlı ve belirsiz konuş: yağmur altında kaldığını, sistemin teslimatı kapatmana izin vermediğini, park yasağı yüzünden ceza yiyeceğini ve paketi bırakıp gitmek istediğini söyle (ERR-402 kodunu ve pin sorununu henüz söyleme, temsilci sorunca aç).",
+                qaRubric: "1) İlk 30 saniyede açık uçlu + kapalı huni sorularıyla ERR-402 ve yanlış pin/2 arama kök nedeni bulundu mu? 2) Müşteriye ulaşamadan paketi bırakmasına engel olunup 3 arama + 5 dk kuralı ve GPS/konum teyidi çözümü net verildi mi? 3) Tahmin yürütmeden net iletişim kuruldu mu?"
             },
             {
                 id: "rp-active-listening",
                 toolType: "notepad",
                 title: "Aktif Dinleme ve Kısa Özet",
-                subtitle: "Teyit Eğitimi",
-                goal: "Kuryenin anlattığını iki kez tekrarlamak zorunda kalmasını önlemek.",
-                content: "Kurye derdini anlattığında temsilcinin not alıp tek cümleyle özetlemesi (\"Anladığım kadarıyla restorana ulaştınız ancak paket henüz hazır değil, doğru mudur?\"). Bu hem kuryeye \"dinleniyorum\" hissi verir hem de yanlış anlamadan doğan vakit kaybını keser.",
-                systemPrompt: `Sen yoğun bir akşam vardiyasında çalışan bir Türk kuryesin. Kurye Voice Destek hattını arıyorsun.
-İLK MESAJDA TEK NEFESTE VERECEĞİN 4 DETAY:
-1. Restoran adı: Anadolu Kebap
-2. Sipariş son 4 hanesi: 4821
-3. Gecikme: Paket en az 15 dakika daha hazır olmayacak dediler
-4. Risk: Çantandaki ikinci sıcak yemek paketi soğumak üzere
+                subtitle: "Teyit Eğitimi (Çift Sipariş)",
+                goal: "Kuryenin tek nefeste anlattığı 5 kritik detayı tekrar sordurmadan not almak, tek cümleyle özetleyip teyit etmek ve net operasyonel çözüm sunmak.",
+                content: "Kurye tüm detayları açılışta verecektir. Not defterini kullanın, aynı bilgiyi tekrar sormayın ve 'Anladığım kadarıyla..., doğru mudur?' kalıbıyla teyit ettikten sonra iki sipariş için ayrı net aksiyon verin.",
+                crm: {
+                    kurye: "Hakan D. (Motosiklet)",
+                    siparis: "#TR-71904 & #TR-71905 (Birleşik)",
+                    restoran: "Anadolu Kebap & Izgara",
+                    odeme: "Online Ödendi",
+                    eta: "Restorandan çıkış bekliyor (Gecikme Alarmı)",
+                    bolge: "Yoğun akşam vardiyası"
+                },
+                clueCount: 5,
+                hiddenFactsForPrompt: `VAKA GERÇEKLERİ (İLK AÇILIŞ MESAJINDA bu 5 detayı tek nefeste, hızlı ve stresli şekilde ANLAT):
+1. 1. paket (#TR-71904) 18 dakikadır restoranda hazır bekliyor ve soğumuş durumda.
+2. 2. paketin (#TR-71905) içeceği çantaya yerleştirilirken kapağı gevşek olduğu için poşete dökülmüş.
+3. 1. müşteri canlı destekten gecikme yüzünden iptal istediğini yazmış ama kurye ekranında sipariş hâlâ aktif görünüyor.
+4. Restoran yeni içecek hazırlamayı reddediyor ("kurye düşürdü" diyorlar).
+5. Kurye iki paketten hangisini götürüp hangisi için hasar/iptal kaydı açacağını ve fotoğraf kanıtı gerekip gerekmediğini soruyor.
 
-DAVRANIŞ KURALLARI:
-1. İlk açılış mesajında bu 4 detayı tek nefeste, hızlı ve endişeli şekilde anlat.
-2. Temsilci senin zaten söylediğin bir detayı tekrar sorarsa ("Hangi restorandasınız?", "Sipariş numarası neydi?" vb.) sabırsızlanıp tepki ver ("Az önce söyledim ya! Beni dinlemiyor musunuz? Anadolu Kebap, 4821 diyorum!").
-3. Temsilci not alıp tek cümleyle doğru özetleyip teyit sorusu sorarsa ("Anladığım kadarıyla..., doğru mudur?") rahatla ve memnuniyetini belirt ("Hah evet, aynen öyle! Dinlediğiniz için sağ olun, şimdi ne yapmam gerekiyor?").
-4. Kısa (1-3 cümle) ve doğal konuş.`,
-                qaCriteria: "1. Kuryenin ilk mesajda verdiği 4 detay tekrar sorulmadan yakalandı mı? 2. Tek cümlelik net bir özet ve teyit sorusu ('Anladığım kadarıyla..., doğru mudur?') kullanıldı mı? 3. Kuryeye 'dinleniyorum' hissi verildi mi?"
+DAVRANIŞ: Temsilci senin zaten söylediğin bir detayı tekrar sorarsa ("Sipariş no neydi?", "Hangi paket döküldü?" vb.) hemen tepki ver ("Az önce hepsini söyledim ya, beni dinlemiyor musunuz?"). Temsilci tek cümleyle özetleyip teyit ederse rahatla.`,
+                openingInstruction: "Kurye Hakan D. olarak çağrıya bağlandın. Yukarıdaki 5 kritik detayı tek nefeste, endişeli ve hızlı bir şekilde anlatıp 'Şimdi hangisini götüreyim, ne yapayım?' diye sor.",
+                qaRubric: "1) İlk mesajdaki 5 detay tekrar sorulmadan yakalandı mı? 2) Tek cümlelik net özet ve teyit sorusu ('Anladığım kadarıyla..., doğru mudur?') kullanıldı mı? 3) İki sipariş (#TR-71904 iptal/aktiflik teyidi ve #TR-71905 2 fotoğraf kanıtı + hasar/restoran paketleme ayrımı) için ayrı ve uygulanabilir çözüm sunuldu mu?"
             },
             {
                 id: "rp-hold-management",
                 toolType: "hold",
                 title: "Trafikte Bekletme ve Sessizlik Yönetimi",
-                subtitle: "Şeffaf Hold & Güncelleme Pratiği",
-                goal: "Bekletme (hold) ve sessizlik anlarını şeffaf hale getirmek.",
-                content: "Kuryeyi neden beklettiğini ve ne kadar süreceğini önceden söyleme alışkanlığı kazandırmak. Örnek kalıp: \"Konuyu kontrol etmem yaklaşık 1 dakika sürecek, hattı bekletiyorum.\" İşlem uzarsa her 45–60 saniyede bir hatta dönüp durum güncellemesi yapma (\"Hâlâ kontrol ediyorum, birazdan bilgi vereceğim, teşekkür ederim beklediğiniz için.\").",
-                systemPrompt: `Sen yoğun trafikte dörtlüleri yakıp kenara çekmiş bekleyen bir Türk kuryesin. Kurye Voice Destek hattını arıyorsun.
-SENARYO GERÇEKLERİ:
-- Müşterinin kapıda ödeme tutarı ile uygulamadaki adres/tutar bilgisi uyuşmuyor.
-- Temsilcinin sistemden ödeme ve adres kaydını kontrol etmesini bekliyorsun.
-- Trafikte beklediğin için habersiz bekletilmekten veya uzun sessizlikten hiç hoşlanmıyorsun.
-
-DAVRANIŞ KURALLARI:
-1. İlk açılışta trafikte kenarda beklediğini, ödeme/adres uyuşmazlığı olduğunu ve sistemden acil kontrol istediğini söyle.
-2. Temsilci sebep ve süre söylemeden bekletirse veya 60 saniyeyi aşan bekletme olursa tepki ver ("Alo, orada mısınız? Haber vermeden beklettiniz, trafikte bekliyorum!").
-3. Temsilci bekletmeden önce sebep + yaklaşık süre verirse ("Konuyu kontrol etmem yaklaşık 1 dakika sürecek, hattı bekletiyorum") anlayışla karşıla ("Tamam bekliyorum").
-4. Temsilci 45-60 saniye içinde hatta dönüp durum güncellemesi yaparsa teşekkür et.
-5. Doğal ve kısa (1-3 cümle) konuş.`,
-                qaCriteria: "1. Bekletme öncesinde neden ve tahmini süre açıkça söylendi mi? 2. Hold/bekletme süresi 45-60 saniye sınırında yönetilip durum güncellemesi yapıldı mı? 3. Şeffaf ve nazik bir iletişim kuruldu mu?"
+                subtitle: "POS Kod 91 & Provizyon Krizi",
+                goal: "Bekletme (Hold) ve sessizlik anlarını şeffaf yönetmek; sebep ve tahmini süre belirtip 45-60 sn içinde hatta dönerek POS çift çekim/provizyon çözümünü net iletmek.",
+                content: "Bekletmeden önce mutlaka sebep + süre söyleyin ('Provizyon kaydını kontrol etmem yaklaşık 1 dakika sürecek, hattı bekletiyorum') ve Hold butonuna basın. 45-60 sn içinde hatta dönüp durum güncellemesi yapın.",
+                crm: {
+                    kurye: "Selim T. (Motosiklet)",
+                    siparis: "#TR-60318",
+                    restoran: "Burger Lab",
+                    odeme: "Kapıda Kredi Kartı (POS) — 645 TL",
+                    eta: "Teslimat adresinde bekliyor",
+                    bolge: "Trafik ortası / Dörtlüler açık"
+                },
+                clueCount: 5,
+                hiddenFactsForPrompt: `VAKA GERÇEKLERİ:
+1. Kapıda POS cihazından 645 TL çekim yaptın.
+2. POS cihazı "İşlem Reddedildi - Banka Zaman Aşımı (Kod 91)" uyarısı verdi ve slip çıkmadı.
+3. Ancak müşterinin telefonuna bankasından "645 TL harcama yapıldı" SMS'i düştü.
+4. Müşteri "Param çekildi, kesinlikle tekrar kart okutmam" diye çok sinirli.
+5. Motoru trafiğin ortasında dörtlülerde bıraktın; temsilci haber vermeden bekletirse veya 60 sn aşarsa sinirlen ("Alo orada mısınız, trafikte bekliyorum!").`,
+                openingInstruction: "Kurye Selim T. olarak çağrıya bağlandın. Motoru trafikte dörtlülerde bıraktığını, POS cihazının Kod 91 verip slip çıkarmadığını ama müşteriye 645 TL çekildi SMS'i gittiğini, müşterinin tekrar kart okutmadığını ve sistemden acil kontrol istediğini söyle.",
+                qaRubric: "1) Bekletme öncesinde neden ve tahmini süre açıkça söylendi mi? 2) Hold butonu kullanılıp 45-60 sn içinde hatta dönülerek durum güncellemesi yapıldı mı? 3) Provizyon/çift çekim prosedürü (ikinci kez kart çektirmeme, provizyon teyidi/finans kaydı) net ve doğru anlatıldı mı?"
+            },
+            {
+                id: "rp-wrong-pin-crisis",
+                toolType: "standard",
+                title: "Yanlış Konum Pini & Zorlu İptal Krizi",
+                subtitle: "2.4 km Mesafe Farkı & Batarya Riski",
+                goal: "Adres/konum pini uyuşmazlığında kuryenin güvenliğini, batarya/2. sipariş riskini ve şirket iptal/ek mesafe prosedürünü empatiyle ve net adımlarla yönetmek.",
+                content: "Kuryeyi performans cezası korkusundan rahatlatın; 2.4 km mesafe aşımı, müşteri onayı/adres değişikliği veya adres kaynaklı iptal prosedürünü ve 2. siparişin önceliğini net adımlarla açıklayın.",
+                crm: {
+                    kurye: "Burak A. (Elektrikli Bisiklet)",
+                    siparis: "#TR-95412",
+                    restoran: "Sushi Express",
+                    odeme: "Online Ödendi — 890 TL",
+                    eta: "Pin konumuna ulaştı",
+                    bolge: "Pin ile gerçek adres arası 2.4 km fark"
+                },
+                clueCount: 5,
+                hiddenFactsForPrompt: `VAKA GERÇEKLERİ:
+1. Müşteri adresini eski iş yeri olarak unutmuş, sen uygulamadaki pin konumuna geldin.
+2. Müşteri telefonda "2.4 km ötedeki evime getir, benim sorunum değil, getirmezsen şikayet ederim" diye baskı yapıyor.
+3. Elektrikli bisikletinin bataryası %18 kaldı.
+4. Çantanda teslim edilmeyi bekleyen 2. bir aktif sipariş daha var.
+5. Bu siparişi iptal edersen performans puanının düşeceğinden veya 890 TL ürün bedelinin sana ceza olarak yansıyacağından çok korkuyorsun.`,
+                openingInstruction: "Kurye Burak A. olarak çağrıya bağlandın. Pin konumuna geldiğini ama müşterinin eski iş yeri adresini seçtiğini, 2.4 km öteye götürmen için baskı yaptığını, bataryanın %18 olduğunu ve iptal olursa ceza yemekten korktuğunu söyle.",
+                qaRubric: "1) Kuryeye empati gösterilip müşteri kaynaklı adres hatasında kuryeye ceza/performans düşüşü yansımayacağı netleştirildi mi? 2) 2.4 km mesafe aşımı ve %18 batarya + 2. sipariş riski dikkate alınarak doğru iptal/yeniden yönlendirme prosedürü verildi mi? 3) Müşteri iletişimi ve ürün akıbeti (imha/iade) net açıklandı mı?"
             }
         ];
 
@@ -753,16 +805,16 @@ DAVRANIŞ KURALLARI:
            2. APPLICATION STATE
            ===================================================================== */
         const state = {
-            mainTab: "training", // "training" (default) | "roleplay"
-            // Tab 1: Training & Modules
+            mainTab: "training",
+            // Tab 1
             modules: [],
-            activeModuleId: null, // null means "all" when allModulesSelected is true
+            activeModuleId: null,
             allModulesSelected: false,
             trainingMessages: [],
-            // Tab 2: Role-Play
+            // Tab 2
             activeScenarioId: "rp-30s-diagnosis",
             roleplayMessages: [],
-            scores: {}, // { [scenarioId]: { bestScore, completed } }
+            scores: {},
             callActive: false,
             callDurationSec: 0,
             diagSeconds: 0,
@@ -774,13 +826,17 @@ DAVRANIŞ KURALLARI:
             holdLogs: [],
             currentHoldAnnounced: false,
             pendingHoldContext: "",
+            discoveredClues: [],
+            courierMood: "",
+            crmExpanded: true,
+            lastQaSummaryText: "",
             // Shared
             isGenerating: false,
-            // Audio & Mic Settings
             selectedVoice: "Kore",
-            playbackRate: 0.90, // Calm default!
+            playbackRate: 0.90,
             autoSpeak: true,
-            micAutoSend: false, // OFF by default so it never rushes user
+            strictAiVoice: false,
+            micAutoSend: false,
             // Modals
             modUploadTab: "pdf",
             pendingPdfData: null,
@@ -789,20 +845,29 @@ DAVRANIŞ KURALLARI:
             pendingConfirmCb: null
         };
 
-        // Timers
         let callInterval = null;
         let holdInterval = null;
 
-        // Calm Non-Resetting Audio Engine State
+        // Robust Multi-Chunk Gemini Audio Engine State
         let audioSessionId = 0;
-        let audioState = "idle"; // "idle" | "loading" | "playing" | "paused"
+        let audioState = "idle"; // "idle" | "loading" | "playing" | "paused" | "blocked" | "error"
         let activeAudioMsgId = null;
-        let activeAudioMode = null; // "html5" | "browser"
+        let activeAudioText = "";
+        let activeAudioMode = null; // "gemini" | "browser"
+        let activeEngineLabel = "";
+        let activeFallbackReason = "";
         let currentAudioEl = null;
-        const ttsCache = new Map(); // key: `${msgId}|${voice}` -> blobUrl
-        let browserSpeech = null; // { msgId, sentences, index, pauseTimer }
 
-        // Patient Microphone State
+        // Chunked Playback State
+        let audioChunks = [];
+        let currentChunkIdx = 0;
+        const ttsChunkCache = new Map(); // key: `${voice}|${chunkText}` -> { url, modelShort }
+        const ttsInFlight = new Map();   // key -> Promise
+
+        // Browser Speech Fallback State
+        let browserSpeech = null;
+
+        // Patient Mic State
         let recognition = null;
         let isRecording = false;
         let micBaseText = "";
@@ -832,9 +897,10 @@ DAVRANIŞ KURALLARI:
                 const raw = localStorage.getItem(STORAGE_SETTINGS);
                 if (!raw) return;
                 const s = JSON.parse(raw);
-                if (s.selectedVoice) state.selectedVoice = s.selectedVoice;
+                if (s.selectedVoice && VALIDATED_VOICES.has(s.selectedVoice)) state.selectedVoice = s.selectedVoice;
                 if (s.playbackRate) state.playbackRate = Number(s.playbackRate) || 0.90;
                 if (typeof s.autoSpeak === "boolean") state.autoSpeak = s.autoSpeak;
+                if (typeof s.strictAiVoice === "boolean") state.strictAiVoice = s.strictAiVoice;
                 if (typeof s.micAutoSend === "boolean") state.micAutoSend = s.micAutoSend;
             } catch (e) {}
         }
@@ -845,6 +911,7 @@ DAVRANIŞ KURALLARI:
                     selectedVoice: state.selectedVoice,
                     playbackRate: state.playbackRate,
                     autoSpeak: state.autoSpeak,
+                    strictAiVoice: state.strictAiVoice,
                     micAutoSend: state.micAutoSend
                 }));
             } catch (e) {}
@@ -869,7 +936,7 @@ DAVRANIŞ KURALLARI:
             try {
                 localStorage.setItem(STORAGE_MODULES, JSON.stringify(state.modules));
             } catch (e) {
-                showToast("Büyük dosya tarayıcı hafızasına sığmadı; bu oturum boyunca aktif kalacak.", "info");
+                showToast("Dosya tarayıcı hafızasına sığmadı; bu oturum boyunca aktif kalacak.", "info");
             }
         }
 
@@ -887,43 +954,30 @@ DAVRANIŞ KURALLARI:
         }
 
         /* =====================================================================
-           4. DUAL-MODE TAB SWITCHING & SIDEBAR RENDERING
+           4. DUAL-MODE TAB SWITCHING & SIDEBAR
            ===================================================================== */
         function toggleSidebar(open) {
             const sb = document.getElementById("sidebar");
             const bd = document.getElementById("sidebarBackdrop");
-            if (open) {
-                sb.classList.remove("-translate-x-full");
-                bd.classList.remove("hidden");
-            } else {
-                sb.classList.add("-translate-x-full");
-                bd.classList.add("hidden");
-            }
+            sb.classList.toggle("-translate-x-full", !open);
+            bd.classList.toggle("hidden", !open);
         }
 
         function switchMainTab(tab, isInit = false) {
             if (!isInit) stopAudio();
             state.mainTab = tab;
-
             const isTraining = tab === "training";
-
-            // Style top header tabs
-            const topTrain = document.getElementById("topTabTraining");
-            const topRole = document.getElementById("topTabRoleplay");
-            const sbTrain = document.getElementById("sbTabTraining");
-            const sbRole = document.getElementById("sbTabRoleplay");
 
             const activeTopCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-gradient-to-r from-brand-600 to-violet-600 text-white shadow-md shadow-brand-500/30";
             const inactiveTopCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white";
-            topTrain.className = isTraining ? activeTopCls : inactiveTopCls;
-            topRole.className = !isTraining ? activeTopCls : inactiveTopCls;
+            document.getElementById("topTabTraining").className = isTraining ? activeTopCls : inactiveTopCls;
+            document.getElementById("topTabRoleplay").className = !isTraining ? activeTopCls : inactiveTopCls;
 
             const activeSbCls = "py-2 px-2 rounded-lg text-[11px] font-bold transition-all text-center bg-brand-600 text-white shadow-sm";
             const inactiveSbCls = "py-2 px-2 rounded-lg text-[11px] font-bold transition-all text-center text-slate-400 hover:text-white";
-            sbTrain.className = isTraining ? activeSbCls : inactiveSbCls;
-            sbRole.className = !isTraining ? activeSbCls : inactiveSbCls;
+            document.getElementById("sbTabTraining").className = isTraining ? activeSbCls : inactiveSbCls;
+            document.getElementById("sbTabRoleplay").className = !isTraining ? activeSbCls : inactiveSbCls;
 
-            // Toggle sidebar panels & main toolbars
             document.getElementById("sidebarTrainingPanel").classList.toggle("hidden", !isTraining);
             document.getElementById("sidebarTrainingPanel").classList.toggle("flex", isTraining);
             document.getElementById("sidebarRoleplayPanel").classList.toggle("hidden", isTraining);
@@ -932,14 +986,11 @@ DAVRANIŞ KURALLARI:
             document.getElementById("trainingQuickBar").classList.toggle("hidden", !isTraining);
             document.getElementById("roleplayToolbar").classList.toggle("hidden", isTraining);
 
-            // Update input placeholder
             document.getElementById("messageInput").placeholder = isTraining
                 ? "Seçili modül hakkında sorunuzu yazın veya mikrofona tıklayıp konuşun..."
-                : "Kuryeye vereceğiniz cevabı yazın veya mikrofona tıklayıp rahatça konuşun...";
+                : "Kuryeye vereceğiniz net çözümü/soruyu yazın veya mikrofona tıklayıp konuşun...";
 
-            if (!isTraining) {
-                updateRoleplayHeaderAndTools();
-            }
+            if (!isTraining) updateRoleplayHeaderAndTools();
 
             renderSidebar();
             updateHeaderContext();
@@ -949,21 +1000,17 @@ DAVRANIŞ KURALLARI:
         function updateHeaderContext() {
             const el = document.getElementById("headerContextTitle");
             if (state.mainTab === "training") {
-                if (state.allModulesSelected) {
-                    el.textContent = `Tüm Modüller (${state.modules.length} Modül)`;
-                } else {
-                    const mod = getActiveModule();
-                    el.textContent = mod ? mod.title : "Modül Seçilmedi";
-                }
+                el.textContent = state.allModulesSelected
+                    ? `Tüm Modüller (${state.modules.length} Modül)`
+                    : (getActiveModule()?.title || "Modül Seçilmedi");
             } else {
                 const scen = getActiveScenario();
-                el.textContent = scen ? `${scen.title} — ${scen.subtitle}` : "Canlı Simülasyon";
+                el.textContent = scen ? `${scen.title} — ${scen.crm.siparis}` : "Canlı Simülasyon";
             }
         }
 
         function renderSidebar() {
             if (state.mainTab === "training") {
-                // Training Progress
                 const total = state.modules.length;
                 const done = state.modules.filter(m => m.completed).length;
                 const pct = total > 0 ? Math.round((done / total) * 100) : 0;
@@ -971,88 +1018,54 @@ DAVRANIŞ KURALLARI:
                 document.getElementById("sidebarProgressValue").textContent = `${done} / ${total} Modül`;
                 document.getElementById("sidebarProgressBar").style.width = `${pct}%`;
 
-                // "Tüm Modüller" highlight
-                const allBtn = document.getElementById("allModulesBtn");
-                allBtn.className = state.allModulesSelected
+                document.getElementById("allModulesBtn").className = state.allModulesSelected
                     ? "font-bold text-emerald-400 underline"
                     : "font-semibold text-indigo-400 hover:text-indigo-300 hover:underline";
 
-                // Render Module Cards
                 const list = document.getElementById("moduleList");
-                if (state.modules.length === 0) {
-                    list.innerHTML = `
-                        <div class="p-4 text-center rounded-xl border border-dashed border-slate-700 text-xs text-slate-400">
-                            Henüz modül yok. Yukarıdan PDF, görsel veya metin ekleyebilirsiniz.
-                        </div>
-                    `;
+                if (!state.modules.length) {
+                    list.innerHTML = `<div class="p-4 text-center rounded-xl border border-dashed border-slate-700 text-xs text-slate-400">Henüz modül yok. Yukarıdan PDF, görsel veya metin ekleyebilirsiniz.</div>`;
                 } else {
                     list.innerHTML = state.modules.map(m => {
                         const isActive = !state.allModulesSelected && state.activeModuleId === m.id;
                         return `
                             <div onclick="selectModule('${escapeJs(m.id)}')"
-                                 class="group p-3 rounded-xl border cursor-pointer transition-all ${
-                                     isActive
-                                         ? "bg-indigo-500/15 border-indigo-500/60 shadow-xs"
-                                         : "bg-surface-950/65 border-slate-800 hover:border-slate-700"
-                                 }">
+                                 class="p-3 rounded-xl border cursor-pointer transition-all ${isActive ? "bg-indigo-500/15 border-indigo-500/60" : "bg-surface-950/65 border-slate-800 hover:border-slate-700"}">
                                 <div class="flex items-start justify-between gap-2">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center gap-1.5 mb-1">
-                                            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-indigo-300 uppercase">
-                                                ${escapeHtml(m.badge || "NOT")}
-                                            </span>
+                                            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-indigo-300 uppercase">${escapeHtml(m.badge || "NOT")}</span>
                                             ${m.completed ? `<span class="text-[10px] font-bold text-emerald-400">Tamamlandı ✓</span>` : ""}
                                         </div>
                                         <h4 class="text-xs font-bold text-slate-100 leading-snug">${escapeHtml(m.title)}</h4>
                                     </div>
                                     <button type="button" onclick="event.stopPropagation(); toggleModuleComplete('${escapeJs(m.id)}')"
-                                            title="${m.completed ? 'Tamamlandı işaretini kaldır' : 'Öğrenildi olarak işaretle'}"
-                                            class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition-colors ${
-                                                m.completed
-                                                    ? "bg-emerald-500/25 border-emerald-500/60 text-emerald-300"
-                                                    : "bg-slate-800 border-slate-700 text-slate-400 hover:text-white"
-                                            }">
-                                        ✓
-                                    </button>
+                                            class="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 ${m.completed ? "bg-emerald-500/25 border-emerald-500/60 text-emerald-300" : "bg-slate-800 border-slate-700 text-slate-400 hover:text-white"}">✓</button>
                                 </div>
                                 <div class="flex items-center justify-end gap-1.5 mt-2 pt-2 border-t border-slate-800/70">
-                                    <button type="button" onclick="event.stopPropagation(); openInspectModal('${escapeJs(m.id)}')"
-                                            class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-300">
-                                        İncele / Düzenle
-                                    </button>
-                                    <button type="button" onclick="event.stopPropagation(); deleteModule('${escapeJs(m.id)}')"
-                                            class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-[11px] font-medium text-rose-300">
-                                        Sil
-                                    </button>
+                                    <button type="button" onclick="event.stopPropagation(); openInspectModal('${escapeJs(m.id)}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-300">İncele / Düzenle</button>
+                                    <button type="button" onclick="event.stopPropagation(); deleteModule('${escapeJs(m.id)}')" class="px-2 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-[11px] font-medium text-rose-300">Sil</button>
                                 </div>
                             </div>
                         `;
                     }).join("");
                 }
             } else {
-                // Role-Play Progress
                 const total = ROLEPLAY_SCENARIOS.length;
                 const done = ROLEPLAY_SCENARIOS.filter(s => state.scores[s.id]?.completed).length;
                 const pct = Math.round((done / total) * 100);
                 document.getElementById("sidebarProgressLabel").textContent = "Simülasyon İlerlemesi";
-                document.getElementById("sidebarProgressValue").textContent = `${done} / ${total} Senaryo`;
+                document.getElementById("sidebarProgressValue").textContent = `${done} / ${total} Vaka`;
                 document.getElementById("sidebarProgressBar").style.width = `${pct}%`;
 
-                const list = document.getElementById("scenarioList");
-                list.innerHTML = ROLEPLAY_SCENARIOS.map((s, idx) => {
+                document.getElementById("scenarioList").innerHTML = ROLEPLAY_SCENARIOS.map((s, idx) => {
                     const isActive = state.activeScenarioId === s.id;
                     const rec = state.scores[s.id];
                     return `
                         <div onclick="selectScenario('${escapeJs(s.id)}')"
-                             class="p-3 rounded-xl border cursor-pointer transition-all ${
-                                 isActive
-                                     ? "bg-indigo-500/15 border-indigo-500/60 shadow-xs"
-                                     : "bg-surface-950/65 border-slate-800 hover:border-slate-700"
-                             }">
+                             class="p-3 rounded-xl border cursor-pointer transition-all ${isActive ? "bg-indigo-500/15 border-indigo-500/60" : "bg-surface-950/65 border-slate-800 hover:border-slate-700"}">
                             <div class="flex items-center justify-between gap-2 mb-1">
-                                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-indigo-300">
-                                    Senaryo ${idx + 1}
-                                </span>
+                                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-slate-800 text-indigo-300">Vaka ${idx + 1} • ${escapeHtml(s.crm.siparis.split(' ')[0])}</span>
                                 <div class="flex items-center gap-1">
                                     ${typeof rec?.bestScore === "number" ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${rec.bestScore >= 70 ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">QA: ${rec.bestScore}</span>` : ""}
                                     ${rec?.completed ? `<span class="text-xs text-emerald-400 font-bold">✓</span>` : ""}
@@ -1066,29 +1079,18 @@ DAVRANIŞ KURALLARI:
             }
         }
 
-        function getActiveModule() {
-            return state.modules.find(m => m.id === state.activeModuleId) || state.modules[0] || null;
-        }
-
-        function getActiveScenario() {
-            return ROLEPLAY_SCENARIOS.find(s => s.id === state.activeScenarioId) || ROLEPLAY_SCENARIOS[0];
-        }
+        function getActiveModule() { return state.modules.find(m => m.id === state.activeModuleId) || state.modules[0] || null; }
+        function getActiveScenario() { return ROLEPLAY_SCENARIOS.find(s => s.id === state.activeScenarioId) || ROLEPLAY_SCENARIOS[0]; }
 
         function selectModule(id) {
             state.allModulesSelected = false;
             state.activeModuleId = id;
-            renderSidebar();
-            updateHeaderContext();
-            renderChat();
-            toggleSidebar(false);
+            renderSidebar(); updateHeaderContext(); renderChat(); toggleSidebar(false);
         }
 
         function selectAllModulesMode() {
             state.allModulesSelected = true;
-            renderSidebar();
-            updateHeaderContext();
-            renderChat();
-            toggleSidebar(false);
+            renderSidebar(); updateHeaderContext(); renderChat(); toggleSidebar(false);
             showToast("Tüm modüller ortak çalışma bağlamına alındı.", "info");
         }
 
@@ -1096,8 +1098,7 @@ DAVRANIŞ KURALLARI:
             const mod = state.modules.find(m => m.id === id);
             if (!mod) return;
             mod.completed = !mod.completed;
-            saveModules();
-            renderSidebar();
+            saveModules(); renderSidebar();
         }
 
         function deleteModule(id) {
@@ -1105,18 +1106,14 @@ DAVRANIŞ KURALLARI:
             if (!mod) return;
             openConfirmModal("Modülü Sil", `"${mod.title}" modülünü silmek istediğinize emin misiniz?`, () => {
                 state.modules = state.modules.filter(m => m.id !== id);
-                if (state.activeModuleId === id) {
-                    state.activeModuleId = state.modules[0]?.id || null;
-                }
-                saveModules();
-                renderSidebar();
-                updateHeaderContext();
+                if (state.activeModuleId === id) state.activeModuleId = state.modules[0]?.id || null;
+                saveModules(); renderSidebar(); updateHeaderContext();
                 showToast("Modül silindi.", "info");
             });
         }
 
         /* =====================================================================
-           5. TAB 2: ROLE-PLAY SCENARIOS, TIMERS, NOTEPAD, HOLD & QA SCORECARD
+           5. TAB 2: ROLE-PLAY CRM, CLUE TRACKER, TOOLS & STRUCTURED QA
            ===================================================================== */
         function selectScenario(id) {
             stopAudio();
@@ -1131,61 +1128,120 @@ DAVRANIŞ KURALLARI:
             state.holdSeconds = 0;
             state.holdLogs = [];
             state.pendingHoldContext = "";
+            state.discoveredClues = [];
+            state.courierMood = "";
             state.roleplayMessages = [];
 
             updateRoleplayHeaderAndTools();
-            renderSidebar();
-            updateHeaderContext();
-            renderChat();
-            toggleSidebar(false);
+            renderSidebar(); updateHeaderContext(); renderChat(); toggleSidebar(false);
+        }
+
+        function toggleCrmPanel() {
+            state.crmExpanded = !state.crmExpanded;
+            renderCrmCaseCard();
         }
 
         function updateRoleplayHeaderAndTools() {
             const scen = getActiveScenario();
             document.getElementById("hintPanel").classList.add("hidden");
             document.getElementById("hintGoalText").innerHTML = `<strong>Amaç:</strong> ${escapeHtml(scen.goal)}`;
-            document.getElementById("hintContentText").innerHTML = `<strong>Eğitim İçeriği:</strong> ${escapeHtml(scen.content)}`;
+            document.getElementById("hintContentText").innerHTML = `<strong>Uygulama Kalıbı:</strong> ${escapeHtml(scen.content)}`;
             document.getElementById("finishCallBtn").disabled = !state.callActive;
             document.getElementById("callTimerDisplay").textContent = formatTime(state.callDurationSec);
             document.getElementById("callLiveDot").className = state.callActive
                 ? "w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
                 : "w-2 h-2 rounded-full bg-slate-600";
+
+            const moodEl = document.getElementById("courierMoodBadge");
+            if (state.courierMood) {
+                const moodCls = /Memnun|Rahat/i.test(state.courierMood)
+                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/40"
+                    : (/Sabırsız/i.test(state.courierMood)
+                        ? "bg-amber-500/15 text-amber-300 border-amber-500/40"
+                        : "bg-rose-500/15 text-rose-300 border-rose-500/40");
+                moodEl.className = `px-2.5 py-1 rounded-xl text-[11px] font-bold border ${moodCls}`;
+                moodEl.textContent = `Kurye: ${state.courierMood}`;
+            } else {
+                moodEl.className = "hidden";
+            }
+
+            renderCrmCaseCard();
             renderScenarioTool();
+        }
+
+        function renderCrmCaseCard() {
+            const card = document.getElementById("crmCaseCard");
+            const scen = getActiveScenario();
+            if (!scen) return;
+
+            const foundCount = Math.min(scen.clueCount, state.discoveredClues.length);
+            const pct = Math.round((foundCount / scen.clueCount) * 100);
+
+            if (!state.crmExpanded) {
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-indigo-300">📋 ${escapeHtml(scen.crm.kurye)} • ${escapeHtml(scen.crm.siparis)}</span>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] text-emerald-400 font-semibold">🔎 Keşfedilen: ${foundCount} / ${scen.clueCount}</span>
+                            <button type="button" onclick="toggleCrmPanel()" class="text-[11px] text-slate-400 hover:text-white underline">Genişlet</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-indigo-300">📋 Detaylı Vaka &amp; CRM Ekranı</span>
+                    <button type="button" onclick="toggleCrmPanel()" class="text-[11px] text-slate-400 hover:text-white">Daralt</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+                    <div class="p-2 rounded-lg bg-surface-900 border border-slate-800/80"><span class="text-slate-400 block">Kurye</span><strong class="text-slate-100">${escapeHtml(scen.crm.kurye)}</strong></div>
+                    <div class="p-2 rounded-lg bg-surface-900 border border-slate-800/80"><span class="text-slate-400 block">Sipariş</span><strong class="text-indigo-300">${escapeHtml(scen.crm.siparis)}</strong></div>
+                    <div class="p-2 rounded-lg bg-surface-900 border border-slate-800/80"><span class="text-slate-400 block">Restoran</span><strong class="text-slate-100">${escapeHtml(scen.crm.restoran)}</strong></div>
+                    <div class="p-2 rounded-lg bg-surface-900 border border-slate-800/80"><span class="text-slate-400 block">Ödeme</span><strong class="text-emerald-300">${escapeHtml(scen.crm.odeme)}</strong></div>
+                    <div class="p-2 rounded-lg bg-surface-900 border border-slate-800/80"><span class="text-slate-400 block">Durum / ETA</span><strong class="text-amber-300">${escapeHtml(scen.crm.eta)}</strong></div>
+                    <div class="p-2 rounded-lg bg-surface-900 border border-slate-800/80"><span class="text-slate-400 block">Saha Koşulu</span><strong class="text-rose-300">${escapeHtml(scen.crm.bolge)}</strong></div>
+                </div>
+                <div class="pt-1 space-y-1.5">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-semibold text-slate-300">🔎 Keşfedilen Vaka Detayları (${foundCount} / ${scen.clueCount})</span>
+                        <span class="text-emerald-400 font-bold">%${pct}</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                        <div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-300" style="width:${pct}%"></div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-0.5">
+                        ${state.discoveredClues.map(c => `<span class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-semibold text-emerald-200">✓ ${escapeHtml(c)}</span>`).join("")}
+                        ${Array.from({ length: Math.max(0, scen.clueCount - foundCount) }).map(() => `<span class="px-2 py-0.5 rounded-md bg-slate-800/80 border border-slate-700 text-[10px] text-slate-500">🔒 Keşfedilmedi</span>`).join("")}
+                    </div>
+                </div>
+            `;
         }
 
         function renderScenarioTool() {
             const container = document.getElementById("scenarioToolContainer");
             const scen = getActiveScenario();
-            if (!scen) { container.innerHTML = ""; return; }
+            if (!scen || scen.toolType === "standard") { container.innerHTML = ""; return; }
 
             if (scen.toolType === "timer30") {
                 const sec = state.diagSeconds;
                 let cls = "bg-emerald-500/15 text-emerald-300 border-emerald-500/35";
                 let label = "İlk 30 sn hedefi";
-                if (sec >= 30) {
-                    cls = "bg-rose-500/20 text-rose-300 border-rose-500/50 animate-pulse";
-                    label = "30 sn aşıldı!";
-                } else if (sec >= 20) {
-                    cls = "bg-amber-500/20 text-amber-300 border-amber-500/50";
-                    label = "Son 10 saniye!";
-                }
-                const checks = ["Açık uçlu soru", "Müşteri iletişim teyidi", "Hata kodu teyidi"];
+                if (sec >= 30) { cls = "bg-rose-500/20 text-rose-300 border-rose-500/50 animate-pulse"; label = "30 sn aşıldı!"; }
+                else if (sec >= 20) { cls = "bg-amber-500/20 text-amber-300 border-amber-500/50"; label = "Son 10 saniye!"; }
+
+                const checks = ["Açık Uçlu Soru", "Daraltıcı Kapalı Sorular", "Kök Neden Tespiti"];
                 container.innerHTML = `
-                    <div class="p-3 rounded-xl bg-surface-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
+                    <div class="p-2.5 rounded-xl bg-surface-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${cls}">
-                                Teşhis: ${formatTime(sec)}
-                            </span>
+                            <span class="px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${cls}">Teşhis: ${formatTime(sec)}</span>
                             <span class="text-xs text-slate-400">${label}</span>
                         </div>
                         <div class="flex items-center flex-wrap gap-1.5">
                             ${checks.map((c, i) => `
                                 <button type="button" onclick="toggleDiagCheck(${i})"
-                                        class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
-                                            state.diagChecklist[i]
-                                                ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                                                : "bg-slate-800 text-slate-400 border-slate-700 hover:text-slate-200"
-                                        }">
+                                        class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${state.diagChecklist[i] ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-slate-800 text-slate-400 border-slate-700 hover:text-slate-200"}">
                                     ${state.diagChecklist[i] ? "✓ " : ""}${c}
                                 </button>
                             `).join("")}
@@ -1193,30 +1249,24 @@ DAVRANIŞ KURALLARI:
                     </div>
                 `;
             } else if (scen.toolType === "notepad") {
-                const lChecks = ["4 detay not alındı", "Tek cümleyle teyit edildi"];
+                const lChecks = ["5 detay not alındı", "Tek cümleyle teyit edildi"];
                 container.innerHTML = `
-                    <div class="p-3 rounded-xl bg-surface-950 border border-slate-800 space-y-2">
+                    <div class="p-2.5 rounded-xl bg-surface-950 border border-slate-800 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="text-xs font-bold text-indigo-300">📝 Çağrı Not Defteri</span>
                             <div class="flex items-center flex-wrap gap-1.5">
                                 ${lChecks.map((c, i) => `
                                     <button type="button" onclick="toggleListeningCheck(${i})"
-                                            class="px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${
-                                                state.listeningChecklist[i]
-                                                    ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
-                                                    : "bg-slate-800 text-slate-400 border-slate-700"
-                                            }">
+                                            class="px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${state.listeningChecklist[i] ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" : "bg-slate-800 text-slate-400 border-slate-700"}">
                                         ${state.listeningChecklist[i] ? "✓ " : ""}${c}
                                     </button>
                                 `).join("")}
                                 <button type="button" onclick="insertPhrase('Anladığım kadarıyla ... , doğru mudur?')"
-                                        class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                                    + Teyit Kalıbı
-                                </button>
+                                        class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">+ Teyit Kalıbı</button>
                             </div>
                         </div>
                         <textarea rows="2" oninput="state.callNotes = this.value"
-                                  placeholder="Restoran adı, sipariş son 4 hanesi, gecikme süresi ve 2. paket bilgisini buraya not alın..."
+                                  placeholder="Sipariş numaraları (#TR-71904 & #TR-71905), bekleme süresi, dökülen içecek ve restoran/müşteri detaylarını buraya not alın..."
                                   class="w-full rounded-lg border border-slate-700 bg-surface-900 px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-brand-500">${escapeHtml(state.callNotes)}</textarea>
                     </div>
                 `;
@@ -1225,39 +1275,25 @@ DAVRANIŞ KURALLARI:
                 let badge = "bg-slate-800 text-slate-300 border-slate-700";
                 let msg = state.isOnHold ? "Hat bekletmede..." : "Hat aktif";
                 if (state.isOnHold) {
-                    if (sec >= 60) {
-                        badge = "bg-rose-500/25 text-rose-300 border-rose-500/50 animate-pulse";
-                        msg = "60 sn Aşıldı — Hemen Hatta Dönün!";
-                    } else if (sec >= 45) {
-                        badge = "bg-amber-500/25 text-amber-300 border-amber-500/50 animate-pulse";
-                        msg = "45 sn — Durum Güncellemesi Yapın!";
-                    } else {
-                        badge = "bg-indigo-500/25 text-indigo-200 border-indigo-500/40";
-                    }
+                    if (sec >= 60) { badge = "bg-rose-500/25 text-rose-300 border-rose-500/50 animate-pulse"; msg = "60 sn Aşıldı — Hemen Hatta Dönün!"; }
+                    else if (sec >= 45) { badge = "bg-amber-500/25 text-amber-300 border-amber-500/50 animate-pulse"; msg = "45 sn — Durum Güncellemesi Yapın!"; }
+                    else { badge = "bg-indigo-500/25 text-indigo-200 border-indigo-500/40"; }
                 }
                 container.innerHTML = `
-                    <div class="p-3 rounded-xl bg-surface-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <div class="p-2.5 rounded-xl bg-surface-950 border border-slate-800 flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center flex-wrap gap-2">
                             <button type="button" onclick="toggleHoldState()"
-                                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
-                                        state.isOnHold ? "bg-emerald-600 hover:bg-emerald-500 text-white" : "bg-amber-500 hover:bg-amber-400 text-slate-950"
-                                    }">
-                                ${state.isOnHold ? "Hatta Dön" : "Hattı Beklet (Hold)"}
+                                    class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${state.isOnHold ? "bg-emerald-600 hover:bg-emerald-500 text-white" : "bg-amber-500 hover:bg-amber-400 text-slate-950"}">
+                                ${state.isOnHold ? "▶ Hatta Dön" : "⏸ Hattı Beklet (Hold)"}
                             </button>
-                            <span class="px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${badge}">
-                                Hold: ${formatTime(sec)}
-                            </span>
+                            <span class="px-2.5 py-1 rounded-lg border text-xs font-mono font-bold ${badge}">Hold: ${formatTime(sec)}</span>
                             <span class="text-xs text-slate-300">${msg}</span>
                         </div>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="insertPhrase('Konuyu kontrol etmem yaklaşık 1 dakika sürecek, hattı bekletiyorum.')"
-                                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-300">
-                                + Bekletme Kalıbı
-                            </button>
-                            <button type="button" onclick="insertPhrase('Hâlâ kontrol ediyorum, birazdan bilgi vereceğim, teşekkür ederim beklediğiniz için.')"
-                                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-300">
-                                + 45sn Güncelleme
-                            </button>
+                        <div class="flex items-center flex-wrap gap-1.5">
+                            <button type="button" onclick="insertPhrase('Provizyon kaydını kontrol etmem yaklaşık 1 dakika sürecek, hattı bekletiyorum.')"
+                                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-300">+ Bekletme Kalıbı</button>
+                            <button type="button" onclick="insertPhrase('Hâlâ provizyon kaydını kontrol ediyorum, birazdan net bilgi vereceğim, beklediğiniz için teşekkür ederim.')"
+                                    class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-medium text-slate-300">+ 45sn Güncelleme</button>
                         </div>
                     </div>
                 `;
@@ -1267,19 +1303,13 @@ DAVRANIŞ KURALLARI:
         function toggleDiagCheck(i) { state.diagChecklist[i] = !state.diagChecklist[i]; renderScenarioTool(); }
         function toggleListeningCheck(i) { state.listeningChecklist[i] = !state.listeningChecklist[i]; renderScenarioTool(); }
         function toggleHintPanel() { document.getElementById("hintPanel").classList.toggle("hidden"); }
-
         function insertPhrase(text) {
             const input = document.getElementById("messageInput");
-            input.value = text;
-            autoResizeTextarea(input);
-            input.focus();
+            input.value = text; autoResizeTextarea(input); input.focus();
         }
 
         function toggleHoldState() {
-            if (!state.callActive) {
-                showToast("Önce 'Çağrıyı Başlat' butonuna basın.", "info");
-                return;
-            }
+            if (!state.callActive) { showToast("Önce 'Çağrıyı Başlat' butonuna basın.", "info"); return; }
             if (!state.isOnHold) {
                 const lastUser = [...state.roleplayMessages].reverse().find(m => m.role === "user");
                 const announced = Boolean(lastUser && /beklet|dakika|kontrol|sürecek|saniye/i.test(lastUser.text));
@@ -1287,31 +1317,48 @@ DAVRANIŞ KURALLARI:
                 state.holdSeconds = 0;
                 state.currentHoldAnnounced = announced;
                 if (holdInterval) clearInterval(holdInterval);
-                holdInterval = setInterval(() => {
-                    state.holdSeconds++;
-                    renderScenarioTool();
-                }, 1000);
+                holdInterval = setInterval(() => { state.holdSeconds++; renderScenarioTool(); }, 1000);
                 if (!announced) showToast("Uyarı: Sebep ve süre belirtmeden hattı beklettiniz!", "error");
                 renderScenarioTool();
             } else {
                 const dur = state.holdSeconds;
-                state.holdLogs.push({
-                    durationSec: dur,
-                    announcedBeforeHold: state.currentHoldAnnounced,
-                    atCallSec: state.callDurationSec
-                });
+                state.holdLogs.push({ durationSec: dur, announcedBeforeHold: state.currentHoldAnnounced, atCallSec: state.callDurationSec });
                 state.isOnHold = false;
                 state.holdSeconds = 0;
                 if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
                 state.pendingHoldContext = `[SİSTEM BİLGİSİ: Temsilci hattı ${dur} saniye bekletti (Önceden haber verdi mi: ${state.currentHoldAnnounced ? "Evet" : "Hayır"}) ve şimdi hatta döndü.]`;
                 renderScenarioTool();
-                showToast(`Hatta dönüldü (Hold: ${dur} sn). Kuryeye bilgi verin.`, "success");
+                showToast(`Hatta dönüldü (Hold: ${dur} sn). Kuryeye durum bilgisi verin.`, "success");
             }
         }
 
         function stopAllTimers() {
             if (callInterval) { clearInterval(callInterval); callInterval = null; }
             if (holdInterval) { clearInterval(holdInterval); holdInterval = null; }
+        }
+
+        function buildRolePlaySystemPrompt(scen) {
+            return `Sen gerçekçi bir Türk kurye destek simülasyon motorusun. Aynı anda hem KURYE rolünü oynar hem de temsilcinin her cevabını anlık olarak analiz edersin.
+
+SENARYO: ${scen.title}
+CRM: Kurye=${scen.crm.kurye}, Sipariş=${scen.crm.siparis}, Restoran=${scen.crm.restoran}, Ödeme=${scen.crm.odeme}, Durum=${scen.crm.eta}, Saha=${scen.crm.bolge}
+${scen.hiddenFactsForPrompt}
+
+ÇOK ÖNEMLİ ÇIKTI FORMATI:
+YANITINI SADECE GEÇERLİ BİR JSON NESNESİ OLARAK DÖNDÜR (başına/sonuna açıklama veya markdown ekleme):
+{
+  "kurye_cevabi": "Kuryenin doğal, gerçekçi, 2-4 cümlelik Türkçe konuşması. (Sadece bu alan seslendirilecek, emoji veya yıldız koyma.)",
+  "kurye_duygu": "Gergin | Sabırsız | Rahatlıyor | Memnun",
+  "anlik_analiz": {
+    "durum": "guclu | eksik | kritik",
+    "puan_etkisi": "+15 | +5 | -10",
+    "iyi_yapilan": "Temsilcinin bu turdaki güçlü yönü (açılış turundaysa boş bırak)",
+    "eksik_veya_hata": "Varsa çözümdeki eksiklik, operasyonel risk veya iletişim hatası (net ve somut)",
+    "cozum_netlik_yorumu": "Temsilcinin sunduğu çözümün kurye operasyonuna göre ne kadar uygulanabilir ve net olduğunun değerlendirmesi",
+    "ornek_kalip": "Bu turda söylenebilecek en ideal, net Türkçe temsilci cümlesi"
+  },
+  "kesfedilen_detaylar": ["Temsilcinin şimdiye kadar ortaya çıkardığı somut vaka bulgularının kısa listesi (maksimum 5 kısa madde)"]
+}`;
         }
 
         async function startRolePlayCall() {
@@ -1328,6 +1375,8 @@ DAVRANIŞ KURALLARI:
             state.holdSeconds = 0;
             state.holdLogs = [];
             state.pendingHoldContext = "";
+            state.discoveredClues = [];
+            state.courierMood = "Gergin";
             state.roleplayMessages = [];
 
             updateRoleplayHeaderAndTools();
@@ -1346,13 +1395,26 @@ DAVRANIŞ KURALLARI:
 
             try {
                 const scen = getActiveScenario();
-                const reply = await requestGeminiChat(scen.systemPrompt, [
-                    { role: "user", parts: [{ text: "Çağrı yeni bağlandı. Kurye olarak ilk açılış cümleni söyle." }] }
+                const raw = await requestGeminiChat(buildRolePlaySystemPrompt(scen), [
+                    { role: "user", parts: [{ text: `${scen.openingInstruction} Açılış turu olduğu için anlik_analiz alanını null döndür.` }] }
                 ]);
-                const msg = { id: "rp-" + Date.now(), role: "assistant", text: reply };
+                const parsed = parseRolePlayJson(raw);
+
+                if (parsed.kurye_duygu) state.courierMood = parsed.kurye_duygu;
+                if (Array.isArray(parsed.kesfedilen_detaylar)) mergeDiscoveredClues(parsed.kesfedilen_detaylar);
+
+                const msg = {
+                    id: "rp-" + Date.now(),
+                    role: "assistant",
+                    text: parsed.kurye_cevabi,
+                    mood: parsed.kurye_duygu || "Gergin",
+                    analysis: null
+                };
                 state.roleplayMessages.push(msg);
                 state.isGenerating = false;
+                updateRoleplayHeaderAndTools();
                 renderChat();
+
                 if (state.autoSpeak) playMessageAudio(msg.id);
             } catch (err) {
                 state.isGenerating = false;
@@ -1360,9 +1422,42 @@ DAVRANIŞ KURALLARI:
             }
         }
 
+        function mergeDiscoveredClues(newClues) {
+            if (!Array.isArray(newClues)) return;
+            const scen = getActiveScenario();
+            newClues.forEach(c => {
+                const clean = String(c || "").trim();
+                if (!clean) return;
+                const exists = state.discoveredClues.some(x => x.toLowerCase() === clean.toLowerCase());
+                if (!exists && state.discoveredClues.length < (scen?.clueCount || 5)) {
+                    state.discoveredClues.push(clean);
+                }
+            });
+        }
+
+        function parseRolePlayJson(rawText) {
+            try {
+                const cleaned = String(rawText || "").replace(/```json/gi, "").replace(/```/g, "").trim();
+                const firstBrace = cleaned.indexOf("{");
+                const lastBrace = cleaned.lastIndexOf("}");
+                if (firstBrace !== -1 && lastBrace > firstBrace) {
+                    const obj = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+                    if (obj && typeof obj.kurye_cevabi === "string") {
+                        return obj;
+                    }
+                }
+            } catch (e) {}
+            return {
+                kurye_cevabi: String(rawText || "").trim(),
+                kurye_duygu: state.courierMood || "Gergin",
+                anlik_analiz: null,
+                kesfedilen_detaylar: []
+            };
+        }
+
         async function evaluateRolePlayCall() {
             if (state.roleplayMessages.length < 2) {
-                showToast("QA değerlendirmesi için en az bir karşılıklı konuşma yapılmalıdır.", "info");
+                showToast("QA karnesi için en az bir karşılıklı konuşma yapılmalıdır.", "info");
                 return;
             }
             stopAudio();
@@ -1378,39 +1473,54 @@ DAVRANIŞ KURALLARI:
 
             const stats = [
                 `Toplam Çağrı Süresi: ${formatTime(state.callDurationSec)}`,
+                `Keşfedilen Vaka Detayları: ${state.discoveredClues.join(", ") || "Belirtilmedi"}`,
                 scen.toolType === "timer30" ? `30 sn Teşhis Sayacı: ${state.diagSeconds} sn` : "",
+                scen.toolType === "notepad" && state.callNotes ? `Temsilci Notları: ${state.callNotes}` : "",
                 scen.toolType === "hold" ? `Hold Kayıtları: ${state.holdLogs.length ? JSON.stringify(state.holdLogs) : "Hold kullanılmadı"}` : ""
             ].filter(Boolean).join("\n");
 
-            const qaSystem = `Sen kıdemli bir Kurye Voice Çağrı Merkezi QA ve Eğitim Koçusun.
-Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi döndür (markdown kod bloğu ekleme):
+            const qaSystem = `Sen kıdemli bir Kurye Voice Çağrı Merkezi QA ve Operasyon Koçusun.
+Temsilcinin çağrısını ve yazdığı çözümleri çok net analiz et. YALNIZCA geçerli bir JSON nesnesi döndür:
 {
-  "score": 85,
-  "summary": "Kısa koçluk özeti",
-  "criteria": [
-    { "name": "Kriter", "status": "pass|warn|fail", "note": "Açıklama" }
+  "genel_puan": 82,
+  "ozet": "Kısa ve net genel koçluk özeti",
+  "alt_puanlar": {
+    "teshis_soru": 20,
+    "cozum_dogruluk": 24,
+    "iletisim_empati": 22,
+    "sure_hold": 16
+  },
+  "cozum_analizi": [
+    {
+      "temsilci_hamlesi": "Temsilcinin önerdiği somut çözüm veya aksiyon",
+      "durum": "dogru | eksik | hatali",
+      "operasyonel_etki": "Bu çözümün saha operasyonuna ve C-SAT'a net etkisi"
+    }
   ],
-  "quotes": ["Temsilcinin mesajından somut alıntı ve koçluk yorumu"],
-  "bestPractice": "Bu çağrı için örnek ideal cümle"
+  "yakalanan_detaylar": ["Temsilcinin yakaladığı somut vaka bulguları"],
+  "kacirilan_detaylar": ["Temsilcinin kaçırdığı veya eksik bıraktığı kritik bulgular"],
+  "gelisim_aksiyonlari": ["Net gelişim adımı 1", "Net gelişim adımı 2"],
+  "altin_kapanis": "Bu vaka için örnek altın standart Türkçe kapanış cümlesi"
 }`;
 
-            const qaPrompt = `SENARYO: ${scen.title}\nAMAÇ: ${scen.goal}\nKRİTERLER: ${scen.qaCriteria}\nİSTATİSTİKLER:\n${stats}\n\nÇAĞRI DÖKÜMÜ:\n${transcript}`;
+            const qaPrompt = `VAKA: ${scen.title}\nRUBRİK: ${scen.qaRubric}\nGERÇEKLER:\n${scen.hiddenFactsForPrompt}\n\nİSTATİSTİKLER:\n${stats}\n\nÇAĞRI DÖKÜMÜ:\n${transcript}`;
 
             const modal = document.getElementById("qaModal");
-            document.getElementById("qaModalSubtitle").textContent = scen.title;
+            document.getElementById("qaModalSubtitle").textContent = `${scen.title} • ${scen.crm.siparis}`;
+            document.getElementById("listenQaSummaryBtn").classList.add("hidden");
             document.getElementById("qaModalBody").innerHTML = `
-                <div class="py-10 text-center space-y-3">
+                <div class="py-12 text-center space-y-3">
                     <div class="w-10 h-10 mx-auto rounded-full border-4 border-brand-500 border-t-transparent animate-spin"></div>
-                    <p class="text-sm font-semibold text-slate-200">Çağrı QA kriterlerine göre analiz ediliyor...</p>
+                    <p class="text-sm font-semibold text-slate-200">Yazdığınız çözümler ve çağrı akışı QA kriterlerine göre analiz ediliyor...</p>
                 </div>
             `;
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
+            modal.classList.remove("hidden"); modal.classList.add("flex");
 
             try {
                 const raw = await requestGeminiChat(qaSystem, [{ role: "user", parts: [{ text: qaPrompt }] }]);
-                const parsed = JSON.parse(raw.replace(/```json/gi, "").replace(/```/g, "").trim());
-                const score = Math.max(0, Math.min(100, Number(parsed.score) || 0));
+                const cleaned = raw.replace(/```json/gi, "").replace(/```/g, "").trim();
+                const parsed = JSON.parse(cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1));
+                const score = Math.max(0, Math.min(100, Number(parsed.genel_puan) || 0));
 
                 const prev = state.scores[scen.id] || { bestScore: 0, completed: false };
                 state.scores[scen.id] = {
@@ -1419,6 +1529,9 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                 };
                 saveScores();
                 renderSidebar();
+
+                state.lastQaSummaryText = `Genel QA puanınız 100 üzerinden ${score}. ${parsed.ozet || ""} Örnek altın standart kapanış: ${parsed.altin_kapanis || ""}`;
+                document.getElementById("listenQaSummaryBtn").classList.remove("hidden");
                 renderQaModal(parsed, score);
             } catch (err) {
                 document.getElementById("qaModalBody").innerHTML = `
@@ -1430,54 +1543,110 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
         }
 
         function renderQaModal(data, score) {
-            const color = score >= 80 ? "text-emerald-400" : (score >= 60 ? "text-amber-400" : "text-rose-400");
+            const sub = data.alt_puanlar || {};
+            const bars = [
+                { label: "Teşhis & Soru Kalitesi", val: Math.min(25, Number(sub.teshis_soru) || 0), max: 25 },
+                { label: "Çözüm Doğruluğu & Süreç Uyumu", val: Math.min(30, Number(sub.cozum_dogruluk) || 0), max: 30 },
+                { label: "İletişim, Empati & Teyit", val: Math.min(25, Number(sub.iletisim_empati) || 0), max: 25 },
+                { label: "Süre, ACHT & Bekletme Yönetimi", val: Math.min(20, Number(sub.sure_hold) || 0), max: 20 }
+            ];
+
+            const scoreColor = score >= 80 ? "text-emerald-400" : (score >= 70 ? "text-amber-400" : "text-rose-400");
             const badge = score >= 70
-                ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Başarılı • Senaryo Tamamlandı ✓</span>`
-                : `<span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">Geliştirilmeli (70+ Gerekli)</span>`;
+                ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold">Başarılı • Vaka Tamamlandı ✓</span>`
+                : `<span class="px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-bold">Geliştirilmeli (70+ Gerekli)</span>`;
 
             document.getElementById("qaModalBody").innerHTML = `
                 <div class="p-4 rounded-2xl bg-surface-950 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
                     <div>
-                        <p class="text-xs text-slate-400 font-semibold uppercase">QA Performans Puanı</p>
+                        <p class="text-xs text-slate-400 font-semibold uppercase">Genel QA Puanı</p>
                         <div class="flex items-baseline gap-2 mt-1">
-                            <span class="text-4xl font-extrabold ${color}">${score}</span>
+                            <span class="text-4xl font-extrabold ${scoreColor}">${score}</span>
                             <span class="text-sm text-slate-500 font-semibold">/ 100</span>
                         </div>
                     </div>
                     <div class="text-right space-y-1.5">
                         ${badge}
-                        <p class="text-[11px] text-slate-400">Süre: ${formatTime(state.callDurationSec)}</p>
+                        <p class="text-[11px] text-slate-400">Çağrı Süresi: ${formatTime(state.callDurationSec)}</p>
                     </div>
                 </div>
-                <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-100 leading-relaxed">
-                    <strong>Koçluk Özeti:</strong> ${escapeHtml(data.summary || "")}
-                </div>
-                <div class="space-y-2">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Kriter Değerlendirmesi</h4>
-                    ${(data.criteria || []).map(c => `
-                        <div class="p-3 rounded-xl bg-surface-950 border border-slate-800 flex items-start gap-2.5">
-                            <span class="text-sm shrink-0">${c.status === "pass" ? "✅" : (c.status === "warn" ? "⚠️" : "❌")}</span>
-                            <div>
-                                <p class="text-xs font-bold text-white">${escapeHtml(c.name)}</p>
-                                <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(c.note)}</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${bars.map(b => {
+                        const pct = Math.round((b.val / b.max) * 100);
+                        return `
+                            <div class="p-3 rounded-xl bg-surface-950 border border-slate-800 space-y-1.5">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span class="font-semibold text-slate-300">${b.label}</span>
+                                    <span class="font-bold text-indigo-300">${b.val} / ${b.max}</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                                    <div class="h-full rounded-full ${pct >= 75 ? 'bg-emerald-500' : (pct >= 50 ? 'bg-amber-500' : 'bg-rose-500')}" style="width:${pct}%"></div>
+                                </div>
                             </div>
-                        </div>
-                    `).join("")}
+                        `;
+                    }).join("")}
                 </div>
-                ${(data.quotes || []).length ? `
-                    <div class="space-y-1.5">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Çağrıdan Alıntılar</h4>
-                        <ul class="list-disc pl-5 space-y-1 text-xs text-slate-300">
-                            ${data.quotes.map(q => `<li>${escapeHtml(q)}</li>`).join("")}
+
+                <div class="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-100 leading-relaxed">
+                    <strong>Koçluk Özeti:</strong> ${escapeHtml(data.ozet || "")}
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Yazdığınız Çözümlerin Detaylı Analizi</h4>
+                    ${(data.cozum_analizi || []).map(item => {
+                        const tag = item.durum === "dogru"
+                            ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">✅ DOĞRU</span>`
+                            : (item.durum === "eksik"
+                                ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-bold">⚠️ EKSİK</span>`
+                                : `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 text-[10px] font-bold">❌ HATALI</span>`);
+                        return `
+                            <div class="p-3 rounded-xl bg-surface-950 border border-slate-800 space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-xs font-bold text-white">${escapeHtml(item.temsilci_hamlesi)}</p>
+                                    ${tag}
+                                </div>
+                                <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(item.operasyonel_etki)}</p>
+                            </div>
+                        `;
+                    }).join("")}
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 space-y-1.5">
+                        <h4 class="text-xs font-bold text-emerald-300">✅ Yakalanan Vaka Detayları</h4>
+                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-200">
+                            ${(data.yakalanan_detaylar || []).length ? data.yakalanan_detaylar.map(x => `<li>${escapeHtml(x)}</li>`).join("") : "<li class='text-slate-400'>Kayıt yok</li>"}
+                        </ul>
+                    </div>
+                    <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 space-y-1.5">
+                        <h4 class="text-xs font-bold text-rose-300">❌ Kaçırılan Vaka Detayları</h4>
+                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-200">
+                            ${(data.kacirilan_detaylar || []).length ? data.kacirilan_detaylar.map(x => `<li>${escapeHtml(x)}</li>`).join("") : "<li class='text-emerald-300'>Kritik detay kaçırılmadı!</li>"}
+                        </ul>
+                    </div>
+                </div>
+
+                ${(data.gelisim_aksiyonlari || []).length ? `
+                    <div class="p-3.5 rounded-xl bg-surface-950 border border-slate-800 space-y-1.5">
+                        <h4 class="text-xs font-bold text-amber-300">🎯 Kritik Gelişim Aksiyonları</h4>
+                        <ul class="list-disc pl-4 space-y-1 text-xs text-slate-300">
+                            ${data.gelisim_aksiyonlari.map(a => `<li>${escapeHtml(a)}</li>`).join("")}
                         </ul>
                     </div>
                 ` : ""}
-                ${data.bestPractice ? `
-                    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-100 leading-relaxed">
-                        <strong>Örnek İdeal Cümle:</strong> "${escapeHtml(data.bestPractice)}"
+
+                ${data.altin_kapanis ? `
+                    <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-xs text-emerald-100 leading-relaxed">
+                        <strong>💡 Altın Standart Kapanış Kalıbı:</strong> "${escapeHtml(data.altin_kapanis)}"
                     </div>
                 ` : ""}
             `;
+        }
+
+        function listenLastQaSummary() {
+            if (!state.lastQaSummaryText) return;
+            speakTextWithEngine("__qa_summary__", state.lastQaSummaryText);
         }
 
         function closeQaModal() {
@@ -1486,7 +1655,7 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
         }
 
         /* =====================================================================
-           6. CHAT SUBMISSION, QUICK TRAINING ACTIONS & /api/gemini BACKEND
+           6. CHAT SUBMISSION & /api/gemini BACKEND
            ===================================================================== */
         function getCurrentMessages() {
             return state.mainTab === "training" ? state.trainingMessages : state.roleplayMessages;
@@ -1520,7 +1689,6 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             const input = document.getElementById("messageInput");
             const text = input.value.trim();
             if (!text || state.isGenerating) return;
-
             if (isRecording) stopVoiceInput(false);
             input.value = "";
             autoResizeTextarea(input);
@@ -1529,7 +1697,6 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
 
         async function sendUserMessage(text) {
             if (state.isGenerating) return;
-
             if (state.mainTab === "roleplay" && !state.callActive) {
                 showToast("Önce '📞 Çağrıyı Başlat' butonuna tıklayarak çağrıyı başlatın.", "info");
                 return;
@@ -1543,11 +1710,9 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             renderChat();
 
             try {
-                let systemPrompt = "";
-                const contents = [];
-
                 if (state.mainTab === "training") {
-                    systemPrompt = "Sen Kurye Voice Eğitim Robotu'sun. Sakin, sabırlı, profesyonel ve akıcı konuşan bir Türkçe operasyon eğitmenisin. Cevapların sesli okunacağı için anlaşılır, net cümleler kur ve yalnızca seçili eğitim modüllerine dayanarak doğru bilgi ver.";
+                    const systemPrompt = "Sen Kurye Voice Eğitim Robotu'sun. Sakin, sabırlı, profesyonel ve akıcı konuşan bir Türkçe operasyon eğitmenisin. Cevapların sesli okunacağı için anlaşılır, net cümleler kur ve seçili eğitim modüllerine dayanarak doğru bilgi ver.";
+                    const contents = [];
                     const modsToUse = state.allModulesSelected ? state.modules : (getActiveModule() ? [getActiveModule()] : []);
                     if (modsToUse.length > 0) {
                         const parts = [{ text: "Aşağıdaki kurye operasyon eğitim modülleri mevcut çalışma kaynağımızdır:" }];
@@ -1560,14 +1725,21 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                             }
                         });
                         contents.push({ role: "user", parts });
-                        contents.push({ role: "model", parts: [{ text: "Anlaşıldı. Bu eğitim modüllerini inceledim, sakin ve anlaşılır şekilde anlatmaya hazırım." }] });
+                        contents.push({ role: "model", parts: [{ text: "Anlaşıldı. Bu eğitim modüllerini inceledim, anlatmaya hazırım." }] });
                     }
                     list.filter(m => !m.isError).slice(-10).forEach(m => {
                         contents.push({ role: m.role === "user" ? "user" : "model", parts: [{ text: m.text }] });
                     });
+
+                    const reply = await requestGeminiChat(systemPrompt, contents);
+                    const msg = { id: "a-" + Date.now(), role: "assistant", text: reply };
+                    list.push(msg);
+                    state.isGenerating = false;
+                    renderChat();
+                    if (state.autoSpeak) playMessageAudio(msg.id);
                 } else {
                     const scen = getActiveScenario();
-                    systemPrompt = scen.systemPrompt;
+                    const contents = [];
                     const recent = list.filter(m => !m.isError).slice(-12);
                     recent.forEach((m, idx) => {
                         let t = m.text;
@@ -1577,15 +1749,29 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                         }
                         contents.push({ role: m.role === "user" ? "user" : "model", parts: [{ text: t }] });
                     });
+
+                    const raw = await requestGeminiChat(buildRolePlaySystemPrompt(scen), contents);
+                    const parsed = parseRolePlayJson(raw);
+
+                    if (parsed.kurye_duygu) state.courierMood = parsed.kurye_duygu;
+                    if (Array.isArray(parsed.kesfedilen_detaylar)) mergeDiscoveredClues(parsed.kesfedilen_detaylar);
+
+                    const msg = {
+                        id: "rp-" + Date.now(),
+                        role: "assistant",
+                        text: parsed.kurye_cevabi,
+                        mood: parsed.kurye_duygu || state.courierMood,
+                        analysis: parsed.anlik_analiz || null,
+                        analysisOpen: true
+                    };
+                    list.push(msg);
+                    state.isGenerating = false;
+                    updateRoleplayHeaderAndTools();
+                    renderChat();
+
+                    // ONLY kurye_cevabi is read aloud — never the analysis card!
+                    if (state.autoSpeak) playMessageAudio(msg.id);
                 }
-
-                const reply = await requestGeminiChat(systemPrompt, contents);
-                const msg = { id: "a-" + Date.now(), role: "assistant", text: reply };
-                list.push(msg);
-                state.isGenerating = false;
-                renderChat();
-
-                if (state.autoSpeak) playMessageAudio(msg.id);
             } catch (err) {
                 state.isGenerating = false;
                 pushErrorBubble(err.message);
@@ -1625,7 +1811,9 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                     body: JSON.stringify({ model, payload })
                 });
             } catch (e) {
-                throw new Error("Ağ hatası: /api/gemini sunucusuna ulaşılamadı.");
+                const err = new Error("Ağ hatası: /api/gemini sunucusuna ulaşılamadı.");
+                err.status = 0;
+                throw err;
             }
             let data = null;
             try { data = await response.json(); } catch (e) { data = null; }
@@ -1636,62 +1824,56 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                     data?.message ||
                     response.statusText ||
                     "Bilinmeyen hata";
-                throw new Error(`HTTP ${response.status} — ${detail}`);
+                const err = new Error(`HTTP ${response.status} — ${detail}`);
+                err.status = response.status;
+                throw err;
             }
             return data;
         }
 
         /* =====================================================================
-           7. CHAT RENDERING
+           7. CHAT RENDERING (WITH INSTANT PER-TURN SOLUTION ANALYSIS CARD)
            ===================================================================== */
+        function toggleTurnAnalysis(msgId) {
+            const m = state.roleplayMessages.find(x => x.id === msgId);
+            if (!m) return;
+            m.analysisOpen = !m.analysisOpen;
+            renderChat();
+        }
+
         function renderChat() {
             const container = document.getElementById("chatMessages");
             const list = getCurrentMessages();
 
-            if (list.length === 0 && !state.isGenerating) {
+            if (!list.length && !state.isGenerating) {
                 if (state.mainTab === "training") {
                     const mod = getActiveModule();
                     container.innerHTML = `
                         <div class="py-8 sm:py-12 max-w-xl mx-auto text-center space-y-4">
-                            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-brand-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/25 text-2xl">
-                                📚
-                            </div>
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-brand-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/25 text-2xl">📚</div>
                             <div class="space-y-1.5">
-                                <h3 class="text-lg sm:text-xl font-extrabold text-white">
-                                    ${state.allModulesSelected ? "Tüm Eğitim Modülleri Aktif" : escapeHtml(mod ? mod.title : "Kurye Voice Eğitim Robotu")}
-                                </h3>
-                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                                    Aşağıdaki hızlı eğitim butonlarıyla konuyu sakin sesli anlatımla dinleyebilir, kendi PDF/görsel kılavuzlarınızı yükleyebilir veya mikrofona tıklayıp sesli soru sorabilirsiniz.
-                                </p>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white">${state.allModulesSelected ? "Tüm Eğitim Modülleri Aktif" : escapeHtml(mod ? mod.title : "Kurye Voice Eğitim Robotu")}</h3>
+                                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">Aşağıdaki hızlı butonlarla konuyu Gemini AI sesleriyle dinleyebilir, PDF/görsel kılavuz yükleyebilir veya mikrofona tıklayıp sesli soru sorabilirsiniz.</p>
                             </div>
                             <div class="flex flex-wrap justify-center gap-2 pt-1">
-                                <button type="button" onclick="triggerTrainingAction('explain')"
-                                        class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow-md shadow-brand-600/25">
-                                    🎙️ Bu Konuyu Sesli Anlat
-                                </button>
-                                <button type="button" onclick="triggerTrainingAction('quiz')"
-                                        class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">
-                                    ❓ Sözlü Sınav Başlat
-                                </button>
+                                <button type="button" onclick="triggerTrainingAction('explain')" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow-md shadow-brand-600/25">🎙️ Konuyu Sesli Anlat</button>
+                                <button type="button" onclick="triggerTrainingAction('quiz')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">📝 Sözlü Sınav Yap</button>
                             </div>
                         </div>
                     `;
                 } else {
                     const scen = getActiveScenario();
                     container.innerHTML = `
-                        <div class="py-8 sm:py-12 max-w-xl mx-auto text-center space-y-4">
-                            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg text-2xl">
-                                🎧
-                            </div>
+                        <div class="py-8 sm:py-10 max-w-xl mx-auto text-center space-y-4">
+                            <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-lg text-2xl">🎧</div>
                             <div class="space-y-1.5">
                                 <h3 class="text-lg sm:text-xl font-extrabold text-white">${escapeHtml(scen.title)}</h3>
                                 <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${escapeHtml(scen.goal)}</p>
                             </div>
                             <div class="p-4 rounded-2xl bg-surface-900 border border-slate-800 text-left text-xs text-slate-300 leading-relaxed">
-                                <strong class="text-indigo-300">Pratik İçeriği:</strong> ${escapeHtml(scen.content)}
+                                <strong class="text-indigo-300">Vaka Pratiği:</strong> ${escapeHtml(scen.content)}
                             </div>
-                            <button type="button" onclick="startRolePlayCall()"
-                                    class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/25">
+                            <button type="button" onclick="startRolePlayCall()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/25">
                                 <span>📞 Canlı Çağrıyı Başlat</span>
                             </button>
                         </div>
@@ -1713,12 +1895,14 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
 
                 const isActive = activeAudioMsgId === msg.id;
                 const status = isActive ? audioState : "idle";
+                const analysisHtml = msg.analysis ? buildTurnAnalysisCard(msg) : "";
+
                 return `
                     <div class="flex items-start gap-2.5 sm:gap-3">
                         <div class="w-8 h-8 rounded-xl ${msg.isError ? 'bg-rose-600' : 'bg-gradient-to-br from-brand-500 to-purple-600'} text-white flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">
                             ${msg.isError ? "!" : (state.mainTab === "roleplay" ? "K" : "E")}
                         </div>
-                        <div class="flex-1 min-w-0 max-w-[90%] sm:max-w-[82%] space-y-1.5">
+                        <div class="flex-1 min-w-0 max-w-[92%] sm:max-w-[84%] space-y-2">
                             <div class="rounded-2xl rounded-tl-sm ${msg.isError ? 'bg-rose-950/60 border-rose-800/80 text-rose-100' : 'bg-surface-900 border-slate-800 text-slate-200'} border px-4 py-3 text-sm prose-chat">
                                 ${formatMarkdown(msg.text)}
                             </div>
@@ -1731,6 +1915,7 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                                     </button>
                                 </div>
                             ` : ""}
+                            ${analysisHtml}
                         </div>
                     </div>
                 `;
@@ -1743,7 +1928,7 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                             ${state.mainTab === "roleplay" ? "K" : "E"}
                         </div>
                         <div class="rounded-2xl rounded-tl-sm bg-surface-900 border border-slate-800 px-4 py-3 flex items-center gap-2 text-xs text-slate-400">
-                            <span>${state.mainTab === "roleplay" ? "Kurye yanıtlıyor..." : "Eğitmen hazırlıyor..."}</span>
+                            <span>${state.mainTab === "roleplay" ? "Kurye yanıtlıyor & çözümünüz analiz ediliyor..." : "Eğitmen hazırlıyor..."}</span>
                             <span class="flex items-center gap-1">
                                 <span class="w-1.5 h-1.5 rounded-full bg-brand-400 typing-dot"></span>
                                 <span class="w-1.5 h-1.5 rounded-full bg-brand-400 typing-dot"></span>
@@ -1759,15 +1944,53 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             if (feed) feed.scrollTop = feed.scrollHeight;
         }
 
+        function buildTurnAnalysisCard(msg) {
+            const a = msg.analysis;
+            if (!a) return "";
+            const isGood = a.durum === "guclu";
+            const isCrit = a.durum === "kritik";
+            const borderCls = isGood ? "border-emerald-500/40 bg-emerald-950/20" : (isCrit ? "border-rose-500/45 bg-rose-950/25" : "border-amber-500/40 bg-amber-950/20");
+            const badgeCls = isGood ? "bg-emerald-500/20 text-emerald-300" : (isCrit ? "bg-rose-500/20 text-rose-300" : "bg-amber-500/20 text-amber-300");
+            const badgeTxt = isGood ? "Güçlü Hamle" : (isCrit ? "Kritik Hata" : "Geliştirilebilir");
+
+            return `
+                <div class="rounded-xl border ${borderCls} p-3 text-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center flex-wrap gap-2">
+                            <span class="font-bold text-slate-100">🎯 Çözüm &amp; İletişim Analizi</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeCls}">${badgeTxt} (${escapeHtml(a.puan_etkisi || "")})</span>
+                        </div>
+                        <button type="button" onclick="toggleTurnAnalysis('${escapeJs(msg.id)}')" class="text-[11px] text-slate-400 hover:text-white">
+                            ${msg.analysisOpen ? "Gizle" : "Göster"}
+                        </button>
+                    </div>
+                    ${msg.analysisOpen ? `
+                        <div class="space-y-1.5 pt-1 border-t border-slate-800/70 leading-relaxed">
+                            ${a.iyi_yapilan ? `<p class="text-emerald-200"><strong class="text-emerald-400">✅ Doğru Yapılan:</strong> ${escapeHtml(a.iyi_yapilan)}</p>` : ""}
+                            ${a.eksik_veya_hata ? `<p class="text-amber-200"><strong class="text-amber-400">⚠️ Eksik / Operasyonel Risk:</strong> ${escapeHtml(a.eksik_veya_hata)}</p>` : ""}
+                            ${a.cozum_netlik_yorumu ? `<p class="text-slate-200"><strong class="text-indigo-300">🔍 Çözüm Netliği Analizi:</strong> ${escapeHtml(a.cozum_netlik_yorumu)}</p>` : ""}
+                            ${a.ornek_kalip ? `<p class="text-slate-300 bg-surface-950/70 p-2 rounded-lg border border-slate-800"><strong class="text-violet-300">💡 İdeal Örnek Cümle:</strong> "${escapeHtml(a.ornek_kalip)}"</p>` : ""}
+                        </div>
+                    ` : ""}
+                </div>
+            `;
+        }
+
         function buildAudioButtons(msgId, status) {
             const id = escapeJs(msgId);
             if (status === "loading") {
                 return `
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200">
                         <span class="w-3 h-3 rounded-full border-2 border-brand-400 border-t-transparent animate-spin"></span>
-                        <span>Ses hazırlanıyor...</span>
+                        <span>AI Ses hazırlanıyor...</span>
                     </span>
                     <button type="button" onclick="stopAudio()" class="px-2 py-1 rounded-full text-[11px] font-semibold bg-rose-950/70 text-rose-300">İptal (■)</button>
+                `;
+            }
+            if (status === "blocked") {
+                return `
+                    <button type="button" onclick="resumeBlockedAudio()" class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white hover:bg-emerald-500">▶ Sesi Başlat</button>
+                    <button type="button" onclick="stopAudio()" class="px-2 py-1 rounded-full text-[11px] font-medium bg-rose-950/60 text-rose-300">Kapat (■)</button>
                 `;
             }
             if (status === "playing") {
@@ -1789,36 +2012,46 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             }
             return `
                 <button type="button" onclick="playMessageAudio('${id}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-200 hover:bg-brand-600 hover:text-white transition-colors">
-                    Dinle (▶)
+                    Sesli Dinle (▶)
                 </button>
             `;
         }
 
         /* =====================================================================
-           8. CALM, MULTI-VOICE & NON-RESETTING AUDIO ENGINE
+           8. BULLETPROOF GEMINI TTS ENGINE (3.8 -> 2.5 CHAIN, WAV/PCM FIX, CHUNKING)
            ===================================================================== */
         function syncAudioControlsUI() {
             document.getElementById("voiceSelect").value = state.selectedVoice;
             document.getElementById("speedSelect").value = state.playbackRate.toFixed(2);
             document.getElementById("micAutoSendCheckbox").checked = state.micAutoSend;
 
-            const track = document.getElementById("autoSpeakTrack");
-            const knob = document.getElementById("autoSpeakKnob");
-            track.classList.toggle("bg-brand-600", state.autoSpeak);
-            track.classList.toggle("bg-slate-700", !state.autoSpeak);
-            knob.classList.toggle("translate-x-3.5", state.autoSpeak);
-            knob.classList.toggle("translate-x-0.5", !state.autoSpeak);
+            const autoTrack = document.getElementById("autoSpeakTrack");
+            const autoKnob = document.getElementById("autoSpeakKnob");
+            autoTrack.classList.toggle("bg-brand-600", state.autoSpeak);
+            autoTrack.classList.toggle("bg-slate-700", !state.autoSpeak);
+            autoKnob.classList.toggle("translate-x-3.5", state.autoSpeak);
+            autoKnob.classList.toggle("translate-x-0.5", !state.autoSpeak);
+
+            const strictTrack = document.getElementById("strictAiTrack");
+            const strictKnob = document.getElementById("strictAiKnob");
+            strictTrack.classList.toggle("bg-emerald-600", state.strictAiVoice);
+            strictTrack.classList.toggle("bg-slate-700", !state.strictAiVoice);
+            strictKnob.classList.toggle("translate-x-3.5", state.strictAiVoice);
+            strictKnob.classList.toggle("translate-x-0.5", !state.strictAiVoice);
         }
 
         function handleVoiceChange() {
             stopAudio();
-            state.selectedVoice = document.getElementById("voiceSelect").value;
-            saveSettings();
+            const val = document.getElementById("voiceSelect").value;
+            if (VALIDATED_VOICES.has(val)) {
+                state.selectedVoice = val;
+                saveSettings();
+            }
         }
 
         function handleSpeedChange() {
             state.playbackRate = Number(document.getElementById("speedSelect").value) || 0.90;
-            if (currentAudioEl && activeAudioMode === "html5") {
+            if (currentAudioEl && activeAudioMode === "gemini") {
                 currentAudioEl.playbackRate = state.playbackRate;
                 currentAudioEl.preservesPitch = true;
             }
@@ -1831,106 +2064,273 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             saveSettings();
         }
 
+        function toggleStrictAiVoice() {
+            state.strictAiVoice = !state.strictAiVoice;
+            syncAudioControlsUI();
+            saveSettings();
+            showToast(state.strictAiVoice ? "Sadece AI Ses açık: Chrome sesine asla düşmeyecek." : "Otomatik yedek ses aktif.", "info");
+        }
+
         function handleMicAutoSendToggle() {
             state.micAutoSend = document.getElementById("micAutoSendCheckbox").checked;
             saveSettings();
         }
 
-        // Preview selected voice tone immediately
         async function testSelectedVoice() {
-            const sampleText = "Merhaba, ben Kurye Voice Eğitim Robotu. Sizinle sakin, anlaşılır ve doğal bir tempoda çalışmaya hazırım.";
-            await speakTextWithEngine("__voice_test__", sampleText);
+            const sample = "Merhaba, ben Kurye Voice Eğitim Robotu. Seçtiğiniz yapay zeka sesi sorunsuz çalışıyor.";
+            await speakTextWithEngine("__voice_test__", sample);
         }
 
         async function playMessageAudio(msgId) {
             const msg = getCurrentMessages().find(m => m.id === msgId);
             if (!msg) return;
-
             if (activeAudioMsgId === msgId && audioState === "paused") {
                 resumeAudio(msgId);
                 return;
             }
-            await speakTextWithEngine(msgId, stripMarkdownForSpeech(msg.text).slice(0, 2400));
-        }
-
-        async function speakTextWithEngine(msgId, cleanText) {
-            const sessionId = ++audioSessionId;
-            teardownPlaybackOnly();
-            activeAudioMsgId = msgId;
-
-            const cacheKey = `${msgId}|${state.selectedVoice}`;
-            if (msgId !== "__voice_test__" && ttsCache.has(cacheKey)) {
-                startHtml5Audio(msgId, ttsCache.get(cacheKey), sessionId);
+            if (activeAudioMsgId === msgId && audioState === "blocked") {
+                resumeBlockedAudio();
                 return;
             }
+            await speakTextWithEngine(msgId, msg.text);
+        }
 
-            audioState = "loading";
-            activeAudioMode = "html5";
-            renderChat();
-            updateStickyAudioBar();
+        function retryAiVoice() {
+            if (!activeAudioMsgId || !activeAudioText) return;
+            speakTextWithEngine(activeAudioMsgId, activeAudioText);
+        }
 
-            try {
-                // Director-style calm pacing prompt so Gemini TTS never rushes
-                const ttsPrompt = `Read the following Turkish text in a calm, clear, warm, unhurried pace with natural pauses at commas and periods. Do not rush:\n\n${cleanText}`;
+        function splitTextIntoChunks(rawText, maxLen = 300) {
+            const clean = stripMarkdownForSpeech(rawText);
+            if (!clean) return [];
+            const sentences = clean.split(/(?<=[.!?])\s+/).filter(Boolean);
+            const chunks = [];
+            let current = "";
+            for (const s of sentences) {
+                if ((current + " " + s).trim().length <= maxLen) {
+                    current = (current + " " + s).trim();
+                } else {
+                    if (current) chunks.push(current);
+                    if (s.length <= maxLen) {
+                        current = s;
+                    } else {
+                        // Split extra-long sentence cleanly at commas/spaces
+                        const words = s.split(/\s+/);
+                        let part = "";
+                        for (const w of words) {
+                            if ((part + " " + w).trim().length <= maxLen) part = (part + " " + w).trim();
+                            else { if (part) chunks.push(part); part = w; }
+                        }
+                        current = part;
+                    }
+                }
+            }
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
+        async function fetchGeminiTtsChunk(chunkText, voiceName) {
+            const cacheKey = `${voiceName}|${chunkText}`;
+            if (ttsChunkCache.has(cacheKey)) return ttsChunkCache.get(cacheKey);
+            if (ttsInFlight.has(cacheKey)) return ttsInFlight.get(cacheKey);
+
+            const promise = (async () => {
+                // Order chain so last working model is tried first
+                const ordered = [
+                    ...TTS_MODEL_CHAIN.filter(m => m.id === lastWorkingTtsModel),
+                    ...TTS_MODEL_CHAIN.filter(m => m.id !== lastWorkingTtsModel)
+                ];
+
+                // CRITICAL: Send ONLY clean Turkish transcript (no instructional prefix!)
                 const payload = {
-                    contents: [{ parts: [{ text: ttsPrompt }] }],
+                    contents: [{ role: "user", parts: [{ text: chunkText }] }],
                     generationConfig: {
                         responseModalities: ["AUDIO"],
                         speechConfig: {
                             voiceConfig: {
-                                prebuiltVoiceConfig: { voiceName: state.selectedVoice || "Kore" }
+                                prebuiltVoiceConfig: { voiceName }
                             }
                         }
                     }
                 };
 
-                const res = await postToGeminiProxy(TTS_MODEL, payload);
+                let lastError = "TTS sunucusu yanıt vermedi";
+                for (const m of ordered) {
+                    for (let attempt = 0; attempt < 2; attempt++) {
+                        try {
+                            const res = await postToGeminiProxy(m.id, payload);
+                            const part = res?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+                            const b64 = part?.inlineData?.data;
+                            const mime = part?.inlineData?.mimeType || "audio/L16;codec=pcm;rate=24000";
+                            if (!b64) throw new Error("Ses verisi boş döndü");
+
+                            const bytes = base64ToUint8Array(b64);
+                            const blob = decodeAudioBytesToBlob(bytes, mime);
+                            const url = URL.createObjectURL(blob);
+
+                            lastWorkingTtsModel = m.id;
+                            const entry = { url, modelShort: m.shortLabel };
+                            ttsChunkCache.set(cacheKey, entry);
+                            return entry;
+                        } catch (err) {
+                            lastError = err.message || "Bilinmeyen TTS hatası";
+                            const retryable = err.status === 429 || (err.status >= 500 && err.status < 600);
+                            if (retryable && attempt === 0) {
+                                await new Promise(r => setTimeout(r, 600));
+                                continue;
+                            }
+                            break; // Move to next TTS model in chain
+                        }
+                    }
+                }
+                throw new Error(lastError);
+            })().finally(() => {
+                ttsInFlight.delete(cacheKey);
+            });
+
+            ttsInFlight.set(cacheKey, promise);
+            return promise;
+        }
+
+        // CRITICAL WAV vs RAW PCM DECODER FIX
+        function decodeAudioBytesToBlob(bytes, mimeType) {
+            const lowerMime = String(mimeType || "").toLowerCase();
+            const isRiffHeader =
+                bytes.length >= 4 &&
+                bytes[0] === 0x52 && // R
+                bytes[1] === 0x49 && // I
+                bytes[2] === 0x46 && // F
+                bytes[3] === 0x46;   // F
+
+            if (isRiffHeader || lowerMime.includes("wav") || lowerMime.includes("mpeg") || lowerMime.includes("mp3") || lowerMime.includes("ogg")) {
+                const safeMime = isRiffHeader ? "audio/wav" : mimeType;
+                return new Blob([bytes], { type: safeMime });
+            }
+
+            // Raw PCM (e.g., Gemini 2.5 preview audio/L16;rate=24000) -> prepend 44-byte WAV header
+            const sampleRate = extractSampleRate(mimeType);
+            const buf = new ArrayBuffer(44 + bytes.length);
+            const v = new DataView(buf);
+            const ws = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+            ws(0, "RIFF"); v.setUint32(4, 36 + bytes.length, true); ws(8, "WAVE");
+            ws(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+            v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+            v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+            ws(36, "data"); v.setUint32(40, bytes.length, true);
+            new Uint8Array(buf, 44).set(bytes);
+            return new Blob([buf], { type: "audio/wav" });
+        }
+
+        async function speakTextWithEngine(msgId, rawText) {
+            const sessionId = ++audioSessionId;
+            teardownPlaybackOnly();
+
+            activeAudioMsgId = msgId;
+            activeAudioText = rawText;
+            activeFallbackReason = "";
+            audioChunks = splitTextIntoChunks(rawText, 300);
+            currentChunkIdx = 0;
+
+            if (!audioChunks.length) {
+                stopAudio();
+                return;
+            }
+
+            audioState = "loading";
+            activeAudioMode = "gemini";
+            activeEngineLabel = `✨ Gemini AI Ses · ${state.selectedVoice}`;
+            renderChat();
+            updateStickyAudioBar();
+
+            await playGeminiChunkAtIndex(0, sessionId);
+        }
+
+        async function playGeminiChunkAtIndex(idx, sessionId) {
+            if (sessionId !== audioSessionId) return;
+            if (idx >= audioChunks.length) {
+                stopAudio();
+                return;
+            }
+
+            currentChunkIdx = idx;
+            const voice = VALIDATED_VOICES.has(state.selectedVoice) ? state.selectedVoice : "Kore";
+
+            try {
+                const { url, modelShort } = await fetchGeminiTtsChunk(audioChunks[idx], voice);
                 if (sessionId !== audioSessionId) return;
 
-                const part = res?.candidates?.[0]?.content?.parts?.[0];
-                const b64 = part?.inlineData?.data;
-                const mime = part?.inlineData?.mimeType || "audio/L16;rate=24000";
-                if (!b64) throw new Error("Ses verisi boş");
+                // Prefetch next chunk in background while current chunk plays
+                if (idx + 1 < audioChunks.length) {
+                    fetchGeminiTtsChunk(audioChunks[idx + 1], voice).catch(() => {});
+                }
 
-                const blob = mime.toLowerCase().includes("l16") || mime.toLowerCase().includes("pcm")
-                    ? pcmBase64ToWavBlob(b64, extractSampleRate(mime))
-                    : base64ToBlob(b64, mime);
-                const url = URL.createObjectURL(blob);
-                if (msgId !== "__voice_test__") ttsCache.set(cacheKey, url);
+                const audio = new Audio(url);
+                audio.playbackRate = state.playbackRate;
+                audio.preservesPitch = true;
 
+                currentAudioEl = audio;
+                activeAudioMode = "gemini";
+                activeEngineLabel = `✨ Gemini AI Ses · ${voice} (${modelShort})`;
+                audioState = "playing";
+
+                audio.ontimeupdate = () => { if (sessionId === audioSessionId) updateStickyAudioProgress(); };
+                audio.onended = () => {
+                    if (sessionId !== audioSessionId) return;
+                    if (currentChunkIdx + 1 < audioChunks.length) {
+                        playGeminiChunkAtIndex(currentChunkIdx + 1, sessionId);
+                    } else {
+                        stopAudio();
+                    }
+                };
+                audio.onerror = () => {
+                    if (sessionId === audioSessionId) stopAudio();
+                };
+
+                renderChat();
+                updateStickyAudioBar();
+
+                try {
+                    await audio.play();
+                } catch (playErr) {
+                    if (sessionId !== audioSessionId) return;
+                    // CRITICAL: Autoplay NotAllowedError MUST NOT fall back to Chrome TTS!
+                    if (playErr?.name === "NotAllowedError" || /autoplay|user gesture|notallowed/i.test(playErr?.message || "")) {
+                        audioState = "blocked";
+                        renderChat();
+                        updateStickyAudioBar();
+                        return;
+                    }
+                    throw playErr;
+                }
+            } catch (apiErr) {
                 if (sessionId !== audioSessionId) return;
-                startHtml5Audio(msgId, url, sessionId);
-            } catch (e) {
-                if (sessionId !== audioSessionId) return;
-                // Seamless calm fallback to Web Speech API with 320ms inter-sentence pauses
-                startBrowserSpeech(msgId, cleanText, sessionId);
+                activeFallbackReason = apiErr.message || "API yanıt vermedi";
+
+                if (state.strictAiVoice) {
+                    audioState = "error";
+                    activeEngineLabel = `⚠️ AI Ses Hatası (${activeFallbackReason.slice(0, 48)})`;
+                    renderChat();
+                    updateStickyAudioBar();
+                    showToast("Sadece AI Ses aktif: Tekrar Dene butonuna basabilirsiniz.", "error");
+                    return;
+                }
+
+                // Transparent fallback to browser SpeechSynthesis
+                startBrowserSpeech(activeAudioMsgId, audioChunks.slice(idx).join(" "), sessionId);
             }
         }
 
-        function startHtml5Audio(msgId, url, sessionId) {
-            if (sessionId !== audioSessionId) return;
-            const audio = new Audio(url);
-            audio.playbackRate = state.playbackRate;
-            audio.preservesPitch = true;
-
-            currentAudioEl = audio;
-            activeAudioMsgId = msgId;
-            activeAudioMode = "html5";
-            browserSpeech = null;
-            audioState = "playing";
-
-            audio.ontimeupdate = () => { if (sessionId === audioSessionId) updateStickyAudioProgress(); };
-            audio.onended = () => { if (sessionId === audioSessionId) stopAudio(); };
-            audio.onerror = () => { if (sessionId === audioSessionId) stopAudio(); };
-
-            renderChat();
-            updateStickyAudioBar();
-            audio.play().catch(() => {
+        function resumeBlockedAudio() {
+            if (!currentAudioEl || audioState !== "blocked") return;
+            const sessionId = audioSessionId;
+            currentAudioEl.playbackRate = state.playbackRate;
+            currentAudioEl.preservesPitch = true;
+            currentAudioEl.play().then(() => {
                 if (sessionId !== audioSessionId) return;
-                audioState = "paused";
+                audioState = "playing";
                 renderChat();
                 updateStickyAudioBar();
-            });
+            }).catch(() => {});
         }
 
         function pauseAudio() {
@@ -1938,16 +2338,11 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             audioSessionId++;
             audioState = "paused";
 
-            if (activeAudioMode === "html5" && currentAudioEl) {
+            if (activeAudioMode === "gemini" && currentAudioEl) {
                 try { currentAudioEl.pause(); } catch (e) {}
             } else if (activeAudioMode === "browser" && browserSpeech) {
-                if (browserSpeech.pauseTimer) {
-                    clearTimeout(browserSpeech.pauseTimer);
-                    browserSpeech.pauseTimer = null;
-                }
-                if ("speechSynthesis" in window) {
-                    try { window.speechSynthesis.cancel(); } catch (e) {}
-                }
+                if (browserSpeech.pauseTimer) { clearTimeout(browserSpeech.pauseTimer); browserSpeech.pauseTimer = null; }
+                if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
             }
             renderChat();
             updateStickyAudioBar();
@@ -1960,19 +2355,23 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             }
             const sessionId = ++audioSessionId;
 
-            if (activeAudioMode === "html5" && currentAudioEl) {
+            if (activeAudioMode === "gemini" && currentAudioEl) {
                 audioState = "playing";
                 currentAudioEl.playbackRate = state.playbackRate;
                 currentAudioEl.preservesPitch = true;
                 currentAudioEl.ontimeupdate = () => { if (sessionId === audioSessionId) updateStickyAudioProgress(); };
-                currentAudioEl.onended = () => { if (sessionId === audioSessionId) stopAudio(); };
+                currentAudioEl.onended = () => {
+                    if (sessionId !== audioSessionId) return;
+                    if (currentChunkIdx + 1 < audioChunks.length) {
+                        playGeminiChunkAtIndex(currentChunkIdx + 1, sessionId);
+                    } else {
+                        stopAudio();
+                    }
+                };
                 renderChat();
                 updateStickyAudioBar();
                 currentAudioEl.play().catch(() => {
-                    if (sessionId !== audioSessionId) return;
-                    audioState = "paused";
-                    renderChat();
-                    updateStickyAudioBar();
+                    if (sessionId === audioSessionId) { audioState = "blocked"; renderChat(); updateStickyAudioBar(); }
                 });
                 return;
             }
@@ -1986,28 +2385,11 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
         }
 
         function restartAudio(msgId) {
-            const sessionId = ++audioSessionId;
-            if (activeAudioMsgId === msgId && activeAudioMode === "html5" && currentAudioEl) {
-                currentAudioEl.currentTime = 0;
-                currentAudioEl.playbackRate = state.playbackRate;
-                currentAudioEl.preservesPitch = true;
-                audioState = "playing";
-                renderChat();
-                updateStickyAudioBar();
-                currentAudioEl.play().catch(() => {});
-                return;
+            if (activeAudioMsgId === msgId && activeAudioText) {
+                speakTextWithEngine(msgId, activeAudioText);
+            } else {
+                playMessageAudio(msgId);
             }
-            if (activeAudioMsgId === msgId && activeAudioMode === "browser" && browserSpeech) {
-                if (browserSpeech.pauseTimer) clearTimeout(browserSpeech.pauseTimer);
-                if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
-                browserSpeech.index = 0;
-                audioState = "playing";
-                renderChat();
-                updateStickyAudioBar();
-                speakNextBrowserSentence(sessionId);
-                return;
-            }
-            playMessageAudio(msgId);
         }
 
         function stopAudio() {
@@ -2031,26 +2413,20 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                 } catch (e) {}
                 currentAudioEl = null;
             }
-            if (browserSpeech && browserSpeech.pauseTimer) {
-                clearTimeout(browserSpeech.pauseTimer);
-            }
-            if ("speechSynthesis" in window) {
-                try { window.speechSynthesis.cancel(); } catch (e) {}
-            }
+            if (browserSpeech && browserSpeech.pauseTimer) clearTimeout(browserSpeech.pauseTimer);
+            if ("speechSynthesis" in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
             browserSpeech = null;
         }
 
         function startBrowserSpeech(msgId, cleanText, sessionId) {
             if (sessionId !== audioSessionId) return;
-            if (!("speechSynthesis" in window)) {
-                stopAudio();
-                return;
-            }
+            if (!("speechSynthesis" in window)) { stopAudio(); return; }
             const sentences = String(cleanText || "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/).filter(Boolean);
             if (!sentences.length) { stopAudio(); return; }
 
             activeAudioMsgId = msgId;
             activeAudioMode = "browser";
+            activeEngineLabel = `⚠️ Yedek Chrome Sesi (${activeFallbackReason.slice(0, 38)})`;
             audioState = "playing";
             browserSpeech = { msgId, sentences, index: 0, pauseTimer: null };
 
@@ -2061,18 +2437,14 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
 
         function speakNextBrowserSentence(sessionId) {
             if (sessionId !== audioSessionId || !browserSpeech || audioState !== "playing") return;
-            if (browserSpeech.index >= browserSpeech.sentences.length) {
-                stopAudio();
-                return;
-            }
+            if (browserSpeech.index >= browserSpeech.sentences.length) { stopAudio(); return; }
 
             const text = browserSpeech.sentences[browserSpeech.index];
             updateStickyAudioProgress();
-
             try { window.speechSynthesis.cancel(); } catch (e) {}
+
             const utt = new SpeechSynthesisUtterance(text);
             utt.lang = "tr-TR";
-            // Calm rate & subtle pitch adjustment based on selected male/female voice tone
             utt.rate = Math.max(0.7, state.playbackRate * 0.92);
             utt.pitch = MALE_VOICES.has(state.selectedVoice) ? 0.88 : 1.04;
 
@@ -2083,15 +2455,9 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             utt.onend = () => {
                 if (sessionId !== audioSessionId || audioState !== "playing" || !browserSpeech) return;
                 browserSpeech.index++;
-                // 320ms natural pause between sentences so browser speech NEVER rushes
-                browserSpeech.pauseTimer = setTimeout(() => {
-                    speakNextBrowserSentence(sessionId);
-                }, 320);
+                browserSpeech.pauseTimer = setTimeout(() => speakNextBrowserSentence(sessionId), 300);
             };
-            utt.onerror = () => {
-                if (sessionId !== audioSessionId || audioState !== "playing") return;
-                stopAudio();
-            };
+            utt.onerror = () => { if (sessionId === audioSessionId) stopAudio(); };
             window.speechSynthesis.speak(utt);
         }
 
@@ -2102,25 +2468,47 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                 return;
             }
             bar.classList.remove("hidden");
+
             const icon = document.getElementById("stickyAudioIcon");
             const status = document.getElementById("stickyAudioStatus");
+            const badge = document.getElementById("voiceEngineBadge");
             const btns = document.getElementById("stickyAudioButtons");
             const id = escapeJs(activeAudioMsgId);
 
+            badge.textContent = activeEngineLabel;
+            badge.className = activeAudioMode === "gemini" && audioState !== "error"
+                ? "px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                : "px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-500/40";
+
             if (audioState === "loading") {
                 icon.innerHTML = `<span class="w-3.5 h-3.5 rounded-full border-2 border-indigo-300 border-t-transparent animate-spin"></span>`;
-                status.textContent = `Ses hazırlanıyor (${state.selectedVoice})...`;
+                status.textContent = "Gemini AI Ses hazırlanıyor...";
                 btns.innerHTML = `<button type="button" onclick="stopAudio()" class="px-2.5 py-1 rounded-lg bg-rose-600/80 text-white text-xs font-semibold">İptal (■)</button>`;
+            } else if (audioState === "blocked") {
+                icon.innerHTML = `▶`;
+                status.textContent = "Tarayıcı otomatik oynatmayı bekletiyor (Gemini AI ses hazır)";
+                btns.innerHTML = `
+                    <button type="button" onclick="resumeBlockedAudio()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">▶ Sesi Başlat</button>
+                    <button type="button" onclick="stopAudio()" class="px-2 py-1 rounded-lg bg-rose-950/80 text-rose-200 text-xs">Kapat (■)</button>
+                `;
+            } else if (audioState === "error") {
+                icon.innerHTML = `!`;
+                status.textContent = "AI Ses alınamadı";
+                btns.innerHTML = `
+                    <button type="button" onclick="retryAiVoice()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">🔄 AI Sesi Tekrar Dene</button>
+                    <button type="button" onclick="stopAudio()" class="px-2 py-1 rounded-lg bg-rose-950/80 text-rose-200 text-xs">Kapat (■)</button>
+                `;
             } else if (audioState === "playing") {
                 icon.innerHTML = `<span class="flex items-end gap-0.5 h-3"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></span>`;
-                status.textContent = activeAudioMsgId === "__voice_test__" ? `Ses Testi (${state.selectedVoice})` : `Aktif Ses (${state.selectedVoice})`;
+                status.textContent = activeAudioMsgId === "__voice_test__" ? "Ses Testi" : "Sesli Anlatım";
                 btns.innerHTML = `
+                    ${activeAudioMode === "browser" ? `<button type="button" onclick="retryAiVoice()" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-semibold">🔄 AI Sesi Dene</button>` : ""}
                     <button type="button" onclick="pauseAudio()" class="px-2.5 py-1 rounded-lg bg-amber-500/25 text-amber-200 border border-amber-500/40 text-xs font-semibold">Duraklat (⏸)</button>
                     <button type="button" onclick="restartAudio('${id}')" class="px-2 py-1 rounded-lg bg-slate-800 text-slate-200 text-xs">Baştan (↺)</button>
                     <button type="button" onclick="stopAudio()" class="px-2 py-1 rounded-lg bg-rose-950/80 text-rose-200 text-xs">Kapat (■)</button>
                 `;
             } else if (audioState === "paused") {
-                icon.innerHTML = `<svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/></svg>`;
+                icon.innerHTML = `⏸`;
                 status.textContent = "Duraklatıldı (Kaldığı yerden devam eder)";
                 btns.innerHTML = `
                     <button type="button" onclick="resumeAudio('${id}')" class="px-3 py-1 rounded-lg bg-brand-600 text-white text-xs font-semibold">Devam Et (▶)</button>
@@ -2133,19 +2521,19 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
 
         function updateStickyAudioProgress() {
             const el = document.getElementById("stickyAudioProgress");
-            if (activeAudioMode === "html5" && currentAudioEl) {
+            if (activeAudioMode === "gemini" && currentAudioEl) {
                 const cur = formatTime(currentAudioEl.currentTime || 0);
                 const dur = Number.isFinite(currentAudioEl.duration) ? formatTime(currentAudioEl.duration) : "--:--";
-                el.textContent = `${cur} / ${dur} • ${state.playbackRate.toFixed(2)}x`;
+                el.textContent = `Parça ${currentChunkIdx + 1}/${audioChunks.length} • ${cur} / ${dur} • ${state.playbackRate.toFixed(2)}x`;
             } else if (activeAudioMode === "browser" && browserSpeech) {
-                el.textContent = `Cümle ${Math.min(browserSpeech.index + 1, browserSpeech.sentences.length)} / ${browserSpeech.sentences.length} • ${state.playbackRate.toFixed(2)}x`;
+                el.textContent = `Cümle ${Math.min(browserSpeech.index + 1, browserSpeech.sentences.length)}/${browserSpeech.sentences.length} • ${state.playbackRate.toFixed(2)}x`;
             } else {
                 el.textContent = "";
             }
         }
 
         /* =====================================================================
-           9. PATIENT, UNHURRIED MICROPHONE INPUT (NEVER CUTS OFF USER)
+           9. PATIENT MICROPHONE INPUT (NEVER RUSHES USER)
            ===================================================================== */
         function toggleVoiceInput() {
             if (isRecording) stopVoiceInput(false);
@@ -2155,14 +2543,12 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
         function clearMicTimers() {
             if (micSilenceTimer) { clearTimeout(micSilenceTimer); micSilenceTimer = null; }
             if (micCountdownInterval) { clearInterval(micCountdownInterval); micCountdownInterval = null; }
-            const cd = document.getElementById("autoSendCountdown");
-            if (cd) cd.classList.add("hidden");
+            document.getElementById("autoSendCountdown")?.classList.add("hidden");
         }
 
         function resetMicSilenceCountdown() {
             clearMicTimers();
             if (!state.micAutoSend || !isRecording) return;
-
             const input = document.getElementById("messageInput");
             if (!input.value.trim()) return;
 
@@ -2175,18 +2561,12 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                 remaining = Math.max(0, remaining - 0.5);
                 cd.textContent = `${remaining.toFixed(1)} sn sonra gönderilecek...`;
             }, 500);
-
-            micSilenceTimer = setTimeout(() => {
-                stopVoiceInput(true);
-            }, 3500);
+            micSilenceTimer = setTimeout(() => stopVoiceInput(true), 3500);
         }
 
         function startVoiceInput() {
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if (!SR) {
-                showToast("Tarayıcınız sesli mikrofon girişini desteklemiyor. Chrome veya Edge deneyin.", "error");
-                return;
-            }
+            if (!SR) { showToast("Tarayıcınız mikrofon girişini desteklemiyor.", "error"); return; }
             stopAudio();
 
             const input = document.getElementById("messageInput");
@@ -2196,8 +2576,8 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             try {
                 recognition = new SR();
                 recognition.lang = "tr-TR";
-                recognition.continuous = true;     // Never stops on a short 1-second pause!
-                recognition.interimResults = true; // Streams live as user speaks
+                recognition.continuous = true;
+                recognition.interimResults = true;
 
                 recognition.onstart = () => {
                     isRecording = true;
@@ -2210,50 +2590,33 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                     let interim = "";
                     for (let i = event.resultIndex; i < event.results.length; i++) {
                         const transcript = event.results[i][0].transcript;
-                        if (event.results[i].isFinal) {
-                            micFinalText += (micFinalText ? " " : "") + transcript.trim();
-                        } else {
-                            interim += transcript;
-                        }
+                        if (event.results[i].isFinal) micFinalText += (micFinalText ? " " : "") + transcript.trim();
+                        else interim += transcript;
                     }
-                    const combined = [micBaseText, micFinalText, interim.trim()].filter(Boolean).join(" ");
-                    input.value = combined;
+                    input.value = [micBaseText, micFinalText, interim.trim()].filter(Boolean).join(" ");
                     autoResizeTextarea(input);
                     resetMicSilenceCountdown();
                 };
 
                 recognition.onerror = (e) => {
-                    if (e.error === "not-allowed") {
-                        showToast("Mikrofon izni verilmedi.", "error");
-                        stopVoiceInput(false);
-                    }
+                    if (e.error === "not-allowed") { showToast("Mikrofon izni verilmedi.", "error"); stopVoiceInput(false); }
                 };
 
-                // If browser ends recognition unexpectedly while user hasn't clicked stop, keep text safely without auto-sending
                 recognition.onend = () => {
-                    if (isRecording) {
-                        try { recognition.start(); } catch (err) { stopVoiceInput(false); }
-                    }
+                    if (isRecording) { try { recognition.start(); } catch (err) { stopVoiceInput(false); } }
                 };
 
                 recognition.start();
-            } catch (e) {
-                stopVoiceInput(false);
-            }
+            } catch (e) { stopVoiceInput(false); }
         }
 
         function stopVoiceInput(shouldSend = false) {
             isRecording = false;
             clearMicTimers();
-
             if (recognition) {
-                try {
-                    recognition.onend = null;
-                    recognition.stop();
-                } catch (e) {}
+                try { recognition.onend = null; recognition.stop(); } catch (e) {}
                 recognition = null;
             }
-
             const micBtn = document.getElementById("micBtn");
             micBtn.classList.remove("bg-rose-600", "text-white", "mic-recording");
             micBtn.classList.add("bg-slate-800", "text-slate-300");
@@ -2262,16 +2625,12 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             if (shouldSend) {
                 const input = document.getElementById("messageInput");
                 const text = input.value.trim();
-                if (text) {
-                    input.value = "";
-                    autoResizeTextarea(input);
-                    sendUserMessage(text);
-                }
+                if (text) { input.value = ""; autoResizeTextarea(input); sendUserMessage(text); }
             }
         }
 
         /* =====================================================================
-           10. ADD / INSPECT / EDIT MODULES (PDF.js + IMAGE + TEXT)
+           10. ADD / INSPECT / EDIT MODULES (PDF + IMAGE + TEXT)
            ===================================================================== */
         function openAddModuleModal() {
             document.getElementById("modTitleInput").value = "";
@@ -2283,7 +2642,6 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             state.pendingPdfData = null;
             state.pendingImgData = null;
             switchModUploadTab("pdf");
-
             const m = document.getElementById("addModuleModal");
             m.classList.remove("hidden"); m.classList.add("flex");
         }
@@ -2300,7 +2658,6 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             document.getElementById("modTabPdfBtn").className = tab === "pdf" ? activeCls : inactiveCls;
             document.getElementById("modTabImgBtn").className = tab === "image" ? activeCls : inactiveCls;
             document.getElementById("modTabTextBtn").className = tab === "text" ? activeCls : inactiveCls;
-
             document.getElementById("modPdfPanel").classList.toggle("hidden", tab !== "pdf");
             document.getElementById("modImgPanel").classList.toggle("hidden", tab !== "image");
             document.getElementById("modTextPanel").classList.toggle("hidden", tab !== "text");
@@ -2310,13 +2667,10 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             const file = event.target?.files?.[0];
             if (!file) return;
             if (file.size > 5 * 1024 * 1024) { showToast("PDF en fazla 5 MB olabilir.", "error"); return; }
-
             const titleIn = document.getElementById("modTitleInput");
             if (!titleIn.value.trim()) titleIn.value = file.name.replace(/\.pdf$/i, "");
-
             const card = document.getElementById("pdfStatusCard");
-            card.textContent = "PDF metni okunuyor, lütfen bekleyin...";
-            card.classList.remove("hidden");
+            card.textContent = "PDF metni okunuyor..."; card.classList.remove("hidden");
 
             try {
                 const buf = await file.arrayBuffer();
@@ -2327,7 +2681,7 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                     const tc = await page.getTextContent();
                     fullText += `\n--- Sayfa ${i} ---\n` + tc.items.map(it => it.str).join(" ");
                 }
-                state.pendingPdfData = { content: fullText.trim(), fileName: file.name, pages: pdf.numPages };
+                state.pendingPdfData = { content: fullText.trim() };
                 card.textContent = `✓ ${file.name} (${pdf.numPages} sayfa) başarıyla okundu.`;
             } catch (err) {
                 state.pendingPdfData = null;
@@ -2339,17 +2693,14 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             const file = event.target?.files?.[0];
             if (!file) return;
             if (file.size > 4 * 1024 * 1024) { showToast("Görsel en fazla 4 MB olabilir.", "error"); return; }
-
             const titleIn = document.getElementById("modTitleInput");
             if (!titleIn.value.trim()) titleIn.value = file.name.replace(/\.[^/.]+$/, "");
-
             const reader = new FileReader();
             reader.onload = () => {
                 const dataUrl = String(reader.result || "");
-                const base64 = dataUrl.split(",")[1] || "";
-                state.pendingImgData = { base64, mimeType: file.type || "image/png", fileName: file.name, dataUrl };
+                state.pendingImgData = { base64: dataUrl.split(",")[1] || "", mimeType: file.type || "image/png", fileName: file.name };
                 document.getElementById("imgPreviewThumb").src = dataUrl;
-                document.getElementById("imgPreviewMeta").textContent = `${file.name} (${Math.round(file.size / 1024)} KB) — Gemini Vision analizi için hazır`;
+                document.getElementById("imgPreviewMeta").textContent = `${file.name} (${Math.round(file.size / 1024)} KB) — Hazır`;
                 document.getElementById("imgPreviewCard").classList.remove("hidden");
             };
             reader.readAsDataURL(file);
@@ -2366,37 +2717,22 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
         function saveNewModule() {
             const title = document.getElementById("modTitleInput").value.trim();
             if (!title) { showToast("Lütfen bir modül başlığı girin.", "error"); return; }
-
             let newMod = null;
             if (state.modUploadTab === "pdf") {
-                if (!state.pendingPdfData) { showToast("Lütfen önce bir PDF dosyası seçin.", "error"); return; }
+                if (!state.pendingPdfData) { showToast("Lütfen önce bir PDF seçin.", "error"); return; }
                 newMod = { id: "mod-" + Date.now(), title, sourceType: "text", badge: "PDF", completed: false, content: state.pendingPdfData.content };
             } else if (state.modUploadTab === "image") {
                 if (!state.pendingImgData) { showToast("Lütfen önce bir görsel seçin.", "error"); return; }
-                newMod = {
-                    id: "mod-" + Date.now(),
-                    title,
-                    sourceType: "image",
-                    badge: "GÖRSEL",
-                    completed: false,
-                    mimeType: state.pendingImgData.mimeType,
-                    base64: state.pendingImgData.base64,
-                    fileName: state.pendingImgData.fileName
-                };
+                newMod = { id: "mod-" + Date.now(), title, sourceType: "image", badge: "GÖRSEL", completed: false, ...state.pendingImgData };
             } else {
                 const txt = document.getElementById("modTextInput").value.trim();
                 if (!txt) { showToast("Lütfen süreç metnini girin.", "error"); return; }
                 newMod = { id: "mod-" + Date.now(), title, sourceType: "text", badge: "NOT", completed: false, content: txt };
             }
-
             state.modules.unshift(newMod);
             state.allModulesSelected = false;
             state.activeModuleId = newMod.id;
-            saveModules();
-            closeAddModuleModal();
-            renderSidebar();
-            updateHeaderContext();
-            renderChat();
+            saveModules(); closeAddModuleModal(); renderSidebar(); updateHeaderContext(); renderChat();
             showToast(`"${title}" eklendi!`, "success");
         }
 
@@ -2407,7 +2743,6 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             document.getElementById("inspectModTitle").textContent = mod.title;
             const body = document.getElementById("inspectModBody");
             const saveBtn = document.getElementById("saveInspectBtn");
-
             if (mod.sourceType === "image" && mod.base64) {
                 saveBtn.classList.add("hidden");
                 body.innerHTML = `<img src="data:${mod.mimeType};base64,${mod.base64}" alt="${escapeHtml(mod.title)}" class="max-h-96 mx-auto rounded-xl border border-slate-800">`;
@@ -2415,7 +2750,6 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
                 saveBtn.classList.remove("hidden");
                 body.innerHTML = `<textarea id="inspectModTextarea" rows="12" class="w-full rounded-xl border border-slate-700 bg-surface-950 p-3.5 text-xs sm:text-sm text-slate-100 leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-500">${escapeHtml(mod.content || "")}</textarea>`;
             }
-
             const m = document.getElementById("inspectModuleModal");
             m.classList.remove("hidden"); m.classList.add("flex");
         }
@@ -2423,11 +2757,7 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
         function saveInspectedModuleEdit() {
             const mod = state.modules.find(m => m.id === state.inspectingModId);
             const ta = document.getElementById("inspectModTextarea");
-            if (mod && ta) {
-                mod.content = ta.value;
-                saveModules();
-                showToast("Modül içeriği güncellendi.", "success");
-            }
+            if (mod && ta) { mod.content = ta.value; saveModules(); showToast("Modül güncellendi.", "success"); }
             closeInspectModal();
         }
 
@@ -2438,14 +2768,14 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
         }
 
         /* =====================================================================
-           11. UTILITIES (PCM->WAV, MARKDOWN, CLIPBOARD, TOAST, CONFIRM)
+           11. UTILITIES
            ===================================================================== */
         function requestClearChat() {
             if (!getCurrentMessages().length) { showToast("Sohbet zaten temiz.", "info"); return; }
             openConfirmModal("Sohbeti Temizle", "Aktif sekmedeki konuşma geçmişi temizlenecek.", () => {
                 stopAudio();
                 if (state.mainTab === "training") state.trainingMessages = [];
-                else state.roleplayMessages = [];
+                else { state.roleplayMessages = []; state.discoveredClues = []; renderCrmCaseCard(); }
                 renderChat();
             });
         }
@@ -2511,28 +2841,16 @@ Temsilcinin çağrısını değerlendir ve YALNIZCA geçerli bir JSON nesnesi d�
             for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
             return bytes;
         }
-        function base64ToBlob(b64, mime) { return new Blob([base64ToUint8Array(b64)], { type: mime }); }
-        function pcmBase64ToWavBlob(b64, sampleRate = 24000) {
-            const pcm = base64ToUint8Array(b64);
-            const buf = new ArrayBuffer(44 + pcm.length);
-            const v = new DataView(buf);
-            const ws = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
-            ws(0, "RIFF"); v.setUint32(4, 36 + pcm.length, true); ws(8, "WAVE");
-            ws(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-            v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
-            v.setUint16(32, 2, true); v.setUint16(34, 16, true);
-            ws(36, "data"); v.setUint32(40, pcm.length, true);
-            new Uint8Array(buf, 44).set(pcm);
-            return new Blob([buf], { type: "audio/wav" });
-        }
 
         function stripMarkdownForSpeech(text) {
             return String(text || "")
                 .replace(/```[\s\S]*?```/g, " ")
+                .replace(/https?:\/\/\S+/g, " ")
                 .replace(/\*\*([^*]+)\*\*/g, "$1")
                 .replace(/\*([^*]+)\*/g, "$1")
                 .replace(/^#+\s+/gm, "")
                 .replace(/^[-*•]\s+/gm, "")
+                .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
                 .replace(/\s+/g, " ").trim();
         }
 
